@@ -1,0 +1,1777 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Energías Renovables UNIR</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: apunte de una columna (≈68 caracteres) con índice lateral fijo en escritorio y cajón en móvil */
+:root{
+  --bg:#f5f7f6; --surface:#ffffff; --ink:#1a2422; --muted:#566763; --line:#dde5e2;
+  --accent:#0d6862; --accent-soft:#e2f0ee; --accent-ink:#0a4f4a;
+  --exam:#9a4d07; --exam-soft:#fbf0e2; --warn:#8b3a2b; --warn-soft:#f9ece8;
+  --graf:#33508f; --graf-soft:#eaeff9;
+  --tag-t:#0d6862; --tag-c:#3d4fa3; --tag-e:#6b4f8f; --tag-h:#7a6410; --tag-s:#2d6a3a;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --nav-w:290px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111816; --surface:#172020; --ink:#e2ebe8; --muted:#97a8a3; --line:#28332f;
+  --accent:#5fc4b9; --accent-soft:#173330; --accent-ink:#8fdcd2;
+  --exam:#eaa35c; --exam-soft:#2c2216; --warn:#ef9a86; --warn-soft:#2e1d19;
+  --graf:#9db4ee; --graf-soft:#1b2335;
+  --tag-t:#5fc4b9; --tag-c:#9fb0f0; --tag-e:#c3a8e6; --tag-h:#d9c062; --tag-s:#86cf95;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111816; --surface:#172020; --ink:#e2ebe8; --muted:#97a8a3; --line:#28332f;
+  --accent:#5fc4b9; --accent-soft:#173330; --accent-ink:#8fdcd2;
+  --exam:#eaa35c; --exam-soft:#2c2216; --warn:#ef9a86; --warn-soft:#2e1d19;
+  --graf:#9db4ee; --graf-soft:#1b2335;
+  --tag-t:#5fc4b9; --tag-c:#9fb0f0; --tag-e:#c3a8e6; --tag-h:#d9c062; --tag-s:#86cf95;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.65;margin:0;
+  padding-left:max(0px, env(safe-area-inset-left, 0px));padding-right:max(0px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--surface)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* ---------- barra superior (móvil) ---------- */
+.topbar{display:none;position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--surface);border-bottom:1px solid var(--line);
+  padding-block:10px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  align-items:center;gap:12px}
+.topbar .tb-title{font-weight:600;font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{font:inherit;font-size:14px;font-weight:500;background:var(--accent-soft);color:var(--accent-ink);border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+.btn:hover{filter:brightness(.97)}
+
+/* ---------- índice lateral ---------- */
+.nav{position:fixed;top:0;left:0;bottom:0;width:var(--nav-w);background:var(--surface);border-right:1px solid var(--line);
+  overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px)) max(18px, env(safe-area-inset-left,0px));z-index:35;font-size:14.5px;line-height:1.45}
+.nav .brand{font-weight:700;font-size:16px;letter-spacing:-.01em;margin:0 0 2px}
+.nav .sub{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+.search{position:relative;margin-bottom:10px}
+.search input{width:100%;font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.results{margin:6px 0 14px;display:flex;flex-direction:column;gap:2px;max-height:52vh;overflow-y:auto}
+.results:empty{display:none}
+.results button{all:unset;cursor:pointer;display:block;padding:7px 8px;border-radius:6px;font-size:13.5px}
+.results button:hover,.results button:focus-visible{background:var(--accent-soft)}
+.results .r-where{display:block;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.results mark{background:var(--exam-soft);color:inherit;padding:0 1px;border-radius:2px}
+.results .r-none{color:var(--muted);font-size:13px;padding:6px 8px}
+.prog{margin:4px 0 16px}
+.prog .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.prog small{color:var(--muted);font-size:12.5px}
+.nav h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 0 4px;font-weight:600}
+.nav ul{list-style:none;margin:0;padding:0}
+.nav li a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);padding:4px 8px;border-radius:6px}
+.nav li a:hover{background:var(--accent-soft)}
+.nav li a.active{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.nav .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+.nav .dot.done{background:var(--accent);border-color:var(--accent)}
+.nav .blk{font-size:12px;color:var(--muted);padding:6px 8px 0}
+
+/* ---------- contenido ---------- */
+main{margin-left:var(--nav-w);padding-block:40px 80px;padding-left:max(28px, env(safe-area-inset-left,0px));padding-right:max(28px, env(safe-area-inset-right,0px))}
+.wrap{max-width:46rem;margin:0 auto}
+section.tema,section.part{padding-top:24px;margin-top:56px;border-top:1px solid var(--line)}
+section.part:first-child{border-top:0;margin-top:0}
+.eyebrow{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600;margin:0 0 6px}
+h1{font-size:2.1rem;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:1.75rem;line-height:1.2;letter-spacing:-.015em;margin:0 0 8px;text-wrap:balance}
+h3{font-size:1.25rem;line-height:1.3;margin:2.2em 0 .5em;text-wrap:balance}
+h4{font-size:1.02rem;margin:1.6em 0 .3em;color:var(--ink)}
+p{margin:.6em 0}
+ul,ol{padding-left:1.3em;margin:.5em 0}
+li{margin:.2em 0}
+li::marker{color:var(--muted)}
+.srcline{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+.studied{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none;margin:4px 0 10px}
+.studied input{width:18px;height:18px;accent-color:var(--accent)}
+.lead{font-size:1.08rem}
+.objetivo{margin:18px 0}
+.objetivo strong:first-child{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:2px}
+.mapa{font-family:var(--f-mono);font-size:13.5px;line-height:1.9;background:var(--accent-soft);color:var(--accent-ink);padding:12px 16px;border-radius:10px;margin:18px 0 8px}
+.mapa b{font-weight:500}
+.mapa-label{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:22px 0 0;font-weight:600}
+.f{font-family:var(--f-mono);font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.f small{font-family:var(--f-body);color:var(--muted);font-size:13px;white-space:normal;display:block;margin-top:2px}
+code,.u{font-family:var(--f-mono);font-size:.9em}
+.def{margin:.5em 0}
+.def b{color:var(--accent-ink)}
+.ojo,.graf,.disc,.regla{border-left:3px solid;padding:8px 14px;margin:14px 0;border-radius:0 8px 8px 0}
+.ojo{border-color:var(--exam);background:var(--exam-soft)}
+.ojo::before{content:"🎯 OJO EXAMEN";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--exam);margin-bottom:2px}
+.graf{border-color:var(--graf);background:var(--graf-soft)}
+.graf::before{content:"📊 Qué muestra el gráfico";display:block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--graf);margin-bottom:2px}
+.disc{border-color:var(--warn);background:var(--warn-soft)}
+.disc::before{content:"El material no coincide";display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--warn);margin-bottom:2px}
+.regla{border-color:var(--accent);background:var(--accent-soft)}
+.regla::before{content:"Regla reutilizable";display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:2px}
+.ojo p,.graf p,.disc p,.regla p{margin:.3em 0}
+.ej{color:var(--ink)}
+.ej::before{content:"Ejemplo: ";font-weight:600;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:4px;padding:0 5px;line-height:1.6;vertical-align:2px;margin-right:4px;white-space:nowrap}
+.tag.t{color:var(--tag-t)}.tag.c{color:var(--tag-c)}.tag.e{color:var(--tag-e)}.tag.h{color:var(--tag-h)}.tag.s{color:var(--tag-s)}
+.tblw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.metodo{counter-reset:paso;list-style:none;padding:0;margin:12px 0}
+.metodo>li{counter-increment:paso;position:relative;padding-left:38px;margin:10px 0}
+.metodo>li::before{content:counter(paso);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:13px;display:grid;place-items:center}
+details{margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:15px;list-style-position:inside}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>.in{padding:6px 16px 12px}
+.qs{counter-reset:q;list-style:none;padding:0}
+.qs>li{counter-increment:q;padding-left:30px;position:relative;margin:8px 0}
+.qs>li::before{content:counter(q)".";position:absolute;left:0;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.ans>li{margin:9px 0}
+.ans b{color:var(--accent-ink)}
+.check{list-style:none;padding:0}
+.check li{padding-left:28px;position:relative;margin:6px 0}
+.check li::before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
+h3.rep{margin-top:2.4em}
+.atajos{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:6px 18px;margin:10px 0;padding:0;list-style:none}
+.atajos li{font-size:15px}
+.atajos b{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;margin:10px 0}
+.small{font-size:14px;color:var(--muted)}
+.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%{background:var(--exam-soft)}100%{background:transparent}}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+.cols2>*{min-width:0}
+main .scrim,.scrim{display:none}
+hr.soft{border:0;border-top:1px dashed var(--line);margin:28px 0}
+
+@media (max-width: 1000px){
+  .topbar{display:flex}
+  .nav{transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.18);width:min(320px, 88vw)}
+  .nav.open{transform:none}
+  main{margin-left:0;padding-block:20px 64px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+  html{scroll-padding-top:64px}
+  .scrim.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:34}
+  body{font-size:16.5px}
+  h1{font-size:1.75rem} h2{font-size:1.5rem}
+  .cols2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+
+<header class="topbar">
+  <button class="btn" id="menuBtn" aria-controls="nav" aria-expanded="false">Índice</button>
+  <span class="tb-title">Energías Renovables · apunte</span>
+  <button class="btn" id="searchBtn">Buscar</button>
+</header>
+
+<nav class="nav" id="nav" aria-label="Índice del apunte">
+  <p class="brand">Energías Renovables</p>
+  <p class="sub">Máster Gestión Ambiental y Energética · UNIR · Q2 2026</p>
+  <div class="search">
+    <label for="q" class="small" style="display:block;margin-bottom:4px">Buscador</label>
+    <input id="q" type="search" placeholder="Ej.: Betz, ODS 7, PCI, Pelton…" autocomplete="off">
+  </div>
+  <div class="results" id="results" role="list"></div>
+  <div class="prog"><div class="bar"><i id="progBar"></i></div><small id="progTxt">0 de 11 temas estudiados</small></div>
+
+  <h4>Inicio</h4>
+  <ul>
+    <li><a href="#inicio">Cómo usar este apunte</a></li>
+    <li><a href="#examen">Cómo te evalúan</a></li>
+    <li><a href="#transversal">Las 8 ideas que cruzan toda la materia</a></li>
+  </ul>
+  <h4>Temas</h4>
+  <div class="blk">Bloque 1 · Introducción</div>
+  <ul>
+    <li><a href="#t1"><span class="dot" data-dot="t1"></span>T1 · Contexto energético</a></li>
+  </ul>
+  <div class="blk">Bloque 2 · Energía solar</div>
+  <ul>
+    <li><a href="#t2"><span class="dot" data-dot="t2"></span>T2 · Solar térmica</a></li>
+    <li><a href="#t3"><span class="dot" data-dot="t3"></span>T3 · Solar termoeléctrica</a></li>
+    <li><a href="#t4"><span class="dot" data-dot="t4"></span>T4 · Fotovoltaica</a></li>
+  </ul>
+  <div class="blk">Bloque 3 · Renovables terrestres</div>
+  <ul>
+    <li><a href="#t5"><span class="dot" data-dot="t5"></span>T5 · Eólica</a></li>
+    <li><a href="#t6"><span class="dot" data-dot="t6"></span>T6 · Hidráulica</a></li>
+    <li><a href="#t7"><span class="dot" data-dot="t7"></span>T7 · Biomasa</a></li>
+    <li><a href="#t8"><span class="dot" data-dot="t8"></span>T8 · Biocombustibles</a></li>
+    <li><a href="#t9"><span class="dot" data-dot="t9"></span>T9 · Geotérmica</a></li>
+  </ul>
+  <div class="blk">Bloque 4 · Energías del mar</div>
+  <ul>
+    <li><a href="#t10"><span class="dot" data-dot="t10"></span>T10 · Energía del mar</a></li>
+  </ul>
+  <div class="blk">Bloque 5 · Proyectos</div>
+  <ul>
+    <li><a href="#t11"><span class="dot" data-dot="t11"></span>T11 · Análisis económico</a></li>
+  </ul>
+  <h4>Aplicación práctica</h4>
+  <ul>
+    <li><a href="#tp">Qué aprender de los TP</a></li>
+    <li><a href="#act1">Act. 1 · Solar térmica ACS</a></li>
+    <li><a href="#act2">Act. 2 · Recurso hidráulico</a></li>
+    <li><a href="#act3">Act. 3 · Biomasa con SAM</a></li>
+  </ul>
+  <h4>Repaso</h4>
+  <ul>
+    <li><a href="#formulario">Formulario mínimo</a></li>
+    <li><a href="#cifras">Cifras que sí hay que saber</a></li>
+    <li><a href="#atajos">Atajos mentales</a></li>
+    <li><a href="#errores">Errores que más puntos cuestan</a></li>
+    <li><a href="#pendiente">Material que falta</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+<div class="wrap">
+
+<section class="part" id="inicio">
+  <p class="eyebrow">Apunte de estudio</p>
+  <h1>Energías Renovables, desde cero y para aprobar</h1>
+  <p class="lead">Esto no es un resumen de todo lo que hay en el aula. Es lo que hace falta entender y recordar para el test de cada tema, para los casos prácticos del examen y para no perder puntos tontos en las actividades.</p>
+  <p>Está armado con el material oficial que tenemos cargado: los PDF de <em>Ideas clave</em> de los Temas 1 y 2 (con sus tests), las diapositivas de las clases 1 a 17, las hojas de problemas con sus soluciones, el formulario de la asignatura y las resoluciones de las Actividades 1 y 2. Cuando un dato sale solo de la clase y no del manual, está marcado.</p>
+
+  <h3 style="margin-top:1.4em">Cómo leer las etiquetas</h3>
+  <p>La regla más importante del apunte: no confundir lo que es teoría con lo que es una decisión de un ejercicio. Por eso cada cosa lleva su etiqueta cuando hace falta.</p>
+  <div class="legend">
+    <span><span class="tag t">Temario</span> dato de <em>Ideas clave</em> o del manual</span>
+    <span><span class="tag c">Clase</span> lo dijo o enfatizó el profesor</span>
+    <span><span class="tag e">Ejemplo de clase</span> caso ilustrativo, no regla</span>
+    <span><span class="tag h">Hipótesis del TP</span> dato fijado por un enunciado</span>
+    <span><span class="tag s">Solución propuesta</span> resultado de un ejercicio concreto</span>
+  </div>
+  <div class="ojo"><p>Marca lo que conviene memorizar: definiciones probables, cifras que aparecen varias veces, trampas de los tests.</p></div>
+  <div class="disc"><p>Avisa cuando dos documentos de la asignatura dicen cosas distintas. No se corrige nada en silencio: se muestra qué dice cada uno.</p></div>
+  <p class="small">Marcá cada tema como estudiado con la casilla de su cabecera; el progreso queda guardado en este navegador. El buscador del índice encuentra conceptos en todo el apunte.</p>
+  <div class="disc"><p><b>Estado del material:</b> solo hay <em>Ideas clave</em> en PDF de los Temas 1 y 2. Los Temas 3 a 10 están construidos con las clases, los problemas y el formulario; el Tema 11, solo con el formulario. En esos temas los tests del manual no están disponibles, así que las preguntas de repaso son mías, basadas en lo que el profesor dijo que «entra en el test». La lista completa está en <a href="#pendiente">Material que falta</a>.</p></div>
+</section>
+
+<section class="part" id="examen">
+  <p class="eyebrow">Antes de estudiar</p>
+  <h2>Cómo te evalúan</h2>
+  <p>Saber cómo se reparte la nota cambia cómo conviene estudiar. Todo esto sale de la Clase 1 y de lo que el profesor repitió en las clases 10 a 17.</p>
+  <div class="tblw"><table>
+    <tr><th>Pieza</th><th>Peso</th><th>Qué implica</th></tr>
+    <tr><td>Actividad 1 (individual, solar térmica)</td><td>5,0 pts</td><td>Entregada el 09/10/2026</td></tr>
+    <tr><td>Actividad 2 (grupal, recurso hidráulico)</td><td>4,2 pts</td><td>Entregada el 13/11/2026</td></tr>
+    <tr><td>Actividad 3 (grupal, biomasa con SAM)</td><td>4,2 pts</td><td>Entrega <b>04/12/2026, 23:59</b></td></tr>
+    <tr><td>Tests por tema (T1 a T11)</td><td>0,1 pts c/u</td><td>Fecha límite 10/01/2027</td></tr>
+    <tr><td>Asistencia</td><td>0,25 por clase, tope 0,5</td><td>—</td></tr>
+    <tr><td>Examen final</td><td>—</td><td>Semana del 04 al 08/01/2027</td></tr>
+  </table></div>
+  <p>La evaluación continua suma hasta 15 puntos posibles, pero cuenta como máximo 10.</p>
+  <div class="ojo">
+    <p><b>Formato del examen según el profesor <span class="tag c">Clase</span>:</b> 90 minutos y <b>8 de los 10 puntos son casos prácticos</b>. Lo repitió en las clases de hidráulica, biomasa, biocombustibles y mar. Ejemplo que dio: el caso práctico de biomasa vale 2 puntos, 1 por una pregunta de concepto y 1 por el cálculo.</p>
+    <p>Las constantes y las fórmulas «de ficha» (curva del captador, PCI con humedad) las da el enunciado. <b>Las conversiones y las fórmulas del método las tenés que saber vos.</b></p>
+  </div>
+  <p>Conclusión práctica: el multiple choice importa para los tests de cada tema, pero el examen se gana sabiendo resolver casos. Por eso cada tema tiene un bloque <b>«Caso tipo examen»</b> con el método paso a paso. La Clase 20 será de recomendaciones para el examen; cuando la tengas, conviene sumarla.</p>
+</section>
+
+<section class="part" id="transversal">
+  <p class="eyebrow">Lo que sirve en todos los temas</p>
+  <h2>Las 8 ideas que cruzan toda la materia</h2>
+  <p>El profesor insiste en que «cambia el recurso; el método, no». Estas ideas aparecen en todas las clases y son las que más puntos salvan en los casos prácticos.</p>
+  <ol class="metodo">
+    <li><b>Potencia no es energía.</b> Potencia (kW, MW) es el ritmo en un instante; energía (kWh, MWh) es la cantidad acumulada. Energía = potencia × horas. Instalar 76 GW no es producir 76 GW siempre.</li>
+    <li><b>El método de cuatro pasos:</b> demanda → recurso → generador → ajuste. Primero qué necesito, después qué instalo. Sirve para solar, eólica, hidráulica, biomasa y geotermia.</li>
+    <li><b>Los rendimientos en cadena se multiplican</b> (turbina × generador, espejo × ciclo). Nunca se suman ni se promedian.</li>
+    <li><b>Para obtener energía útil se divide por el rendimiento:</b> la energía que entra siempre es mayor que la útil. Si te sale menor, multiplicaste.</li>
+    <li><b>Conversiones que no perdonan:</b> 1 kWh = 3,6 MJ · 1 MWh = 3.600 MJ (no 1.000) · 1 kJ/s = 1 kW · 1 kWh = 3,6·10⁶ J · año = 8.760 h.</li>
+    <li><b>Lo que no puede ser fraccionario se redondea hacia arriba:</b> captadores, heliostatos, módulos, sondeos. Con uno menos no llegás.</li>
+    <li><b>Manda el enunciado.</b> Si el enunciado fija un dato (Qe = caudal medio, Qmt/Qe = 0,40), se usa ese aunque el manual diga otro. Si pensás que otro valor sería mejor, se comenta en las hipótesis, pero no se cambia.</li>
+    <li><b>Comprobá que el resultado tenga sentido</b> y traducilo: viviendas abastecidas, factor de capacidad, comparación con una planta real. Un factor de capacidad del 100 % en una renovable es señal de error.</li>
+  </ol>
+  <h4>Dos fórmulas de clase que valen para todos los temas</h4>
+  <div class="f">E = P · 8.760 · FC &nbsp;&nbsp;⇔&nbsp;&nbsp; E = P · h<sub>eq</sub><small>Energía anual a partir de la potencia y el factor de capacidad (o las horas equivalentes). El denominador del FC son las 8.760 h del año, no las de funcionamiento.</small></div>
+  <div class="f">CO₂ evitado = E · FE<small>Con el factor de emisión de la fuente que se sustituye: carbón ≈ 1 t CO₂/MWh; ciclo combinado ≈ 0,45 t CO₂/MWh.</small></div>
+</section>
+
+<section class="tema" id="t1" data-tema="t1" data-name="T1 · Contexto energético">
+  <p class="eyebrow">Bloque 1 · Introducción</p>
+  <h2>Tema 1 · Contexto energético y ambiental de las renovables</h2>
+  <p class="srcline">Fuentes: Ideas clave del Tema 1 (con test) · Clases 1 y 2 · Formulario</p>
+  <label class="studied"><input type="checkbox" class="estudiado" data-tema="t1"> Marcar como estudiado</label>
+
+  <div class="objetivo"><strong>Objetivo del tema</strong>Entender por qué se reemplaza la energía fósil por renovable, qué acuerdos y planes empujan ese cambio (ONU → UE → España) y por qué el sector eléctrico es el que más avanzó en descarbonización. Es el tema con más fechas, porcentajes y nombres de planes: el típico material de multiple choice.</div>
+
+  <p class="mapa-label">Mapa rápido</p>
+  <div class="mapa"><b>DESARROLLO SOSTENIBLE</b> (Brundtland 1987) → <b>4 MOTIVOS</b> para dejar el fósil → <b>ACUERDOS GLOBALES</b> (ODS 7, París) → <b>LA UE LOS HACE OBLIGATORIOS</b> (Pacto Verde, Objetivo 55, REPowerEU) → <b>ESPAÑA</b> (PNIEC, PRTR, PERTE ERHA) → <b>DESCARBONIZACIÓN</b> (el eléctrico va primero) → <b>OTRAS PALANCAS</b> (eficiencia, almacenamiento, H₂…)</div>
+
+  <h3 id="t1-sostenible">1. Desarrollo sostenible: el punto de partida</h3>
+  <p class="def"><b>Qué es:</b> el desarrollo que satisface las necesidades actuales sin comprometer la capacidad de las futuras generaciones de satisfacer las suyas. Es la definición del informe <em>Nuestro futuro común</em> de la ONU, conocido como <b>Informe Brundtland (1987)</b>.</p>
+  <p><b>De dónde viene la preocupación:</b> del informe del Club de Roma, <em>Los límites del crecimiento</em> (Meadows, MIT, <b>1972</b>). Su conclusión: la Tierra tiene un límite para producir recursos y para recuperarse; si se seguía consumiendo y contaminando al mismo ritmo, el planeta podía colapsar en unos cien años.</p>
+  <p><b>Las tres dimensiones</b>, que tienen que estar en equilibrio:</p>
+  <ul>
+    <li><b>Ambiental:</b> usar los recursos sin agotarlos ni degradar el planeta.</li>
+    <li><b>Económica:</b> crecimiento equilibrado, sin grandes brechas entre niveles económicos.</li>
+    <li><b>Social:</b> cohesión social estable y calidad de vida duradera.</li>
+  </ul>
+  <div class="ojo"><p><b>Brundtland 1987</b> = primera definición de desarrollo sostenible. <b>Club de Roma 1972</b> = origen de la concienciación.</p><p>Pregunta del test: «la sostenibilidad tiene su origen en la concienciación sobre…» → <b>la capacidad limitada de la Tierra para producir recursos</b>. No es el consumo energético ni la justicia social.</p></div>
+
+  <h3 id="t1-porque">2. Por qué se desarrollan las renovables</h3>
+  <p>Los fósiles siguen siendo la base de la actividad humana y son responsables de casi tres cuartas partes de las emisiones de los últimos veinte años. El desarrollo sostenible pone el foco en <b>cuatro motivos</b>:</p>
+  <ul>
+    <li><b>Finitud:</b> se acaban. Estimación de BP (2011): petróleo en 2052, gas en 2060, carbón en 2090.</li>
+    <li><b>Contaminación</b> atmosférica por la combustión.</li>
+    <li><b>Cambio climático</b> por las emisiones de gases de efecto invernadero (GEI).</li>
+    <li><b>Dependencia</b> de combustibles importados, muchas veces de países con contextos políticos complejos (gas y petróleo ruso, norte de África).</li>
+  </ul>
+  <p>Lo que aportan las renovables: menos intensidad de emisiones (sobre todo en electricidad), más seguridad de suministro y más independencia energética.</p>
+  <div class="graf"><p>Aunque las renovables crecieron, <b>cerca del 80 % de la energía total consumida en 2020 seguía siendo fósil</b> (REN21). La transición está lejos de terminar.</p></div>
+
+  <h3 id="t1-ods7">3. Agenda 2030 y ODS 7</h3>
+  <p>La <b>Agenda 2030</b> de la ONU (firmada en <b>2015</b>) fija <b>17 Objetivos de Desarrollo Sostenible</b>. El que va directo a nuestra materia es el <b>ODS 7: «Energía asequible y no contaminante»</b>: acceso seguro, sostenible y asequible a la energía para todos.</p>
+  <p>Por qué hace falta, según los datos que da el temario:</p>
+  <ul>
+    <li>El <b>13 %</b> de la población mundial no tiene electricidad.</li>
+    <li>3.000 millones de personas cocinan y se calientan con madera, carbón o restos animales.</li>
+    <li>La energía representa <b>alrededor del 60 % de las emisiones globales de GEI</b>. Por eso está en el centro de cualquier acuerdo climático.</li>
+  </ul>
+  <p><b>Metas del ODS 7 para 2030:</b> acceso universal a energía asequible, fiable y moderna · aumentar sustancialmente las renovables · <b>duplicar la tasa de mejora de la eficiencia energética</b> · más cooperación internacional en I+D e inversión · ampliar infraestructura en países en desarrollo.</p>
+  <div class="ojo"><p>Trampa del test: es el ODS <b>número 7</b> (no el 6 ni el 8) y se llama <b>«Energía asequible y no contaminante»</b>, no «Energías limpias».</p></div>
+
+  <h3 id="t1-cumbres">4. Cumbres y el Acuerdo de París</h3>
+  <div class="tblw"><table>
+    <tr><th>Hito</th><th>Qué dejó</th></tr>
+    <tr><td>Cumbre de la Tierra, Río 1992</td><td>Convención Marco de la ONU sobre Cambio Climático (CMNUCC) → llevó al <b>Protocolo de Kioto (1997)</b></td></tr>
+    <tr><td>Johannesburgo 2002 · Río+20 2012</td><td>Continuidad (no hace falta detallar)</td></tr>
+    <tr><td><b>COP21, París 2015</b></td><td><b>Acuerdo de París</b>, unánime entre los países de la CMNUCC</td></tr>
+    <tr><td>COP26, Glasgow 2021</td><td>Reafirma París y subraya la <b>urgencia</b>: hay que acelerar</td></tr>
+    <tr><td>COP27, Egipto 2022</td><td>—</td></tr>
+  </table></div>
+  <p><b>Acuerdo de París, sus dos objetivos:</b> (1) limitar el calentamiento global a <b>1,5 °C</b> respecto a la era preindustrial y (2) limitar las emisiones de GEI.</p>
+  <div class="ojo"><p>Respuesta del test: los dos objetivos de París son <b>limitar el calentamiento global y limitar las emisiones de gases</b>.</p></div>
+
+  <h3 id="t1-vinculante">5. ¿Son obligatorios estos acuerdos?</h3>
+  <p>No de forma directa. Los acuerdos internacionales (COP, Agenda 2030) <b>no son vinculantes por sí solos</b>. La UE los ratifica y los convierte en obligatorios para sus miembros mediante <b>reglamentos y directivas</b>, que luego cada país <b>transpone</b> a su ley. Además, la UE les pone presupuesto.</p>
+  <div class="ojo"><p>Pregunta del test sobre la COP27: «¿son vinculantes?» → <b>No de manera directa, porque necesitan un proceso de transposición</b>. Ojo con «no son obligatorios» (incompleta) y con «sí, con sanciones» (falsa).</p></div>
+  <p>Antecedentes en la UE: la <b>Directiva de Renovables de 2009 (2009/28/CE)</b> fijó un <b>20 % de renovables para 2020</b>. España ya tenía desde los años 90 el <b>«régimen especial»</b>, que apoyaba renovables y cogeneración. La eólica y la fotovoltaica crecieron más que el resto por ser sencillas de instalar, tecnologías disponibles y más rentables.</p>
+
+  <h3 id="t1-ue">6. Los planes de la UE</h3>
+  <p>Todos cuelgan del <b>Pacto Verde Europeo (European Green Deal)</b>, presentado en <b>diciembre de 2019</b>: hoja de ruta de eficiencia, descarbonización, economía circular y lucha contra la contaminación. Su meta: que Europa sea el <b>primer continente climáticamente neutro en 2050</b>.</p>
+  <h4>Objetivo 55 («Fit for 55»)</h4>
+  <p>Paquete de medidas dentro del Pacto Verde que convierte en <b>obligación legal reducir las emisiones de GEI al menos un 55 % para 2030 respecto a 1990</b>. En renovables, sube el objetivo de la Directiva de 2018 (2018/2001) del <b>32 % al 40 %</b> del consumo energético de la UE. Subobjetivos por sector: 49 % de renovables en edificios en 2030; industria +1,1 % anual; hidrógeno verde en industria +50 %; calefacción +0,8 % y refrigeración +1,1 % anual; transporte con ~5 % de combustibles renovables. También agiliza trámites y fija criterios para la biomasa forestal.</p>
+  <h4>REPowerEU</h4>
+  <p>Plan aprobado como consecuencia de la <b>guerra de Ucrania</b> para <b>reducir rápido la dependencia del gas ruso</b> y acelerar la transición. Dotado con <b>300.000 M€</b>. Medidas clave:</p>
+  <ul>
+    <li>Sube el objetivo renovable de 2030 del 40 % al <b>45 %</b> (+5 puntos sobre Objetivo 55).</li>
+    <li>Estrategia solar: duplicar la fotovoltaica para 2025 e instalar <b>600 GW en 2030</b>; obligación de paneles en tejados de edificios nuevos (públicos, comerciales y residenciales).</li>
+    <li>Duplicar el ritmo de bombas de calor; integrar geotermia y solar térmica en redes de calor.</li>
+    <li>Permisos más ágiles: las renovables pasan a ser de <b>interés público superior</b>.</li>
+    <li>Hidrógeno renovable: 10 Mt de producción propia + 10 Mt importadas en 2030.</li>
+    <li>Plan de biometano (el material indica 35 millones de m³ en 2030).</li>
+  </ul>
+  <p class="small">El temario dice además que REPowerEU apunta a un 66 % de renovables en 2050. Es cifra de contexto.</p>
+  <div class="tblw"><table>
+    <tr><th>Plan</th><th>Año</th><th>Objetivo clave</th></tr>
+    <tr><td>Pacto Verde Europeo</td><td>2019</td><td>Neutralidad climática en 2050</td></tr>
+    <tr><td>Objetivo 55</td><td>—</td><td>−55 % GEI en 2030 (vs 1990) · 40 % renovables</td></tr>
+    <tr><td>REPowerEU</td><td>post-Ucrania</td><td>Menos gas ruso · 45 % renovables · 600 GW solar 2030 · 300.000 M€</td></tr>
+    <tr><td>Directiva 2009/28/CE</td><td>2009</td><td>20 % renovables en 2020</td></tr>
+    <tr><td>Directiva 2018/2001</td><td>2018</td><td>32 % renovables (lo que Objetivo 55 sube a 40 %)</td></tr>
+  </table></div>
+  <div class="ojo"><p>Test: el objetivo de renovables de la nueva Directiva según <b>Objetivo 55 es el 40 %</b>. El 32 % es el de la directiva vieja y el 45 % es el de REPowerEU: son las dos trampas.</p><p>Test: la causa de REPowerEU. Las dos opciones tentadoras son «la guerra de Ucrania» y «la urgencia por dejar de depender del gas ruso». El texto define el plan como «reducir rápidamente la dependencia del gas ruso», así que la respuesta más ajustada es <b>la dependencia del gas ruso</b>; la guerra es el detonante. (Respuesta deducida del texto: el test no trae solucionario.)</p></div>
+
+  <h3 id="t1-espana">7. España: los planes</h3>
+  <p>En 2019 el Gobierno creó el <b>Marco Estratégico de Energía y Clima</b>, con tres piezas: el anteproyecto de <b>Ley de Cambio Climático y Transición Energética</b>, el <b>PNIEC 2021-2030</b> y la <b>Estrategia de Transición Justa</b>.</p>
+  <div class="tblw"><table>
+    <tr><th>Plan</th><th>Qué es</th><th>Cifras</th></tr>
+    <tr><td><b>PNIEC</b> (Plan Nacional Integrado de Energía y Clima)</td><td>Marco regulatorio para cumplir París</td><td>Temario: <b>42 %</b> renovables sobre uso final · <b>74 %</b> de la generación eléctrica renovable · 241.000 M€ (38 % para renovables)</td></tr>
+    <tr><td><b>PRTR</b> (Plan de Recuperación), componente 7</td><td>Plan post-COVID; el componente 7 es para renovables</td><td>Marco normativo · Estrategia Nacional de Autoconsumo · comunidades energéticas · innovación (eólica marina, biogás, I+D)</td></tr>
+    <tr><td><b>PERTE ERHA</b></td><td>Proyecto estratégico de Energías Renovables, Hidrógeno renovable y Almacenamiento: cadenas de valor españolas (foco en eólica marina)</td><td>16.370 M€ · 2022-2026 · 280.000 empleos · sello «Energía NextGen»</td></tr>
+  </table></div>
+  <div class="disc"><p><b>El material de UNIR indica</b> (Ideas clave, PNIEC 2021-2030): 42 % de renovables sobre energía final, 74 % de electricidad renovable y 241.000 M€ de inversión.</p><p><b>La Clase 2 usa el PNIEC 2023-2030</b> actualizado: 81 % de electricidad renovable, 48 % sobre energía final, 62 GW eólica, 76 GW fotovoltaica, 22,5 GW de almacenamiento, 308.000 M€ y unos 522.000 empleos.</p><p>Para el test del Tema 1 lo más seguro es el dato del PDF; si la pregunta menciona «PNIEC actualizado» o 2023, el de clase. Si querés, lo verifico con fuentes externas.</p></div>
+
+  <h3 id="t1-descarb">8. Descarbonización del sector eléctrico</h3>
+  <p class="def"><b>Descarbonización:</b> reducir las emisiones de GEI, sobre todo CO₂, para evitar que suba la temperatura del planeta. En el sector eléctrico se consigue principalmente reemplazando generación fósil por renovable.</p>
+  <div class="graf"><p>Penetración de renovables por sector en 2019 (REN21): <b>electricidad 28 %</b>, calefacción y refrigeración 11 %, <b>transporte 3,7 %</b> (y solo creció un 1 % en diez años). El eléctrico es el más avanzado porque la fotovoltaica y la eólica producen electricidad directamente y crecieron muchísimo; el transporte es el más atrasado.</p></div>
+  <p><b>Quién emite más dentro del sector eléctrico:</b> las centrales de generación (no la red ni el consumo).</p>
+  <div class="tblw"><table>
+    <tr><th>Central</th><th>Emisiones</th><th>Comentario</th></tr>
+    <tr><td><b>Carbón</b></td><td>≈ <b>1 t CO₂/MWh</b> (3,66 kg CO₂ por kg de carbón)</td><td>La más contaminante. En España ya solo el 1,1 % del mix <span class="tag c">Clase</span></td></tr>
+    <tr><td><b>Ciclo combinado</b> (gas natural)</td><td>≈ <b>450 kg CO₂/MWh</b></td><td>Menos que el carbón</td></tr>
+    <tr><td>Cogeneración</td><td>Similar al ciclo combinado si usa gas</td><td>Produce calor y electricidad a la vez: más eficiente. Con biomasa, emisiones «netamente nulas»</td></tr>
+    <tr><td>Valorización de residuos</td><td>Variable</td><td>Depende de lo que se incinera</td></tr>
+  </table></div>
+  <p>El gran reto es sustituir las térmicas de carbón y los ciclos combinados, que son la mayor parte de la generación mundial. Un <b>paso intermedio</b> puede ser la cogeneración y la valorización de residuos, que emiten bastante menos.</p>
+  <p><b>Net Zero:</b> escenarios que prevén <b>−45 % de emisiones en 2030 respecto a 2005</b> (55 % en la UE) y <b>neutralidad climática en 2050</b>, es decir, que el CO₂ emitido lo absorban bosques y océanos. La fotovoltaica y la eólica son las protagonistas.</p>
+  <div class="ojo"><p>Test: la generación eléctrica que más emite es la <b>térmica de carbón</b>. No la biomasa, ni la nuclear, ni el ciclo combinado.</p><p>Cuidado con las bases: Net Zero mide contra <b>2005</b>; Objetivo 55 mide contra <b>1990</b>.</p></div>
+
+  <h3 id="t1-palancas">9. Otras palancas de descarbonización</h3>
+  <p>Sirven para todos los sectores, no solo el eléctrico:</p>
+  <ul>
+    <li><b>Economía circular:</b> producir reutilizando y reciclando, sin extraer materias primas nuevas. Reduce extracción, fomenta reciclaje y baja emisiones (por eso en el test la respuesta es «todas son correctas»).</li>
+    <li><b>Eficiencia energética:</b> obtener lo mismo con menos energía. <span class="ej">mejor aislamiento en una vivienda → menos climatización → menos emisiones.</span></li>
+    <li><b>Almacenamiento:</b> resuelve la <b>principal debilidad de las renovables, la intermitencia</b>. El <b>bombeo hidráulico</b> es la tecnología más implantada y con más capacidad del mundo; las baterías crecen rápido (su coste bajó un 93 % desde 2010, según la clase).</li>
+    <li><b>Combustibles alternativos:</b> hidrógeno verde (hecho con renovables), para industria y transporte pesado.</li>
+    <li><b>Smart grids:</b> red eléctrica digital, <b>bidireccional</b>, flexible y automatizada: menos pérdidas y más calidad y seguridad.</li>
+  </ul>
+  <p class="ej">una batería guarda los excedentes solares del mediodía y los entrega a la noche, cuando la fotovoltaica no produce.</p>
+
+  <h3 id="t1-clase">10. Lo que el profesor agregó en clase</h3>
+  <p>La Clase 2 planteó un diagnóstico de la situación actual para un comité de dirección. Ideas que conviene tener, aunque son de contexto <span class="tag c">Clase</span>:</p>
+  <ul>
+    <li>España: <b>56,8 % de electricidad renovable en 2024</b>, récord; primer gran país de la UE en superar el 50 %. En la Clase 1 se cita 55,5 % para 2025.</li>
+    <li>Las renovables ya son lo más barato: el <b>91 %</b> de los proyectos nuevos cuesta menos que la alternativa fósil; la fotovoltaica bajó un <b>90 %</b> desde 2010 (IRENA).</li>
+    <li>Meta COP28: <b>triplicar</b> la capacidad renovable mundial para 2030.</li>
+    <li><b>Conclusión del caso:</b> hoy el cuello de botella no es la tecnología ni el coste, sino la <b>red eléctrica y los permisos</b>. Palanca prioritaria: red, almacenamiento y tramitación.</li>
+  </ul>
+  <p>Vocabulario del sector que usó: <b>curtailment</b> (tirar energía renovable por falta de red o demanda), <b>PPA</b> (contratos de compraventa a largo plazo que dan bancabilidad), <b>canibalización de precios</b> (mucha solar → precios cercanos a 0 al mediodía), <b>capacidad real ≠ nominal</b>.</p>
+
+  <h3 class="rep" id="t1-preg">¿Qué debería saber responder?</h3>
+  <ol class="qs">
+    <li>¿Qué informe dio la primera definición de desarrollo sostenible y qué dice?</li>
+    <li>¿Cuáles son las tres dimensiones del desarrollo sostenible?</li>
+    <li>¿Cuáles son los cuatro motivos para sustituir los combustibles fósiles?</li>
+    <li>¿Qué ODS se relaciona con las renovables y cómo se llama exactamente?</li>
+    <li>¿Cuáles son los dos objetivos del Acuerdo de París?</li>
+    <li>¿Los acuerdos de una COP obligan directamente a España?</li>
+    <li>¿Qué diferencia hay entre Objetivo 55 y REPowerEU?</li>
+    <li>¿Qué porcentaje de renovables fija Objetivo 55 y cuál REPowerEU?</li>
+    <li>¿Por qué el sector eléctrico es el más fácil de descarbonizar?</li>
+    <li>¿Qué central eléctrica emite más CO₂ por MWh y cuánto?</li>
+    <li>¿Qué tecnología de almacenamiento es la más implantada del mundo?</li>
+    <li>¿Qué significan las siglas PERTE ERHA?</li>
+  </ol>
+  <details><summary>Ver respuestas</summary><div class="in"><ol class="ans">
+    <li><b>Informe Brundtland (1987), «Nuestro futuro común»:</b> satisfacer las necesidades actuales sin comprometer las de las generaciones futuras.</li>
+    <li><b>Ambiental, económica y social</b>, en equilibrio.</li>
+    <li><b>Finitud, contaminación, cambio climático y dependencia energética.</b></li>
+    <li><b>ODS 7, «Energía asequible y no contaminante».</b></li>
+    <li><b>Limitar el calentamiento a 1,5 °C y limitar las emisiones de GEI.</b></li>
+    <li><b>No directamente.</b> La UE los vuelve vinculantes con directivas y reglamentos, y España los transpone.</li>
+    <li><b>Objetivo 55</b> es el paquete climático (−55 % GEI en 2030, 40 % renovables). <b>REPowerEU</b> nace por la guerra de Ucrania para cortar la dependencia del gas ruso y sube el objetivo renovable al 45 %.</li>
+    <li><b>40 % y 45 %</b> respectivamente (la directiva de 2018 tenía 32 %).</li>
+    <li>Porque las tecnologías que producen electricidad (<b>fotovoltaica y eólica</b>) están maduras y crecieron mucho; en calor y transporte la sustitución es más difícil.</li>
+    <li>La <b>térmica de carbón</b>, ≈ 1 t CO₂/MWh (el ciclo combinado, ≈ 0,45).</li>
+    <li>El <b>bombeo hidráulico</b>.</li>
+    <li>Proyecto Estratégico para la Recuperación y Transformación Económica de <b>Energías Renovables, Hidrógeno renovable y Almacenamiento</b>.</li>
+  </ol></div></details>
+
+  <h3 class="rep" id="t1-check">✅ Si mañana rindiera, debería recordar…</h3>
+  <ul class="check">
+    <li>Club de Roma 1972 (límites del crecimiento) → Brundtland 1987 (definición).</li>
+    <li>Tres dimensiones: ambiental, económica, social.</li>
+    <li>Cuatro motivos: finitud, contaminación, cambio climático, dependencia.</li>
+    <li>ODS 7 «Energía asequible y no contaminante»; la energía ≈ 60 % de las emisiones de GEI.</li>
+    <li>París 2015 (COP21): 1,5 °C + limitar GEI.</li>
+    <li>Acuerdos internacionales no son vinculantes; la UE los vuelve obligatorios con directivas.</li>
+    <li>Pacto Verde 2019 → neutralidad 2050.</li>
+    <li>Objetivo 55 → −55 % GEI vs 1990 y 40 % renovables (antes 32 %).</li>
+    <li>REPowerEU → menos gas ruso, 45 % renovables, 600 GW solar 2030.</li>
+    <li>España: PNIEC (42 % final / 74 % eléctrico según el PDF), PRTR componente 7, PERTE ERHA.</li>
+    <li>Renovables por sector: electricidad 28 % · calor 11 % · transporte 3,7 %.</li>
+    <li>Carbón ≈ 1 t CO₂/MWh, ciclo combinado ≈ 0,45.</li>
+    <li>Net Zero: −45 % en 2030 respecto a 2005 y neutralidad en 2050.</li>
+    <li>Almacenamiento resuelve la intermitencia; bombeo es lo más implantado.</li>
+  </ul>
+</section>
+
+<section class="tema" id="t2" data-tema="t2" data-name="T2 · Solar térmica">
+  <p class="eyebrow">Bloque 2 · Energía solar</p>
+  <h2>Tema 2 · Energía solar térmica</h2>
+  <p class="srcline">Fuentes: Ideas clave del Tema 2 (con test) · Clases 3, 4 y 8 · Problemas Tema 2 · Formulario</p>
+  <label class="studied"><input type="checkbox" class="estudiado" data-tema="t2"> Marcar como estudiado</label>
+
+  <div class="objetivo"><strong>Objetivo del tema</strong>Entender cómo llega la radiación del sol a una superficie, cómo un captador la convierte en calor y cómo se dimensiona una instalación de agua caliente sanitaria (ACS). Es la base de la Actividad 1 y de un caso práctico seguro del examen: demanda → radiación en el plano → rendimiento → superficie → número de captadores.</div>
+
+  <p class="mapa-label">Mapa rápido</p>
+  <div class="mapa"><b>RADIACIÓN</b> (directa + difusa + albedo) → <b>GEOMETRÍA SOLAR</b> (ángulos, inclinación, sombras) → <b>DATO DE RADIACIÓN</b> (PVGIS, H en el plano inclinado) → <b>CAPTADOR</b> (balance, curva de rendimiento) → <b>COMPONENTES</b> (captación, intercambio, acumulación, circuito) → <b>DIMENSIONADO ACS</b> (demanda mensual ÷ radiación × η) → <b>COMPROBACIONES</b> (exceso, fracción solar, CTE)</div>
+
+  <h3 id="t2-clasif">1. Qué es y cómo se clasifica</h3>
+  <p class="def"><b>Qué es:</b> aprovechar la radiación solar para calentar un fluido. A diferencia de la fotovoltaica, el producto es <b>calor</b>, no electricidad.</p>
+  <div class="tblw"><table>
+    <tr><th>Temperatura</th><th>Rango</th><th>Cómo se logra</th><th>Uso típico</th></tr>
+    <tr><td>Baja</td><td>Por debajo de la ebullición del agua</td><td>Captador plano, sin concentrar</td><td>ACS, calefacción, piscinas</td></tr>
+    <tr><td>Media</td><td>Más de 100 °C</td><td>Baja concentración</td><td>Calor de proceso industrial</td></tr>
+    <tr><td>Alta</td><td>Más de 400 °C</td><td>Alta concentración</td><td>Generar electricidad (Tema 3)</td></tr>
+  </table></div>
+  <div class="ojo"><p>La clasificación es <b>por temperatura</b> y cada salto está ligado a la concentración. Baja = sin concentrar; alta (&gt; 400 °C) = alta concentración.</p></div>
+
+  <h3 id="t2-radiacion">2. Física de la radiación que hace falta</h3>
+  <p>Cuando la radiación llega a un cuerpo, una parte se <b>refleja</b>, otra se <b>absorbe</b> y otra se <b>transmite</b> (lo atraviesa). En un captador queremos que el vidrio transmita mucho y que el absorbedor absorba casi todo.</p>
+  <p><b>Cuerpo negro:</b> el cuerpo ideal que absorbe toda la radiación que le llega y emite el máximo posible a su temperatura. No existe en la realidad; lo más parecido es el hollín (absortividad ≈ 0,96). Un cuerpo real emite según la <b>ley de Stefan-Boltzmann</b>:</p>
+  <div class="f">E = ε · σ · T⁴<small>ε = emisividad (0 a 1), σ = 5,67·10⁻⁸ W/m²K⁴, T en <b>kelvin</b>. Si ponés °C, el resultado es basura.</small></div>
+  <p><b>Irradiancia vs. irradiación</b>, la diferencia que más se confunde:</p>
+  <ul>
+    <li><b>Irradiancia (G):</b> potencia que llega por metro cuadrado en un instante. Unidad: <b>W/m²</b>.</li>
+    <li><b>Irradiación (H):</b> energía acumulada por metro cuadrado en un período (día, mes). Unidad: <b>kWh/m²</b> o MJ/m².</li>
+  </ul>
+  <p>Es el mismo par que potencia/energía de las ideas transversales.</p>
+  <p><b>Constante solar:</b> la irradiancia fuera de la atmósfera varía entre ≈ <b>1.395 W/m²</b> en el perihelio (enero, Tierra más cerca del Sol) y ≈ <b>1.308 W/m²</b> en el afelio (julio). De lo que llega, alrededor del 30 % se refleja al espacio y el 70 % se absorbe. Por longitud de onda: UV ≈ 7 %, visible ≈ 47 %, infrarrojo ≈ 46 % <span class="tag t">Temario</span> (contexto).</p>
+  <p><b>Componentes en la superficie:</b> <b>directa</b> (viene en línea recta desde el disco solar), <b>difusa</b> (dispersada por la atmósfera y las nubes, llega de todo el cielo) y <b>albedo</b> (reflejada por el suelo y el entorno). Las tres juntas forman la <b>radiación global</b>.</p>
+  <div class="ojo"><p><b>Global = directa + difusa + albedo.</b> Un captador plano aprovecha la global; los sistemas de concentración (Tema 3) solo la directa.</p></div>
+
+  <h3 id="t2-geometria">3. Geometría solar: dónde está el sol</h3>
+  <p>Para saber cuánta radiación recibe un captador hay que saber desde dónde llega el sol. Los ángulos que hay que reconocer:</p>
+  <ul>
+    <li><b>Declinación (δ):</b> ángulo del sol respecto del ecuador; oscila entre +23,45° (solsticio de verano) y −23,45° (invierno). Es la causa de las estaciones.</li>
+    <li><b>Ángulo cenital (θz):</b> entre la vertical y la dirección del sol.</li>
+    <li><b>Altura solar (γs):</b> entre el horizonte y el sol. Es el complementario: γs = 90° − θz.</li>
+    <li><b>Acimut (ψ):</b> orientación respecto del <b>sur</b> (origen 0°), negativo hacia el oeste y positivo hacia el este, según el convenio del material.</li>
+    <li><b>Inclinación (β):</b> ángulo del captador respecto del suelo horizontal.</li>
+  </ul>
+  <div class="f">FMA = 1 / cos θz<small>Factor de masa de aire: cuánta atmósfera atraviesa el rayo. Con el sol en el cenit vale 1; cuanto más bajo el sol, más atmósfera y más pérdida.</small></div>
+
+  <h4>Sombras y distancia entre filas</h4>
+  <p>Una fila de captadores le hace sombra a la de atrás. El caso más desfavorable es el mediodía del solsticio de invierno, cuando el sol está más bajo:</p>
+  <div class="f">γs,mín = 90° − φ − 23,45°<small>φ = latitud del lugar. Altura solar mínima al mediodía.</small></div>
+  <div class="f">d = B · cos β + B · sen β / tan γs,mín<small>B = longitud del captador. Primer término: lo que ocupa la proyección horizontal del captador. Segundo: la sombra que proyecta.</small></div>
+  <p>Longitud de una sombra cualquiera: s = L / tan γs (L = altura del obstáculo).</p>
+  <div class="ojo"><p><b>A más latitud, más separación entre filas</b>, porque el sol de invierno está más bajo y las sombras son más largas.</p></div>
+
+  <h3 id="t2-dato">4. El dato de radiación: de dónde sale y cómo no equivocarse</h3>
+  <p>El profesor dedicó buena parte de la Clase 8 a esto, porque es donde más se pierde puntos en la Actividad 1 <span class="tag c">Clase</span>. Herramientas: <b>PVGIS</b> (de la Comisión Europea, la que se usa en la asignatura) y NSRDB (EE. UU.).</p>
+  <p><b>Factor de inclinación k:</b> cuánto más recibe el plano inclinado que el horizontal.</p>
+  <div class="f">k = H(β) / H(0)<small>Las dos irradiaciones tienen que salir de <b>la misma fuente y el mismo período</b>. Mezclar PVGIS con otra base rompe el factor.</small></div>
+  <p>PVGIS no ve sombras cercanas: su horizonte tiene una resolución de unos 90 m, así que un edificio o un árbol al lado no aparecen. Esas sombras se analizan aparte.</p>
+  <h4>Las «seis líneas» que tiene que tener un dato de radiación <span class="tag c">Clase</span></h4>
+  <p>Un número de radiación sin contexto no sirve. Cuando lo uses o lo cites, aclarás: fuente y base de datos, ubicación, período (año concreto o media de años), plano (horizontal o inclinado con su β y orientación), unidad y paso temporal (diario, mensual).</p>
+  <h4>Errores típicos</h4>
+  <ul>
+    <li>Confundir <b>MJ/m²</b> con <b>kWh/m²</b> (1 kWh = 3,6 MJ).</li>
+    <li>Usar la radiación <b>horizontal</b> cuando el captador está inclinado (o al revés).</li>
+    <li>Mezclar un <b>año concreto</b> con una <b>media de varios años</b>: la diferencia anda en ±3–4 %.</li>
+    <li>Confundir hora solar con <b>hora de reloj</b>.</li>
+  </ul>
+  <div class="ej"><span class="tag e">Ejemplo de clase</span> «Los cinco números de Granada»: para el mismo lugar salían 5,07 kWh/m²·día (PVGIS SARAH3, el de diseño), 18,3 MJ/m² (el mismo dato en otra unidad, o sea duplicado), 4,81 (ERA5, solo de control), 5,90 (plano a 35°) y 5,27 (año 2020 concreto). Ninguno está «mal»: la lección es saber cuál corresponde a qué y no mezclarlos.</div>
+
+  <h3 id="t2-captador">5. El captador: balance y rendimiento</h3>
+  <p><b>Cómo funciona:</b> la radiación atraviesa la cubierta de vidrio, la absorbe la placa absorbedora, que se calienta y le pasa el calor al fluido que circula por sus tubos. Parte del calor se pierde al ambiente. Lo que queda es el calor útil.</p>
+  <div class="f">Qu = A · FR · [ G · (τα) − UL · (Tfe − Ta) ]<small>A = área; FR = factor de evacuación de calor; τ = transmitancia del vidrio; α = absortancia de la placa; UL = coeficiente de pérdidas; Tfe = temperatura de entrada del fluido; Ta = ambiente.</small></div>
+  <div class="f">η = Qu / (A · G) = FR(τα) − FR · UL · (Tfe − Ta) / G<small>El primer término, <b>η0 = FR(τα)</b>, es el rendimiento óptico: el máximo, con el fluido a temperatura ambiente y sin pérdidas.</small></div>
+  <p>Los fabricantes dan la <b>curva de rendimiento</b> con la temperatura media del fluido:</p>
+  <div class="f">η = η0 − a1 · (Tm − Ta)/G − a2 · (Tm − Ta)²/G<small>η0, a1 y a2 vienen en la ficha técnica del captador. Esta fórmula <b>la da el enunciado</b>; lo que tenés que saber es usarla.</small></div>
+  <div class="graf"><p>La curva η frente a (Tm − Ta)/G baja de izquierda a derecha: cuanto mayor la diferencia entre fluido y ambiente, y cuanto menor la radiación, peor rinde el captador. Por eso el mismo captador puede rendir 0,72 en verano y 0,36 en invierno <span class="tag e">Ejemplo de clase</span>.</p></div>
+  <div class="ojo"><p><b>η0 es un techo, no el rendimiento de diseño</b> <span class="tag c">Clase</span>. Si dimensionás con η0 te quedás corto de captadores, porque en condiciones reales el rendimiento es bastante menor. Hay que calcular η con la curva y las condiciones del mes de diseño.</p></div>
+  <p><b>Área de apertura vs. área bruta:</b> la apertura es la superficie que realmente capta (la que se usa con la curva del fabricante); la bruta incluye el marco. Hay alrededor de un 9 % de diferencia (definiciones de UNE-EN ISO 9488). Al convertir superficie en número de captadores, usá la misma área con la que se definió la curva.</p>
+
+  <h3 id="t2-componentes">6. Componentes de una instalación</h3>
+  <p>Toda instalación tiene cuatro subsistemas: <b>captación, intercambio, acumulación y circuito hidráulico</b> (más regulación y control).</p>
+  <h4>Captación</h4>
+  <div class="tblw"><table>
+    <tr><th></th><th>Captador plano</th><th>Tubos de vacío</th></tr>
+    <tr><td>Cómo aísla</td><td>Carcasa con aislante</td><td>Vacío entre dos tubos de vidrio</td></tr>
+    <tr><td>Pérdidas</td><td>Más con frío o temperatura alta</td><td>Mucho menores</td></tr>
+    <tr><td>Precio</td><td>Más barato</td><td>Más caro</td></tr>
+    <tr><td>Cuándo conviene</td><td>ACS en climas templados</td><td>Climas fríos o temperaturas más altas</td></tr>
+  </table></div>
+  <p>Partes del captador plano: <b>carcasa</b> (resistente a la corrosión), <b>cubierta</b> de vidrio templado con bajo contenido en hierro (transmite más), <b>absorbedor</b> (cobre, con superficies selectivas que absorben mucho y emiten poco), <b>aislamiento</b> y juntas. La <b>estructura soporte</b> debe resistir cargas meteorológicas, sísmicas y gravitacionales (CTE DB SE-A).</p>
+  <h4>Acumulación</h4>
+  <p>El sol no coincide con el consumo, así que se acumula. Criterio: volumen entre el <b>80 % y el 100 % del consumo diario</b>, del orden de 75 l por m² de captador (rango 50–180 l/m²).</p>
+  <h4>Fluido caloportador</h4>
+  <p>Se elige por temperatura de trabajo, calor específico, viscosidad, toxicidad, coste e impacto ambiental. Se usa agua con anticongelante: <b>propilenglicol</b> (no tóxico, el preferido) mejor que etilenglicol (tóxico). La mezcla debe proteger hasta <b>5 °C por debajo de la mínima histórica</b> del lugar, y su calor específico no puede bajar de 3 kJ/kg·K.</p>
+  <h4>Circuitos</h4>
+  <ul>
+    <li><b>Primario:</b> el que pasa por los captadores, con el anticongelante. <b>Secundario:</b> el del agua de consumo. Separados por un intercambiador (sistema <b>indirecto</b>).</li>
+    <li><b>Circulación forzada</b> (bomba) frente a <b>termosifón</b> (natural, el agua caliente sube sola; el acumulador va por encima del captador).</li>
+    <li><b>Regulación diferencial:</b> la bomba arranca cuando el captador está más caliente que el acumulador y para cuando la diferencia baja.</li>
+  </ul>
+  <p class="small">Contexto: el RITE fija espesores de aislamiento de tuberías (del orden de 30 mm en interior, 50 mm en exterior) y el IDAE límites de calidad del agua (≤ 500 mg/l de sales, ≤ 200 mg/l CaCO₃, ≤ 50 mg/l CO₂).</p>
+
+  <h3 id="t2-acs">7. Dimensionado de una instalación de ACS</h3>
+  <p>Es el corazón del tema y el caso práctico típico. Se razona <b>mes a mes</b>.</p>
+  <div class="f">Qmes = Qd · n · Cp · (TACS − Tred)<small>Qd = consumo diario (l/día ≈ kg/día); n = días del mes; Cp = 4,18 kJ/kg·K (o 1,16 Wh/kg·K); TACS = temperatura de uso (típ. 60 °C); Tred = temperatura del agua de red de ese mes.</small></div>
+  <div class="f">Hmes = H(β) · n<small>Irradiación diaria en el plano inclinado × días del mes.</small></div>
+  <div class="f">Sc = Qmes / (Hmes · η)<small>Superficie de captación para cubrir la demanda del mes de diseño. Dividís por η porque necesitás más radiación que energía útil.</small></div>
+  <p>Después: <b>N.º captadores = Sc / área de un captador, redondeado hacia arriba.</b></p>
+
+  <h4>¿Con qué mes se dimensiona?</h4>
+  <p>No con el peor. Si dimensionás para diciembre, en verano te sobra muchísimo calor y el sistema se recalienta (<b>estancamiento</b>): se degrada el fluido, sube la presión y se estropean componentes.</p>
+  <div class="ej"><span class="tag e">Ejemplo de clase</span> (Clase 4) Para la misma demanda: dimensionando para diciembre hacían falta 117 captadores y en el mes pico se producía el 310 % de la demanda. Con mayo, 52 captadores, cobertura anual 79 % y pico 138 %. Limitando el exceso a 110 %, 41 captadores y 67 % de cobertura. Con lo que físicamente cabía en la cubierta, 39 captadores y 64 %.</div>
+  <div class="ojo">
+    <p><b>Criterio de exceso:</b> la producción no puede superar el <b>110 %</b> de la demanda en ningún mes, ni superar el 100 % durante <b>tres meses seguidos</b>.</p>
+    <p>En la asignatura el mes de diseño de referencia es <b>mayo</b> <span class="tag c">Clase</span>, y después se comprueba el exceso en verano.</p>
+  </div>
+  <p><b>Fracción solar:</b> qué porcentaje de la demanda anual cubre el sol. El resto lo pone el sistema auxiliar (caldera). Herramienta oficial de comprobación: <b>CHEQ4</b>.</p>
+  <p><b>Normativa (CTE DB HE4):</b> contribución solar mínima del 60 % de la demanda de ACS, o del <b>70 %</b> cuando el consumo supera los 5.000 l/día. La versión de 2019 ya no exige que sea solar: pide una contribución <b>renovable</b> (sirve aerotermia, biomasa, etc.).</p>
+
+  <h3 id="t2-caso">8. Caso tipo examen: superficie de captación</h3>
+  <ol class="metodo">
+    <li><b>Demanda del mes:</b> Qmes = Qd · n · Cp · ΔT. Cuidado con los días del mes (febrero 28 o 29 según el año del enunciado).</li>
+    <li><b>Radiación del mes en el plano:</b> Hmes = H(β) · n. Verificá que sea inclinada y que esté en kWh/m².</li>
+    <li><b>Rendimiento del mes:</b> con la curva del captador, Tm, Ta y G del mes. No uses η0.</li>
+    <li><b>Superficie:</b> Sc = Qmes / (Hmes · η).</li>
+    <li><b>Captadores:</b> Sc / área de apertura, <b>redondeando hacia arriba</b>.</li>
+    <li><b>Comprobación:</b> producción mensual con esa superficie; ningún mes &gt; 110 % ni tres seguidos &gt; 100 %; fracción solar anual.</li>
+  </ol>
+  <div class="ej"><span class="tag s">Solución propuesta</span> Hoja de problemas: energía absorbida por un captador 6.375 Wh, útil 3.060 Wh; en otro, Qu ≈ 1.103 W y η ≈ 55,7 %. Constante solar del perihelio vs afelio: 1.451,5 frente a 1.306,4 W/m² con los datos de ese ejercicio.</div>
+
+  <h3 class="rep" id="t2-preg">¿Qué debería saber responder?</h3>
+  <ol class="qs">
+    <li>¿Qué temperatura define la solar térmica de alta temperatura y qué la caracteriza?</li>
+    <li>¿Diferencia entre irradiancia e irradiación, con sus unidades?</li>
+    <li>¿Qué es un cuerpo negro y qué material se le parece más?</li>
+    <li>¿Cuáles son las tres componentes de la radiación global?</li>
+    <li>¿Qué es el acimut y dónde está su origen en el convenio de la asignatura?</li>
+    <li>¿Qué pasa con la distancia entre filas de captadores si aumenta la latitud?</li>
+    <li>¿Qué es η0 y por qué no se usa para dimensionar?</li>
+    <li>¿Qué condición debe cumplir H(0) y H(β) para calcular k?</li>
+    <li>¿Por qué no se dimensiona una instalación de ACS con el mes de menor radiación?</li>
+    <li>¿Cuál es el límite de exceso de producción mensual?</li>
+    <li>¿Qué anticongelante se prefiere y con qué margen de temperatura?</li>
+    <li>¿Cuánto debe acumular el depósito respecto del consumo diario?</li>
+  </ol>
+  <details><summary>Ver respuestas</summary><div class="in"><ol class="ans">
+    <li>Más de <b>400 °C</b>, con <b>alta concentración</b>; se usa para producir electricidad.</li>
+    <li>Irradiancia = potencia por m², <b>W/m²</b>. Irradiación = energía por m² acumulada, <b>kWh/m²</b> o MJ/m².</li>
+    <li>El que absorbe toda la radiación y emite el máximo a su temperatura; ideal. El más parecido es el <b>hollín</b> (≈ 0,96).</li>
+    <li><b>Directa, difusa y albedo.</b></li>
+    <li>El ángulo de orientación horizontal; origen en el <b>sur</b>, negativo al oeste y positivo al este.</li>
+    <li><b>Aumenta</b>, porque el sol de invierno está más bajo y la sombra es más larga.</li>
+    <li>El rendimiento óptico, FR(τα): el máximo sin pérdidas térmicas. Es un techo; dimensionar con él deja la instalación <b>corta de captadores</b>.</li>
+    <li>Que salgan de la <b>misma fuente y el mismo período</b>.</li>
+    <li>Porque en verano sobraría mucho calor: <b>estancamiento</b>, sobrecalentamiento y daños. Se dimensiona con un mes intermedio (mayo) y se comprueba el exceso.</li>
+    <li><b>110 %</b> en cualquier mes, y no más del 100 % tres meses seguidos.</li>
+    <li><b>Propilenglicol</b> (no tóxico), protegiendo hasta <b>5 °C por debajo de la mínima histórica</b>.</li>
+    <li>Entre el <b>80 y el 100 %</b> del consumo diario (≈ 75 l/m² de captador).</li>
+  </ol></div></details>
+
+  <h3 class="rep" id="t2-check">✅ Si mañana rindiera, debería recordar…</h3>
+  <ul class="check">
+    <li>Baja (&lt; 100 °C, sin concentrar) · media (&gt; 100 °C) · alta (&gt; 400 °C, alta concentración).</li>
+    <li>G en W/m² (potencia) vs H en kWh/m² (energía); 1 kWh = 3,6 MJ.</li>
+    <li>Global = directa + difusa + albedo.</li>
+    <li>Stefan-Boltzmann con T en kelvin.</li>
+    <li>Acimut con origen en el sur; γs = 90° − θz; FMA = 1/cos θz.</li>
+    <li>γs,mín = 90 − φ − 23,45; más latitud, más separación de filas.</li>
+    <li>k = H(β)/H(0), misma fuente y período; PVGIS no ve sombras cercanas.</li>
+    <li>η = η0 − a1(Tm−Ta)/G − a2(Tm−Ta)²/G; η0 es un techo.</li>
+    <li>Qmes = Qd·n·Cp·ΔT; Sc = Qmes/(Hmes·η); captadores redondeados hacia arriba.</li>
+    <li>Mes de diseño: mayo; exceso ≤ 110 % y no tres meses seguidos &gt; 100 %.</li>
+    <li>Acumulación 80–100 % del consumo diario.</li>
+    <li>Propilenglicol, 5 °C bajo la mínima histórica.</li>
+    <li>CTE HE4: 60 % (70 % si &gt; 5.000 l/día); desde 2019 vale cualquier renovable.</li>
+  </ul>
+</section>
+
+<section class="tema" id="t3" data-tema="t3" data-name="T3 · Solar termoeléctrica">
+  <p class="eyebrow">Bloque 2 · Energía solar</p>
+  <h2>Tema 3 · Energía solar termoeléctrica</h2>
+  <p class="srcline">Fuentes: Clase 5 · Problemas Tema 3 · Formulario. <em>Sin Ideas clave ni test disponibles.</em></p>
+  <label class="studied"><input type="checkbox" class="estudiado" data-tema="t3"> Marcar como estudiado</label>
+
+  <div class="objetivo"><strong>Objetivo del tema</strong>Entender cómo se concentra la radiación para producir electricidad con un ciclo térmico, distinguir las cuatro tecnologías de concentración y saber calcular cuántos espejos (heliostatos) hacen falta para una potencia dada.</div>
+
+  <p class="mapa-label">Mapa rápido</p>
+  <div class="mapa"><b>RADIACIÓN DIRECTA</b> → <b>CONCENTRAR</b> (espejos + seguimiento) → <b>CALOR A ALTA TEMPERATURA</b> → <b>ALMACENAMIENTO</b> (sales fundidas) → <b>CICLO DE VAPOR</b> → <b>ELECTRICIDAD</b> gestionable</div>
+
+  <h3 id="t3-que">1. Qué es y en qué se diferencia de la fotovoltaica</h3>
+  <p class="def"><b>Qué es:</b> una central que usa espejos para concentrar la radiación sobre un receptor, calentar un fluido a alta temperatura y mover una turbina como en una central térmica convencional. El combustible es el sol.</p>
+  <ul>
+    <li>Solo aprovecha la radiación <b>directa</b>: la difusa no se puede concentrar con espejos.</li>
+    <li>El <b>seguimiento solar es obligatorio</b>, porque los espejos tienen que apuntar al sol todo el tiempo.</li>
+    <li>Necesita climas <b>soleados y secos</b> (poca nubosidad): sur de España, desiertos.</li>
+  </ul>
+  <div class="ojo"><p>La gran ventaja frente a la fotovoltaica es el <b>almacenamiento térmico</b>: guardar calor en tanques de sales fundidas es más barato que guardar electricidad en baterías. Con tanque, la central sigue produciendo de noche y se vuelve <b>gestionable</b> <span class="tag c">Clase</span>.</p></div>
+
+  <h3 id="t3-tecnologias">2. Las cuatro tecnologías</h3>
+  <div class="tblw"><table>
+    <tr><th>Tecnología</th><th>Cómo concentra</th><th>Concentración / T</th><th>¿Almacena?</th></tr>
+    <tr><td><b>Cilindro-parabólica</b></td><td>Espejos curvos en forma de canal que concentran sobre un tubo</td><td>30–100× · ≈ 400 °C</td><td>Sí</td></tr>
+    <tr><td><b>Torre</b></td><td>Campo de heliostatos (espejos planos móviles) que reflejan a un receptor en lo alto de una torre</td><td>Cientos a miles × · hasta 1.200 °C</td><td>Sí</td></tr>
+    <tr><td><b>Fresnel lineal</b></td><td>Espejos casi planos en filas que imitan un canal</td><td>Baja · más barato</td><td>Poco</td></tr>
+    <tr><td><b>Disco Stirling</b></td><td>Disco parabólico con un motor en el foco</td><td>Muy alta</td><td>No</td></tr>
+  </table></div>
+  <div class="ej"><span class="tag e">Ejemplo de clase</span> Ivanpah (EE. UU.), una gran central de torre sin almacenamiento, cerró antes de lo previsto: compitiendo con la fotovoltaica de día y sin poder producir de noche, no tenía ventaja. La lección del profesor: sin tanque, la termoeléctrica pierde su razón de ser.</div>
+
+  <h3 id="t3-conc">3. Razón de concentración y operación</h3>
+  <div class="f">C = A<sub>espejos</sub> / A<sub>absorbedor</sub><small>Cuántas veces se multiplica la radiación sobre el receptor.</small></div>
+  <div class="disc"><p>El material de UNIR llama «receptor» en un sitio a la superficie de espejos (la captadora) y en otro al absorbedor. Para no confundirte: el numerador es la superficie que capta (espejos) y el denominador la que recibe la radiación concentrada.</p></div>
+  <ul>
+    <li>Las <b>sales fundidas</b> se solidifican por debajo de ≈ 220 °C: hay que mantenerlas calientes siempre, si no se tapan las tuberías.</li>
+    <li>La <b>limpieza</b> de los espejos es crítica (polvo en zonas secas) y consume agua.</li>
+  </ul>
+
+  <h3 id="t3-caso">4. Caso tipo examen: número de heliostatos</h3>
+  <div class="f">P = I · A · η<sub>espejo</sub> · η<sub>ciclo</sub><small>I = irradiancia directa (W/m²); A = área de espejos. Los rendimientos se multiplican.</small></div>
+  <ol class="metodo">
+    <li>Potencia eléctrica que se pide (por ejemplo 40 MW).</li>
+    <li>Potencia que entrega un heliostato: I × área × η<sub>espejo</sub> × η<sub>ciclo</sub>.</li>
+    <li>N.º heliostatos = potencia pedida ÷ potencia por heliostato, <b>redondeado hacia arriba</b>.</li>
+    <li>Superficie total = N × área de un heliostato.</li>
+  </ol>
+  <div class="ej"><span class="tag s">Solución propuesta</span> Hoja de problemas: para 40 MW, cada heliostato entrega 44,88 kW → <b>892 heliostatos</b>. Otro apartado: 133.800 m² repartidos en 1.000 heliostatos → 133,8 m² cada uno.</div>
+  <div class="ojo"><p>Trampa del problema: si usás la radiación <b>global</b> en vez de la directa te salen ≈ 758 heliostatos, menos de los necesarios. Y si cambia el rendimiento del ciclo (por ejemplo a 45 %), cambia el número (≈ 793). Fijate siempre qué radiación y qué rendimientos da el enunciado.</p></div>
+
+  <h3 class="rep" id="t3-preg">¿Qué debería saber responder?</h3>
+  <ol class="qs">
+    <li>¿Qué componente de la radiación aprovecha la termoeléctrica?</li>
+    <li>¿Por qué el seguimiento solar es obligatorio?</li>
+    <li>¿Cuál es la principal ventaja frente a la fotovoltaica?</li>
+    <li>¿Qué tecnología alcanza mayor temperatura?</li>
+    <li>¿Cuál de las cuatro no almacena energía?</li>
+    <li>¿Cómo se define la razón de concentración?</li>
+    <li>¿Por qué hay que mantener calientes las sales fundidas?</li>
+  </ol>
+  <details><summary>Ver respuestas</summary><div class="in"><ol class="ans">
+    <li>Solo la <b>directa</b>.</li>
+    <li>Porque para concentrar, los espejos tienen que apuntar continuamente al sol.</li>
+    <li>El <b>almacenamiento térmico</b>, que la hace gestionable y permite producir de noche.</li>
+    <li>La de <b>torre</b> (hasta 1.200 °C).</li>
+    <li>El <b>disco Stirling</b>.</li>
+    <li>Área de espejos (captadora) ÷ área del absorbedor.</li>
+    <li>Porque se solidifican por debajo de ≈ 220 °C y obstruyen el circuito.</li>
+  </ol></div></details>
+
+  <h3 class="rep" id="t3-check">✅ Si mañana rindiera, debería recordar…</h3>
+  <ul class="check">
+    <li>Solo radiación directa, seguimiento obligatorio, climas secos y soleados.</li>
+    <li>Cilindro-parabólica (30–100×, 400 °C) y torre (miles ×, 1.200 °C) almacenan.</li>
+    <li>Fresnel: espejos casi planos, barata, almacena poco. Disco: motor en el foco, no almacena.</li>
+    <li>El tanque de sales es lo que la hace gestionable (lección Ivanpah).</li>
+    <li>C = A espejos / A absorbedor.</li>
+    <li>P = I·A·η espejo·η ciclo; heliostatos redondeados hacia arriba.</li>
+    <li>Usar radiación directa, no global, en el cálculo.</li>
+    <li>Sales: se solidifican ≈ 220 °C.</li>
+  </ul>
+</section>
+
+<section class="tema" id="t4" data-tema="t4" data-name="T4 · Fotovoltaica">
+  <p class="eyebrow">Bloque 2 · Energía solar</p>
+  <h2>Tema 4 · Energía solar fotovoltaica</h2>
+  <p class="srcline">Fuentes: Clases 6 y 7 · Problemas Tema 4 · Formulario. <em>Sin Ideas clave ni test disponibles.</em></p>
+  <label class="studied"><input type="checkbox" class="estudiado" data-tema="t4"> Marcar como estudiado</label>
+
+  <div class="objetivo"><strong>Objetivo del tema</strong>Entender cómo una célula convierte luz en electricidad, leer la curva I-V de un módulo, saber cómo se conectan los módulos y dimensionar una instalación (conectada o aislada con baterías) con el método de los cuatro pasos y el performance ratio.</div>
+
+  <p class="mapa-label">Mapa rápido</p>
+  <div class="mapa"><b>EFECTO FOTOVOLTAICO</b> (unión p-n) → <b>CÉLULA</b> → <b>MÓDULO</b> (curva I-V, Wp) → <b>PÉRDIDAS</b> (temperatura, envejecimiento) → <b>CONEXIÓN</b> serie/paralelo → <b>INVERSOR</b> CC→CA → <b>CONECTADA</b> o <b>AISLADA</b> (baterías) → <b>DIMENSIONADO</b> (PR, Yf)</div>
+
+  <h3 id="t4-celula">1. Cómo funciona una célula</h3>
+  <p class="def"><b>Qué es:</b> un dispositivo semiconductor (normalmente silicio) que convierte la luz directamente en electricidad por el <b>efecto fotovoltaico</b>: los fotones liberan electrones y la <b>unión p-n</b> crea un campo eléctrico que los empuja en una dirección, generando corriente continua.</p>
+  <p>No tiene piezas móviles, no hace ruido y requiere poco mantenimiento. Varias células forman un <b>módulo</b> (panel).</p>
+
+  <h3 id="t4-iv">2. La curva I-V y la potencia pico</h3>
+  <p>La curva intensidad-tensión de un módulo resume su comportamiento:</p>
+  <ul>
+    <li><b>Isc</b> (corriente de cortocircuito): la corriente máxima, con tensión cero.</li>
+    <li><b>Voc</b> (tensión de circuito abierto): la tensión máxima, con corriente cero.</li>
+    <li><b>Punto de máxima potencia</b> (Vm, Im): donde V × I es máximo. Ahí debe trabajar el módulo.</li>
+  </ul>
+  <div class="f">FF = (Vm · Im) / (Voc · Isc)<small>Factor de forma: cuánto se acerca la curva a un rectángulo ideal. Valores normales 0,75–0,82.</small></div>
+  <p><b>Potencia pico (Wp):</b> la potencia máxima medida en <b>condiciones estándar de medida (CEM)</b>: <b>1.000 W/m², 25 °C de célula y AM 1,5</b>. Es una etiqueta para comparar módulos, no lo que producen en el tejado.</p>
+  <div class="ojo"><p>Condiciones estándar: <b>1.000 W/m² · 25 °C · AM 1,5</b>. Pregunta de test casi segura.</p></div>
+
+  <h3 id="t4-perdidas">3. Lo que hace que un módulo rinda menos</h3>
+  <ul>
+    <li><b>Temperatura:</b> el módulo pierde ≈ <b>0,3 % de potencia por cada °C</b> por encima de 25 °C. En verano las células llegan a 60–70 °C: 10–15 % menos. Paradoja: más sol de verano, pero peor rendimiento.</li>
+    <li><b>Envejecimiento:</b> 0,5–0,7 % por año.</li>
+    <li><b>Mismatch:</b> módulos «iguales» nunca son idénticos; en serie, el peor limita al resto. Lo mismo pasa con una sombra parcial.</li>
+  </ul>
+
+  <h3 id="t4-conexion">4. Conexión de módulos</h3>
+  <div class="tblw"><table>
+    <tr><th></th><th>Serie</th><th>Paralelo</th></tr>
+    <tr><td>Tensión</td><td><b>Se suma</b></td><td>Igual</td></tr>
+    <tr><td>Corriente</td><td>Igual</td><td><b>Se suma</b></td></tr>
+    <tr><td>Potencia total</td><td colspan="2">La misma en ambos casos: N × potencia de un módulo</td></tr>
+  </table></div>
+  <p>Lo habitual es la conexión <b>mixta</b>: varios módulos en serie forman una «cadena» (string) para llegar a la tensión del inversor, y varias cadenas en paralelo para sumar corriente.</p>
+  <div class="ej"><span class="tag s">Solución propuesta</span> Hoja de problemas: con 12 módulos de 20 V y 9 A, todos en serie dan 240 V y 9 A; todos en paralelo, 20 V y 108 A; 4 en serie × 3 en paralelo, 80 V y 27 A. En los tres casos, <b>2.160 W</b>. Otro ejercicio: módulo de 437,8 Wp con FF = 0,785.</div>
+  <p class="small">Contexto: la tecnología de célula dominante hoy en el mercado es TOPCon (≈ 75 %, dato de clase).</p>
+
+  <h3 id="t4-sistemas">5. Tipos de instalación</h3>
+  <p>El <b>inversor</b> convierte la corriente continua de los módulos en alterna (la de la red y los enchufes).</p>
+  <ul>
+    <li><b>Conectada a red:</b> la de autoconsumo o las plantas. La pregunta clave es <b>qué hacés con el excedente</b>: guardarlo en batería o verterlo a la red (depende del permiso de conexión).</li>
+    <li><b>Aislada:</b> sin red. Necesita <b>baterías</b> para cubrir las noches y los días sin sol.</li>
+  </ul>
+  <p><b>Ratio DC/AC</b> (potencia de módulos ÷ potencia del inversor): se suele sobredimensionar el campo de módulos, con ratios de <b>1,2–1,4</b>, porque los módulos casi nunca entregan su Wp. Por encima de unos 100 kW la conexión es en media o alta tensión.</p>
+
+  <h3 id="t4-dimensionado">6. Dimensionado: método de los cuatro pasos y PR</h3>
+  <p>El mismo método de siempre: <b>demanda → recurso → generador → ajuste</b>.</p>
+  <div class="f">Y<sub>R</sub> = H / 1 kW/m²<small>Rendimiento de referencia: horas de sol equivalentes a 1.000 W/m² (numéricamente, la irradiación en kWh/m²).</small></div>
+  <div class="f">Y<sub>F</sub> = Y<sub>R</sub> · PR &nbsp;&nbsp;·&nbsp;&nbsp; E = Y<sub>F</sub> · P<sub>pico</sub><small>PR = performance ratio, el rendimiento global de la instalación real: normal 0,75–0,85. La mayor pérdida es la temperatura.</small></div>
+  <div class="ej"><span class="tag e">Ejemplo de clase</span> Vivienda que consume 9 kWh/día en un lugar con 4,5 horas solares pico: 9 / 4,5 = 2 kW, y con pérdidas ≈ 2,5 kWp, unos 6 paneles.</div>
+
+  <h3 id="t4-baterias">7. Baterías</h3>
+  <ul>
+    <li><b>Capacidad (Cx):</b> energía o carga que almacena (Ah o kWh), en una descarga de x horas.</li>
+    <li><b>Profundidad de descarga (PD):</b> qué fracción de la capacidad se puede usar sin dañarla. Plomo: aproximadamente la mitad. Litio: casi entera.</li>
+    <li><b>Número de ciclos</b> (vida útil), <b>autodescarga</b> y temperatura de trabajo (ideal ≈ 20 °C).</li>
+  </ul>
+  <div class="f">C = E<sub>diaria</sub> · N<sub>días</sub> / PD<small>Capacidad de batería en una instalación aislada: N días de autonomía sin sol.</small></div>
+  <div class="disc"><p>El material de UNIR describe sobre todo baterías de plomo-ácido y níquel-cadmio. En clase el profesor indicó que hoy el mercado usa principalmente <b>litio-ferrofosfato (LFP)</b>.</p></div>
+  <div class="ej"><span class="tag e">Ejemplo de clase</span> Vegas Altas: planta de 900 kWp con inversor de 650 kW (ratio 1,38) y batería de 1,8 MWh. Para ser realmente independiente haría falta unos 37 MWh, unas 21 veces más; aun así cubre el 64 %. La conclusión del profesor: <b>batería de respaldo no es independencia</b>.</div>
+
+  <h3 class="rep" id="t4-preg">¿Qué debería saber responder?</h3>
+  <ol class="qs">
+    <li>¿Qué es el efecto fotovoltaico y qué papel cumple la unión p-n?</li>
+    <li>¿Cuáles son las condiciones estándar de medida?</li>
+    <li>¿Qué es el factor de forma y qué valores son normales?</li>
+    <li>¿Cómo afecta la temperatura a un módulo?</li>
+    <li>¿Qué se suma en serie y qué en paralelo?</li>
+    <li>¿Qué es el performance ratio y qué valor es normal?</li>
+    <li>¿Por qué se usa un ratio DC/AC mayor que 1?</li>
+    <li>¿Qué es la profundidad de descarga y en qué se diferencian plomo y litio?</li>
+    <li>¿Qué pregunta define el diseño de una instalación conectada con autoconsumo?</li>
+  </ol>
+  <details><summary>Ver respuestas</summary><div class="in"><ol class="ans">
+    <li>La conversión directa de luz en electricidad: los fotones liberan electrones y el campo de la unión p-n los ordena en una corriente continua.</li>
+    <li><b>1.000 W/m², 25 °C de célula, AM 1,5.</b></li>
+    <li>Vm·Im / (Voc·Isc); normal <b>0,75–0,82</b>.</li>
+    <li>Pierde ≈ <b>0,3 %/°C</b> sobre 25 °C; en verano 10–15 % menos.</li>
+    <li>Serie: <b>tensión</b>. Paralelo: <b>corriente</b>. La potencia total es la misma.</li>
+    <li>El rendimiento global de la instalación real; normal <b>0,75–0,85</b>.</li>
+    <li>Porque los módulos rara vez entregan su potencia pico; se aprovecha mejor el inversor (1,2–1,4).</li>
+    <li>La fracción de la capacidad que se puede usar sin dañar la batería: plomo ≈ la mitad, litio casi toda.</li>
+    <li>Qué se hace con el <b>excedente</b>: batería o vertido a red.</li>
+  </ol></div></details>
+
+  <h3 class="rep" id="t4-check">✅ Si mañana rindiera, debería recordar…</h3>
+  <ul class="check">
+    <li>Efecto fotovoltaico + unión p-n; sin piezas móviles; produce corriente continua.</li>
+    <li>Curva I-V: Isc, Voc, punto de máxima potencia.</li>
+    <li>CEM: 1.000 W/m², 25 °C, AM 1,5 → Wp.</li>
+    <li>FF 0,75–0,82.</li>
+    <li>−0,3 %/°C; envejecimiento 0,5–0,7 %/año.</li>
+    <li>Serie suma V, paralelo suma I, potencia igual.</li>
+    <li>Inversor CC→CA; ratio DC/AC 1,2–1,4.</li>
+    <li>E = YR·PR·Ppico; PR 0,75–0,85.</li>
+    <li>Batería aislada: C = Ediaria·Ndías/PD.</li>
+    <li>Plomo usa ≈ la mitad; litio casi toda; mercado actual LFP.</li>
+    <li>Respaldo con batería no es independencia de la red.</li>
+  </ul>
+</section>
+
+<section class="tema" id="t5" data-tema="t5" data-name="T5 · Eólica">
+  <p class="eyebrow">Bloque 3 · Renovables terrestres</p>
+  <h2>Tema 5 · Energía eólica</h2>
+  <p class="srcline">Fuentes: Clase 9 · Problemas Tema 5 · Formulario. <em>Sin Ideas clave ni test disponibles.</em></p>
+  <label class="studied"><input type="checkbox" class="estudiado" data-tema="t5"> Marcar como estudiado</label>
+
+  <div class="objetivo"><strong>Objetivo del tema</strong>Entender de dónde sale la potencia del viento, por qué depende del cubo de la velocidad, qué límite pone Betz, cómo se corrige la velocidad con la altura y cómo se estima la energía anual de un aerogenerador.</div>
+
+  <p class="mapa-label">Mapa rápido</p>
+  <div class="mapa"><b>VIENTO</b> (energía cinética) → <b>P = ½ρAv³</b> → <b>LÍMITE DE BETZ</b> (59,3 %) → <b>VELOCIDAD A LA ALTURA DEL BUJE</b> (ley exponencial) → <b>DISTRIBUCIÓN DE WEIBULL</b> + <b>CURVA DE POTENCIA</b> → <b>ENERGÍA ANUAL</b> (AEP, FC) → <b>PROYECTO</b> (medición, P50/P90, estela, permisos)</div>
+
+  <h3 id="t5-partes">1. Qué es un aerogenerador</h3>
+  <p class="def"><b>Qué es:</b> una máquina que convierte la energía cinética del viento en electricidad: el viento mueve las palas, el rotor gira y el generador produce corriente.</p>
+  <p>Partes: <b>palas</b> (hasta unos 80 m en los grandes), <b>buje</b> (donde se unen las palas), <b>góndola</b> (arriba, con multiplicadora y generador) y <b>torre</b> (100–150 m).</p>
+
+  <h3 id="t5-potencia">2. La potencia del viento</h3>
+  <div class="f">P = ½ · ρ · A · v³<small>ρ = densidad del aire (≈ 1,225 kg/m³); A = área barrida = π·R²; v = velocidad del viento. Resultado en W.</small></div>
+  <div class="ojo"><p><b>La potencia va con el cubo de la velocidad:</b> si el viento se duplica, la potencia se multiplica por 8. Por eso un emplazamiento con un poco más de viento vale muchísimo más, y por eso no se puede trabajar con la velocidad media.</p></div>
+  <h4>El límite de Betz</h4>
+  <p>Un aerogenerador no puede extraer toda la energía del viento: si lo frenara del todo, el aire se acumularía detrás y dejaría de pasar. El máximo teórico es:</p>
+  <div class="f">Cp,máx = 16/27 ≈ 0,593<small>Límite de Betz: como mucho el 59,3 % de la potencia del viento.</small></div>
+  <p>Los aerogeneradores reales llegan al 75–80 % de ese límite: un <b>Cp ≈ 0,44–0,47</b>. Si en un cálculo te sale un Cp mayor que 0,593, hay un error.</p>
+
+  <h3 id="t5-altura">3. Velocidad a la altura del buje</h3>
+  <p>El viento se mide a una altura y la turbina está a otra. Cerca del suelo el rozamiento frena el viento, así que a más altura, más velocidad.</p>
+  <div class="f">v = v₀ · (z / z₀)<sup>α</sup><small>v₀ medido a z₀; α = coeficiente de rugosidad del terreno.</small></div>
+  <div class="tblw"><table>
+    <tr><th>Terreno</th><th>α</th></tr>
+    <tr><td>Mar, superficie lisa</td><td>0,10–0,15</td></tr>
+    <tr><td>Hierba, campo abierto</td><td>0,20–0,25</td></tr>
+    <tr><td>Ciudad</td><td>≈ 0,40</td></tr>
+  </table></div>
+  <p>A más rugosidad, más crece el viento con la altura (porque abajo está más frenado).</p>
+
+  <h3 id="t5-energia">4. De la potencia a la energía anual</h3>
+  <p>El viento cambia todo el tiempo. Para estimar la energía se combinan dos cosas:</p>
+  <ul>
+    <li><b>Distribución de Weibull:</b> cuántas horas al año sopla el viento a cada velocidad.</li>
+    <li><b>Curva de potencia</b> del aerogenerador: qué potencia da a cada velocidad. Arranca hacia los <b>3 m/s</b>, llega a la nominal hacia los <b>12 m/s</b> y se para por seguridad hacia los <b>25 m/s</b> (velocidad de corte).</li>
+  </ul>
+  <p>Multiplicando horas × potencia en cada velocidad y sumando sale la energía anual (<b>AEP</b>). Un <b>factor de capacidad del 25–40 %</b> es un buen parque.</p>
+  <div class="graf"><p>La curva de potencia tiene forma de «S» acostada: cero hasta el arranque, sube rápido (zona cúbica), se aplana en la nominal y cae a cero en el corte. Entre la nominal y el corte la máquina limita su potencia aunque sople más.</p></div>
+
+  <h3 id="t5-proyecto">5. Cosas de proyecto que remarcó el profesor <span class="tag c">Clase</span></h3>
+  <ul>
+    <li><b>Medir al menos 12 meses</b> en el sitio (torre meteorológica o LiDAR) antes de decidir.</li>
+    <li><b>P50 / P90:</b> P50 es la producción que se supera la mitad de los años; P90, la que se supera 9 de cada 10 años. Los bancos financian con el P90.</li>
+    <li><b>Efecto estela:</b> una turbina frena el viento a las de atrás; se pierde un 5–15 %.</li>
+    <li>Los <b>permisos y la aceptación social</b> suelen frenar más que la técnica.</li>
+  </ul>
+  <p class="small">Contexto: la eólica es la primera fuente de generación eléctrica en España desde 2023 (≈ 21,6 % en 2025, dato de clase).</p>
+
+  <h3 id="t5-caso">6. Caso tipo examen</h3>
+  <ol class="metodo">
+    <li>Corregir la velocidad a la altura del buje con la ley exponencial.</li>
+    <li>Área barrida A = π·R² (R = mitad del diámetro).</li>
+    <li>Potencia del viento P = ½ρAv³.</li>
+    <li>Potencia aprovechable = P × Cp (nunca más de 0,593·P); o, si te dan la potencia eléctrica, calcular Cp y comprobar que no pase Betz.</li>
+    <li>Energía anual = P × 8.760 × FC.</li>
+  </ol>
+  <div class="ej"><span class="tag e">Ejemplo de clase</span> Velocidad corregida 10,67 m/s, área 7.854 m², potencia del viento 5,84 MW. Otro: 5,70 MW de viento con Cp = 0,474 → 2,71 MW.</div>
+  <div class="ej"><span class="tag s">Solución propuesta</span> Hoja de problemas: 9,04 m/s a la altura del buje, 13.273 m² de área, 5,88 MW. Otro apartado: 11,41 MW de viento, Cp = 0,504, 5,75 MW.</div>
+
+  <h3 class="rep" id="t5-preg">¿Qué debería saber responder?</h3>
+  <ol class="qs">
+    <li>¿Qué pasa con la potencia si la velocidad del viento se duplica?</li>
+    <li>¿Qué dice el límite de Betz y cuánto vale?</li>
+    <li>¿Qué Cp tienen los aerogeneradores reales?</li>
+    <li>¿Por qué no se puede calcular la energía con la velocidad media?</li>
+    <li>¿Qué indica el coeficiente α y qué valor tiene en el mar?</li>
+    <li>¿Cuáles son las velocidades típicas de arranque, nominal y corte?</li>
+    <li>¿Qué es el P90 y para qué se usa?</li>
+    <li>¿Qué factor de capacidad es bueno en eólica?</li>
+  </ol>
+  <details><summary>Ver respuestas</summary><div class="in"><ol class="ans">
+    <li>Se multiplica por <b>8</b> (va con v³).</li>
+    <li>Que como máximo se puede extraer el <b>59,3 %</b> (16/27) de la potencia del viento.</li>
+    <li>≈ <b>0,44–0,47</b> (75–80 % de Betz).</li>
+    <li>Porque la potencia es cúbica: la media de los cubos no es el cubo de la media. Se usa la distribución de Weibull.</li>
+    <li>La rugosidad del terreno; en el mar <b>0,10–0,15</b>.</li>
+    <li>≈ <b>3, 12 y 25 m/s</b>.</li>
+    <li>La producción que se supera 9 de cada 10 años; es la que usan los bancos para financiar.</li>
+    <li><b>25–40 %</b>.</li>
+  </ol></div></details>
+
+  <h3 class="rep" id="t5-check">✅ Si mañana rindiera, debería recordar…</h3>
+  <ul class="check">
+    <li>P = ½ρAv³; doble de viento, ocho veces la potencia.</li>
+    <li>Betz 16/27 = 59,3 %; reales Cp 0,44–0,47.</li>
+    <li>v = v₀(z/z₀)^α; α mar 0,10–0,15, hierba 0,2–0,25, ciudad 0,4.</li>
+    <li>Weibull + curva de potencia = AEP. Nunca la velocidad media.</li>
+    <li>Arranque 3, nominal 12, corte 25 m/s.</li>
+    <li>FC 25–40 % es bueno.</li>
+    <li>Medir 12 meses; P50/P90; estela 5–15 %.</li>
+    <li>A = πR², con el radio (mitad del diámetro).</li>
+  </ul>
+</section>
+
+<section class="tema" id="t6" data-tema="t6" data-name="T6 · Hidráulica">
+  <p class="eyebrow">Bloque 3 · Renovables terrestres</p>
+  <h2>Tema 6 · Energía hidráulica</h2>
+  <p class="srcline">Fuentes: Clases 10, 11 y 14 · Problemas Tema 6 · Formulario · Paso a paso de la Actividad 2. <em>Sin Ideas clave ni test disponibles.</em></p>
+  <label class="studied"><input type="checkbox" class="estudiado" data-tema="t6"> Marcar como estudiado</label>
+
+  <div class="objetivo"><strong>Objetivo del tema</strong>Entender cómo se aprovecha la energía del agua que cae, reconocer los tipos de central y de turbina, y dominar el método de la curva de caudales clasificados para calcular potencia y energía de una minicentral. Es la base de la Actividad 2 y de un caso práctico probable.</div>
+
+  <p class="mapa-label">Mapa rápido</p>
+  <div class="mapa"><b>AGUA QUE CAE</b> (salto H × caudal Q) → <b>CENTRAL</b> (fluyente, embalse, bombeo) → <b>TURBINA</b> (Pelton, Francis, Kaplan) → <b>CURVA DE CAUDALES CLASIFICADOS</b> → <b>Qe y Qmt</b> → <b>P = 9,81·Q·H·η</b> → <b>ENERGÍA</b> por tramos → <b>FU / h<sub>eq</sub></b> → <b>IMPACTOS</b></div>
+
+  <h3 id="t6-que">1. Qué es y cómo funciona</h3>
+  <p class="def"><b>Qué es:</b> aprovechar la energía potencial del agua que baja de una altura. Lo que importa son dos números: el <b>salto (H)</b>, cuánto cae el agua, y el <b>caudal (Q)</b>, cuánta agua pasa por segundo.</p>
+  <p>Recorrido del agua: <b>azud o presa</b> (desvía o retiene el río) → <b>canal de derivación</b> → <b>cámara de carga</b> → <b>tubería forzada</b> (baja el agua a presión) → <b>turbina + generador</b> → <b>canal de descarga</b> (devuelve el agua al río).</p>
+
+  <h3 id="t6-tipos">2. Tipos de central</h3>
+  <p>El profesor avisó que esto <b>entra en el test</b> <span class="tag c">Clase</span>.</p>
+  <ul>
+    <li><b>Fluyente (de agua fluyente):</b> sin embalse; turbina el agua que trae el río en cada momento. Depende del caudal.</li>
+    <li><b>De embalse:</b> retiene agua y puede elegir cuándo turbinar; es gestionable.</li>
+    <li><b>De bombeo:</b> dos embalses a distinta altura; bombea agua arriba cuando sobra electricidad y la turbina cuando hace falta. Es <b>almacenamiento</b>, no generación neta.</li>
+  </ul>
+  <p><b>Por tamaño</b> (criterio ESHA / UNIPEDE): gran central &gt; 50 MW · mediana 10–50 MW · minicentral &lt; 10 MW · microcentral &lt; 100 kW.</p>
+
+  <h3 id="t6-turbinas">3. Turbinas</h3>
+  <div class="tblw"><table>
+    <tr><th>Turbina</th><th>Tipo</th><th>Salto / caudal</th><th>Detalles</th></tr>
+    <tr><td><b>Pelton</b></td><td>Acción (chorro contra cucharas)</td><td>Salto <b>alto</b>, caudal pequeño</td><td>Regula cerrando chorros; aguanta bien caudales bajos; sufre con arena</td></tr>
+    <tr><td><b>Francis</b></td><td>Reacción</td><td>Salto y caudal <b>medios</b></td><td>La más extendida; riesgo de cavitación en altura</td></tr>
+    <tr><td><b>Kaplan</b></td><td>Reacción (hélice de palas orientables)</td><td>Salto <b>bajo</b>, mucho caudal</td><td>Ríos grandes con poco desnivel</td></tr>
+  </table></div>
+  <p><b>Caudal mínimo técnico (Qmt):</b> por debajo de cierta fracción del caudal de equipamiento, la turbina no puede funcionar. Esa fracción depende del tipo (tabla del manual):</p>
+  <div class="tblw"><table>
+    <tr><th>Turbina</th><th>Pelton</th><th>Ossberger</th><th>Kaplan</th><th>Semikaplan / Francis</th><th>Hélice</th></tr>
+    <tr><td>Qmt / Qe</td><td><b>0,10</b></td><td>0,15</td><td>0,22</td><td>0,35</td><td>0,65</td></tr>
+  </table></div>
+  <div class="ojo"><p>Pelton es la que trabaja con menos caudal (0,10); la hélice la que menos tolera (0,65). Un Qmt más bajo significa más días turbinando.</p></div>
+
+  <h3 id="t6-caudales">4. Curva de caudales clasificados y caudales de diseño</h3>
+  <p><b>Qué es:</b> los caudales diarios de un año ordenados de mayor a menor. En el eje horizontal, los días (0 a 365); en el vertical, el caudal. Responde a la pregunta «¿cuántos días al año el río lleva al menos este caudal?».</p>
+  <div class="graf"><p>La <b>cronológica</b> muestra el caudal en el orden del calendario; la <b>clasificada</b>, ordenado de mayor a menor. La clasificada siempre baja de izquierda a derecha y es la que se usa para diseñar. El año hidrológico va de <b>octubre a septiembre</b>.</p></div>
+  <ul>
+    <li><b>Caudal ecológico:</b> el que hay que dejar siempre en el río; criterio del manual: el 10 % del módulo (caudal medio).</li>
+    <li><b>Caudal de equipamiento (Qe):</b> el caudal máximo para el que se diseña la turbina.</li>
+    <li><b>Caudal mínimo técnico (Qmt):</b> Qe × fracción de la tabla.</li>
+  </ul>
+  <div class="disc"><p>Dos criterios distintos para Qe en el material: en la Clase 11 se usa <b>Qe = módulo − caudal ecológico</b>; en la Clase 10 y en la Actividad 2, <b>Qe = caudal medio</b>. Regla: <b>usá el que fije el enunciado</b>.</p></div>
+
+  <h3 id="t6-potencia">5. Potencia y energía</h3>
+  <div class="f">P = ρ · g · Q · H · η &nbsp; (W) &nbsp;&nbsp;⇔&nbsp;&nbsp; P = 9,81 · Q · H · η &nbsp; (kW)<small>Q en m³/s, H en m, η = rendimiento global (turbina × generador). Esta fórmula hay que sabérsela.</small></div>
+  <p><b>Energía con la curva clasificada</b> (la regla de las tres regiones):</p>
+  <ul>
+    <li>Días en que el río trae <b>más que Qe</b>: se turbina Qe (lo demás se vierte).</li>
+    <li>Días entre <b>Qmt y Qe</b>: se turbina el caudal del río (menos el ecológico, si corresponde).</li>
+    <li>Días por <b>debajo de Qmt</b>: la turbina para, no se produce.</li>
+  </ul>
+  <div class="f">E = p × 24 × Σ (Q<sub>t</sub> × días)<small>p = potencia específica (kW por m³/s = 9,81·H·η); Qt = caudal turbinado en cada tramo.</small></div>
+  <p>Indicadores: <b>horas equivalentes</b> h<sub>eq</sub> = E / P y <b>factor de utilización</b> FU = h<sub>eq</sub> / 8.760.</p>
+  <div class="disc"><p>Qué FU es «normal»: en el ejemplo de Lima de clase, un 65 % se presentó como normal; en la Clase 14 y en el formulario, 40–50 % es razonable y por encima de 65 % conviene revisar. Si te sale un FU muy alto, revisá antes de seguir.</p></div>
+  <div class="ojo"><p><b>Atajo prohibido:</b> calcular E = P × caudal medio × 8.760 <b>sobreestima</b> la energía (en Lima, +54 %), porque ignora los días de vertido y los días bajo Qmt. Hay que ir tramo a tramo con la curva.</p></div>
+
+  <h3 id="t6-situacion">6. Situación e impactos</h3>
+  <p class="small">Datos del manual (2020): la hidráulica da más del 60 % de la electricidad renovable mundial; ≈ 4.370 TWh (≈ 16,8 % de la electricidad); 1.170 GW instalados, 160 GW de bombeo.</p>
+  <div class="disc"><p>El material de UNIR indica 4.370 TWh y 16,8 % (2020); en clase se mostraron datos IHA 2025: 4.578 TWh, 14,3 % y 189 GW de bombeo. Para el test, el dato del manual.</p></div>
+  <p><b>Impactos:</b> desplazamiento de población (Tres Gargantas, 1,3 millones de personas); sismicidad inducida en presas de más de 100 m; retención de sedimentos (Sanmenxia perdió un 40 % de capacidad en 4 años); barrera para los peces (se usan escalas); alteración del caudal (por eso el caudal ecológico).</p>
+
+  <h3 id="t6-caso">7. Caso tipo examen</h3>
+  <ol class="metodo">
+    <li>Ordenar los caudales (curva clasificada) si no te la dan.</li>
+    <li>Fijar Qe (según el enunciado) y Qmt = Qe × fracción de la turbina.</li>
+    <li>Potencia instalada: P = 9,81 × Qe × H × η.</li>
+    <li>Energía por tramos (tres regiones) y suma.</li>
+    <li>h<sub>eq</sub> y FU; comprobar que tengan sentido.</li>
+    <li>Si piden elegir turbina: calcular la energía con cada una y quedarse con la que produce más (no la de más potencia).</li>
+  </ol>
+  <div class="ej"><span class="tag e">Ejemplo de clase</span> Lima: potencia específica 0,2516 MW por m³/s, Qe = 8, Qmt = 2,8 m³/s, Σ(Q·días) = 1.890 → 11,4 GWh, 5.670 h, FU 65 %. Cusco (salto neto 152 m): Francis 1.173 kW y 5.474 MWh frente a Pelton 1.135 kW y 5.946 MWh → <b>se elige Pelton</b>, que tiene menos potencia pero produce más porque trabaja con caudales más bajos.</div>
+  <div class="ej"><span class="tag s">Solución propuesta</span> Hoja de problemas: potencia 6,17 MW; energía del mes de noviembre 41,5 MWh.</div>
+
+  <h3 class="rep" id="t6-preg">¿Qué debería saber responder?</h3>
+  <ol class="qs">
+    <li>¿Cuáles son los tres tipos de central según el funcionamiento?</li>
+    <li>¿Por qué el bombeo no es generación neta?</li>
+    <li>¿Qué potencia separa una minicentral de una mediana?</li>
+    <li>¿Qué turbina usarías con salto alto y poco caudal? ¿Y con salto bajo y mucho caudal?</li>
+    <li>¿Qué turbina tiene el menor caudal mínimo técnico?</li>
+    <li>¿Qué representa la curva de caudales clasificados?</li>
+    <li>¿Qué pasa los días en que el caudal del río supera Qe? ¿Y cuando es menor que Qmt?</li>
+    <li>¿Por qué no se puede calcular la energía con el caudal medio × 8.760 h?</li>
+    <li>¿Cuándo empieza el año hidrológico?</li>
+    <li>¿Cómo se elige entre dos turbinas?</li>
+  </ol>
+  <details><summary>Ver respuestas</summary><div class="in"><ol class="ans">
+    <li><b>Fluyente, de embalse y de bombeo.</b></li>
+    <li>Porque consume electricidad para subir el agua: es almacenamiento.</li>
+    <li><b>10 MW</b> (mini &lt; 10, mediana 10–50, grande &gt; 50).</li>
+    <li><b>Pelton</b>; <b>Kaplan</b>.</li>
+    <li><b>Pelton</b> (0,10 Qe).</li>
+    <li>Los caudales ordenados de mayor a menor: cuántos días al año se supera cada caudal.</li>
+    <li>Se turbina Qe y el resto se vierte; por debajo de Qmt la turbina para.</li>
+    <li>Porque ignora el vertido y los días sin producción; sobreestima mucho.</li>
+    <li>En <b>octubre</b> (hasta septiembre).</li>
+    <li>Por la <b>energía anual</b> que produce cada una, no por la potencia.</li>
+  </ol></div></details>
+
+  <h3 class="rep" id="t6-check">✅ Si mañana rindiera, debería recordar…</h3>
+  <ul class="check">
+    <li>Lo que importa: salto H y caudal Q.</li>
+    <li>Fluyente, embalse, bombeo (almacenamiento).</li>
+    <li>Mini &lt; 10 MW; micro &lt; 100 kW; grande &gt; 50 MW.</li>
+    <li>Pelton salto alto · Francis medio · Kaplan salto bajo.</li>
+    <li>Qmt/Qe: Pelton 0,10 · Kaplan 0,22 · Francis 0,35 · Hélice 0,65.</li>
+    <li>Caudal ecológico 10 % del módulo; Qe el que diga el enunciado.</li>
+    <li>P = 9,81·Q·H·η (kW).</li>
+    <li>Energía por tres regiones de la curva clasificada.</li>
+    <li>h<sub>eq</sub> = E/P; FU = h<sub>eq</sub>/8.760.</li>
+    <li>Caudal medio × 8.760 sobreestima.</li>
+    <li>Se elige la turbina que más energía da.</li>
+    <li>Año hidrológico octubre–septiembre.</li>
+  </ul>
+</section>
+
+<section class="tema" id="t7" data-tema="t7" data-name="T7 · Biomasa">
+  <p class="eyebrow">Bloque 3 · Renovables terrestres</p>
+  <h2>Tema 7 · Biomasa</h2>
+  <p class="srcline">Fuentes: Clases 12, 13 y 15 · Problemas Temas 7-8 · Formulario. <em>Sin Ideas clave ni test disponibles.</em></p>
+  <label class="studied"><input type="checkbox" class="estudiado" data-tema="t7"> Marcar como estudiado</label>
+
+  <div class="objetivo"><strong>Objetivo del tema</strong>Entender por qué la biomasa se considera renovable, cómo afecta la humedad a su poder calorífico, qué tecnologías la convierten en energía y cómo se calcula cuántas toneladas hacen falta para cubrir una demanda. Es la base de la Actividad 3 y, según el profesor, de un caso práctico de 2 puntos.</div>
+
+  <p class="mapa-label">Mapa rápido</p>
+  <div class="mapa"><b>FOTOSÍNTESIS</b> (CO₂ biogénico) → <b>CLASIFICACIÓN</b> (origen, estado, humedad) → <b>HUMEDAD</b> → <b>PCI recibido</b> → <b>TECNOLOGÍAS</b> (termoquímicas / bioquímicas) → <b>USO FINAL</b> (electricidad, calor, cogeneración) → <b>RED DE CALOR</b> → <b>TONELADAS</b> necesarias</div>
+
+  <h3 id="t7-que">1. Qué es y por qué es renovable</h3>
+  <p class="def"><b>Qué es:</b> materia orgánica de origen vegetal o animal que se usa como combustible: restos forestales, agrícolas, cultivos energéticos, residuos ganaderos o urbanos. Almacena energía solar capturada por la <b>fotosíntesis</b>.</p>
+  <p>Es renovable porque se regenera en meses o años (no millones de años como los fósiles). El CO₂ que emite al quemarse es <b>biogénico</b>: es el mismo que la planta absorbió al crecer, por eso se considera neutra en el balance.</p>
+  <div class="ojo"><p>Matiz que remarcó el profesor <span class="tag c">Clase</span>: la neutralidad no es automática. Si se tala un bosque que tarda décadas en volver a crecer, hay una <b>deuda de carbono</b> durante ese tiempo. Y el transporte y el procesado sí emiten CO₂ fósil.</p></div>
+  <p><b>Clasificación:</b> por origen (forestal, agrícola, ganadera, industrial, urbana), por composición, por estado (sólida, líquida, gaseosa) y por humedad.</p>
+
+  <h3 id="t7-humedad">2. Humedad y poder calorífico: lo más importante del tema</h3>
+  <p>El agua que trae la biomasa no aporta energía: al contrario, hay que gastar energía en evaporarla. Por eso la humedad es el dato que más cambia el cálculo.</p>
+  <ul>
+    <li><b>Humedad en base húmeda (w):</b> masa de agua ÷ masa total (agua + materia seca). Es la que se usa en la asignatura.</li>
+    <li><b>PCS (poder calorífico superior):</b> incluye el calor que devuelve el vapor de agua al condensarse.</li>
+    <li><b>PCI (poder calorífico inferior):</b> no lo incluye, porque en una caldera normal el vapor sale por la chimenea. <b>Es el que se usa para calcular.</b></li>
+  </ul>
+  <div class="f">PCI<sub>recibido</sub> = PCI<sub>seco</sub> · (1 − w) − 2,443 · w<small>En MJ/kg, con w en fracción (0,30, no 30). 2,443 MJ/kg = calor para evaporar el agua. La ficha la da el enunciado; usarla bien, no.</small></div>
+  <div class="ojo"><p>El error que más se repite: usar el <b>PCI seco</b> cuando la biomasa llega húmeda. Te faltan toneladas. Y la humedad va en <b>fracción</b>: si la ponés en %, la fórmula cambia (−0,0244·w).</p></div>
+  <div class="ej"><span class="tag e">Ejemplo de clase</span> El purín de cerdo tiene un 92 % de agua: su PCI recibido sale <b>negativo</b>. Quemándolo se gasta más energía de la que se obtiene. Por eso los residuos muy húmedos no se queman: se digieren (biogás).</div>
+
+  <h3 id="t7-tecnologias">3. Tecnologías de conversión</h3>
+  <div class="cols2">
+    <div><h4>Termoquímicas (con calor)</h4>
+      <ul>
+        <li><b>Combustión:</b> quemar con exceso de aire para calor (y vapor para electricidad).</li>
+        <li><b>Co-combustión:</b> quemar biomasa junto con carbón en una central existente (lo de la Actividad 3).</li>
+        <li><b>Gasificación:</b> poco oxígeno → gas combustible.</li>
+        <li><b>Pirólisis:</b> sin oxígeno → carbón vegetal, aceites y gas.</li>
+      </ul>
+      <p class="small">Para biomasa seca.</p>
+    </div>
+    <div><h4>Bioquímicas (con microorganismos)</h4>
+      <ul>
+        <li><b>Digestión anaerobia:</b> bacterias sin oxígeno → biogás.</li>
+        <li><b>Fermentación:</b> azúcares → bioetanol (Tema 8).</li>
+      </ul>
+      <p class="small">Para biomasa húmeda (más de ≈ 50 % de humedad).</p>
+    </div>
+  </div>
+  <p><b>Formatos sólidos:</b> pélet (pequeño, denso, seco, homogéneo; certificación ENplus) y astilla (más barata, más húmeda y heterogénea).</p>
+
+  <h3 id="t7-uso">4. Rendimiento según el uso final</h3>
+  <div class="tblw"><table>
+    <tr><th>Uso</th><th>Rendimiento típico</th></tr>
+    <tr><td>Solo electricidad</td><td><b>20–25 %</b></td></tr>
+    <tr><td>Caldera (solo calor)</td><td><b>85–90 %</b></td></tr>
+    <tr><td>Cogeneración (calor + electricidad)</td><td>≈ 30 % eléctrico + 55 % térmico</td></tr>
+  </table></div>
+  <div class="ojo"><p>Producir solo electricidad con biomasa desperdicia tres cuartas partes de la energía. Donde hay demanda de calor, la biomasa rinde mucho más usándola para calor o cogeneración.</p></div>
+
+  <h3 id="t7-red">5. Redes de calor</h3>
+  <p><b>Qué es:</b> una central con calderas de biomasa que calienta agua y la distribuye por tuberías enterradas a varios edificios. Partes: <b>silo</b> de combustible, <b>calderas</b>, <b>red de tuberías</b>, <b>subestaciones</b> de intercambio en cada edificio y <b>usuarios</b>.</p>
+  <p>Se pierde un <b>8–12 %</b> del calor en la red. Funciona bien cuando hay mucha <b>densidad de demanda</b> (muchos usuarios cerca); con casas dispersas, las pérdidas y el coste de tubería la hacen inviable.</p>
+  <p>Detalles prácticos que mencionó el profesor: las <b>cenizas</b> (la cascarilla de arroz tiene un 18 %), la <b>logística</b> (camiones, silo, estacionalidad) y la calidad certificada del combustible.</p>
+
+  <h3 id="t7-caso">6. Caso tipo examen: toneladas de biomasa</h3>
+  <ol class="metodo">
+    <li><b>Energía útil</b> que hay que cubrir (MWh).</li>
+    <li><b>Energía del combustible</b> = útil ÷ rendimiento (siempre mayor).</li>
+    <li>Pasar a <b>MJ</b>: × 3.600 (1 MWh = 3.600 MJ).</li>
+    <li><b>PCI recibido</b> con la humedad real.</li>
+    <li><b>Masa</b> = energía del combustible ÷ PCI recibido (kg → t).</li>
+    <li><b>Interpretar:</b> camiones, volumen de silo, combustible fósil y CO₂ evitados.</li>
+  </ol>
+  <div class="ej"><span class="tag e">Ejemplo de clase</span> Cali: 510 MWh útiles, caldera al 80 % → 637,5 MWh = 2.295.000 MJ; PCI recibido 7,53 MJ/kg → <b>305 t</b>. Errores típicos que mostró: multiplicar por el rendimiento en vez de dividir (195 t) o usar el PCI seco (131 t). Otro caso, Jaén: 124 t.</div>
+  <div class="ej"><span class="tag e">Ejemplo de clase</span> Soria (red de calor real, seis pasos): demanda 80 GWh; enero, el mes punta, es el 19,5 %; potencia ≈ 88.889 MWh / 4.000 h = 22,2 MW (la real tiene 21); PCI 12,01 MJ/kg = 3,34 MWh/t → ≈ 30.300 t/año; silo de 3.400 m³ y unos 8 camiones al día; sustituye 9,3 millones de litros de gasóleo y evita ≈ 25.100 t de CO₂.</div>
+
+  <h3 class="rep" id="t7-preg">¿Qué debería saber responder?</h3>
+  <ol class="qs">
+    <li>¿Por qué se considera que la biomasa es neutra en CO₂? ¿Qué matiz tiene?</li>
+    <li>¿Qué diferencia hay entre PCS y PCI? ¿Cuál se usa?</li>
+    <li>¿Qué efecto tiene la humedad sobre el PCI?</li>
+    <li>¿Por qué no se quema el purín?</li>
+    <li>¿Cuándo se usa una vía termoquímica y cuándo una bioquímica?</li>
+    <li>¿Qué rendimiento tiene una planta de biomasa solo eléctrica? ¿Y una caldera?</li>
+    <li>¿Qué es la co-combustión?</li>
+    <li>¿Qué condición necesita una red de calor para ser viable?</li>
+    <li>Para calcular la biomasa necesaria, ¿se multiplica o se divide por el rendimiento?</li>
+  </ol>
+  <details><summary>Ver respuestas</summary><div class="in"><ol class="ans">
+    <li>Porque el CO₂ emitido es el que la planta absorbió (biogénico). Matiz: deuda de carbono si tarda en regenerarse, y emisiones de transporte y procesado.</li>
+    <li>El PCS incluye el calor de condensación del vapor; el PCI no. Se usa el <b>PCI</b>.</li>
+    <li>Lo <b>reduce</b>: menos materia combustible y energía gastada en evaporar el agua.</li>
+    <li>Porque con 92 % de agua su PCI es <b>negativo</b>.</li>
+    <li>Termoquímica para biomasa seca; bioquímica para húmeda (&gt; 50 %).</li>
+    <li><b>20–25 %</b>; <b>85–90 %</b>.</li>
+    <li>Quemar biomasa mezclada con carbón en una central existente.</li>
+    <li><b>Alta densidad de demanda</b> (muchos usuarios cerca).</li>
+    <li>Se <b>divide</b>: la energía del combustible es mayor que la útil.</li>
+  </ol></div></details>
+
+  <h3 class="rep" id="t7-check">✅ Si mañana rindiera, debería recordar…</h3>
+  <ul class="check">
+    <li>Fotosíntesis → CO₂ biogénico → neutra, con matiz de deuda de carbono.</li>
+    <li>Humedad en base húmeda, en fracción.</li>
+    <li>PCI recibido = PCI seco·(1−w) − 2,443·w.</li>
+    <li>Se calcula con PCI recibido, nunca con el seco.</li>
+    <li>Purín 92 % de agua → PCI negativo → digestión.</li>
+    <li>Termoquímica (seca): combustión, co-combustión, gasificación, pirólisis.</li>
+    <li>Bioquímica (húmeda): digestión anaerobia, fermentación.</li>
+    <li>Rendimientos: solo eléctrica 20–25 %, caldera 85–90 %, cogeneración ≈ 30 + 55 %.</li>
+    <li>Red de calor: pérdidas 8–12 %, necesita densidad de demanda.</li>
+    <li>Masa = (E útil / η) · 3.600 / PCI recibido.</li>
+    <li>1 MWh = 3.600 MJ.</li>
+  </ul>
+</section>
+
+<section class="tema" id="t8" data-tema="t8" data-name="T8 · Biocombustibles">
+  <p class="eyebrow">Bloque 3 · Renovables terrestres</p>
+  <h2>Tema 8 · Biocombustibles</h2>
+  <p class="srcline">Fuentes: Clase 15 · Problemas Temas 7-8 · Formulario. <em>Sin Ideas clave ni test disponibles.</em></p>
+  <label class="studied"><input type="checkbox" class="estudiado" data-tema="t8"> Marcar como estudiado</label>
+
+  <div class="objetivo"><strong>Objetivo del tema</strong>Distinguir los biocombustibles sólidos, líquidos y gaseosos, entender el balance energético de un biogás y saber resolver el caso típico de un ingenio azucarero que quema su bagazo para producir electricidad.</div>
+
+  <p class="mapa-label">Mapa rápido</p>
+  <div class="mapa"><b>BIOMASA</b> → <b>BIOCOMBUSTIBLE</b> (sólido, líquido, gaseoso) → <b>RECURSO × FRACCIÓN</b> → <b>PCI HÚMEDO</b> → <b>ENERGÍA</b> → <b>× η eléctrico</b> → <b>AUTOCONSUMO + EXPORTACIÓN</b> → <b>HOGARES Y CO₂</b></div>
+
+  <h3 id="t8-que">1. Qué son</h3>
+  <p class="def"><b>Qué son:</b> combustibles obtenidos de la biomasa, preparados para un uso concreto.</p>
+  <ul>
+    <li><b>Sólidos:</b> pélet, astilla, bagazo, cáscaras.</li>
+    <li><b>Líquidos:</b> bioetanol (fermentando azúcares; sustituye a la gasolina) y biodiésel (de aceites; sustituye al gasóleo). Son los que permiten llevar renovables al transporte.</li>
+    <li><b>Gaseosos:</b> biogás (digestión anaerobia de residuos húmedos).</li>
+  </ul>
+  <p>Igual que la biomasa, se consideran neutros en carbono por el origen biogénico del CO₂.</p>
+
+  <h3 id="t8-ingenio">2. El ingenio como biorrefinería <span class="tag e">Ejemplo de clase</span></h3>
+  <p>Un ingenio azucarero produce azúcar y deja <b>bagazo</b> (la fibra de la caña). Quemándolo genera vapor y electricidad para sí mismo y exporta el sobrante a la red. Es el ejemplo que usó el profesor para el método.</p>
+  <ol class="metodo">
+    <li><b>Recurso disponible:</b> toneladas de caña × fracción de bagazo.</li>
+    <li><b>PCI húmedo</b> del bagazo (con su humedad).</li>
+    <li><b>Energía primaria</b> = masa × PCI → MWh (÷ 3.600).</li>
+    <li><b>Electricidad</b> = energía × η eléctrico (≈ 20 %).</li>
+    <li><b>Interpretación:</b> lo que consume el ingenio, lo que exporta, hogares abastecidos y CO₂ evitado.</li>
+  </ol>
+  <div class="ej"><span class="tag e">Ejemplo de clase</span> 540.000 t de bagazo con PCI 7,8 MJ/kg → 1.170 GWh de energía primaria → 234 GWh eléctricos; exporta 194 GWh ≈ 97.000 hogares y ≈ 78.000 t CO₂ evitadas. Si el bagazo se secara al 15 % de humedad, el PCI subiría a 14,9 MJ/kg.</div>
+
+  <h3 id="t8-biogas">3. Biogás y balance energético</h3>
+  <p>Del biogás solo aporta energía el <b>metano</b> (el resto es sobre todo CO₂). El cálculo se hace con el volumen de metano, no con el de biogás.</p>
+  <p>Y hay que mirar el <b>balance neto</b>: a la energía producida se le resta la que consume el propio proceso (calentar el digestor, bombas, transporte). Un biocombustible que gasta casi lo mismo que produce no sirve.</p>
+  <div class="ej"><span class="tag s">Solución propuesta</span> Hoja de problemas: un proceso con 15.810 MJ producidos y 14.010 MJ netos (75,3 %); otro con 210 m³ de biogás → 7.560 MJ, 4.914 MJ útiles y 4.014 MJ netos (53,1 %). Comparación caldera al 65 % frente a cogeneración: 8.863,6 MWh y 633,5 t de CO₂ evitadas. El enunciado remarca que la cogeneración con gas es una mejora de <b>eficiencia</b>, no de descarbonización.</div>
+
+  <h3 class="rep" id="t8-preg">¿Qué debería saber responder?</h3>
+  <ol class="qs">
+    <li>¿Qué biocombustible sustituye a la gasolina y cuál al gasóleo?</li>
+    <li>¿Qué componente del biogás aporta la energía?</li>
+    <li>¿Qué es el bagazo y por qué un ingenio es una biorrefinería?</li>
+    <li>¿Qué rendimiento eléctrico se usa para el bagazo?</li>
+    <li>¿Qué significa el balance energético neto?</li>
+    <li>¿Por qué la cogeneración con gas natural no es descarbonización?</li>
+  </ol>
+  <details><summary>Ver respuestas</summary><div class="in"><ol class="ans">
+    <li><b>Bioetanol</b> → gasolina; <b>biodiésel</b> → gasóleo.</li>
+    <li>El <b>metano</b>.</li>
+    <li>La fibra que queda de la caña; el ingenio produce azúcar y además electricidad y calor con su residuo.</li>
+    <li>≈ <b>20 %</b>.</li>
+    <li>Energía producida menos la que consume el propio proceso.</li>
+    <li>Porque sigue quemando un fósil: ahorra combustible (eficiencia) pero no cambia la fuente.</li>
+  </ol></div></details>
+
+  <h3 class="rep" id="t8-check">✅ Si mañana rindiera, debería recordar…</h3>
+  <ul class="check">
+    <li>Sólidos, líquidos (bioetanol, biodiésel) y gaseosos (biogás).</li>
+    <li>Los líquidos llevan renovables al transporte.</li>
+    <li>Método del ingenio: recurso × fracción → PCI húmedo → energía → × η ≈ 20 % → interpretación.</li>
+    <li>Biogás: solo cuenta el metano.</li>
+    <li>Balance neto = producida − consumida.</li>
+    <li>Secar la biomasa sube mucho el PCI.</li>
+    <li>Eficiencia ≠ descarbonización.</li>
+    <li>Siempre traducir a hogares y CO₂ evitado.</li>
+  </ul>
+</section>
+
+<section class="tema" id="t9" data-tema="t9" data-name="T9 · Geotérmica">
+  <p class="eyebrow">Bloque 3 · Renovables terrestres</p>
+  <h2>Tema 9 · Energía geotérmica</h2>
+  <p class="srcline">Fuentes: Clase 16 · Problemas Tema 9 · Formulario. <em>Sin Ideas clave ni test disponibles.</em></p>
+  <label class="studied"><input type="checkbox" class="estudiado" data-tema="t9"> Marcar como estudiado</label>
+
+  <div class="objetivo"><strong>Objetivo del tema</strong>Entender de dónde sale el calor de la Tierra, clasificar los recursos por temperatura y su uso, conocer las partes de una central geotérmica y saber dimensionar una bomba de calor geotérmica (cuánto calor se saca del terreno y cuántos metros de sondeo hacen falta).</div>
+
+  <p class="mapa-label">Mapa rápido</p>
+  <div class="mapa"><b>CALOR INTERNO</b> (gradiente 3 °C/100 m) → <b>CLASIFICACIÓN POR TEMPERATURA</b> → alta/media: <b>ELECTRICIDAD</b> (flash, ORC) · baja: <b>USO DIRECTO</b> · muy baja: <b>BOMBA DE CALOR</b> (COP, sondeos) → <b>BALANCE ANUAL DEL TERRENO</b> → <b>IMPACTOS</b></div>
+
+  <h3 id="t9-que">1. Qué es</h3>
+  <p class="def"><b>Qué es:</b> aprovechar el calor almacenado bajo la superficie terrestre. A diferencia de la solar y la eólica, <b>no depende del tiempo ni de la hora</b>: está disponible siempre, por eso es gestionable.</p>
+  <ul>
+    <li><b>Gradiente geotérmico:</b> la temperatura sube unos <b>3 °C cada 100 m</b> de profundidad.</li>
+    <li>A <b>15–20 m</b> la temperatura del terreno ya es estable todo el año (7–13 °C en España), sin importar si es verano o invierno. Eso es lo que usa la bomba de calor.</li>
+    <li>El flujo de calor desde el interior es muy pequeño (≈ 65 mW/m², frente a ≈ 170 W/m² de sol): la geotermia somera no «gasta» el calor de la Tierra, usa el terreno como almacén.</li>
+  </ul>
+
+  <h3 id="t9-clasif">2. Clasificación por temperatura</h3>
+  <div class="tblw"><table>
+    <tr><th>Tipo</th><th>Temperatura</th><th>Uso</th></tr>
+    <tr><td><b>Alta</b></td><td>&gt; 150 °C</td><td>Electricidad con vapor seco o flash; pozos de 1.500–3.000 m</td></tr>
+    <tr><td><b>Media</b></td><td>90–150 °C</td><td>Electricidad con ciclo binario <b>ORC</b></td></tr>
+    <tr><td><b>Baja</b></td><td>30–90 °C</td><td>Uso directo: calefacción, redes de calor, procesos</td></tr>
+    <tr><td><b>Muy baja</b></td><td>&lt; 30 °C</td><td>Bomba de calor geotérmica; sondeos de 15–400 m</td></tr>
+  </table></div>
+  <p><b>Sistemas geotérmicos estimulados (EGS):</b> roca caliente pero sin agua ni permeabilidad; se fractura e inyecta agua para crear el yacimiento.</p>
+  <div class="disc"><p>El material de UNIR escribe «OCR» en algún lugar; se refiere al <b>ORC</b> (ciclo orgánico de Rankine), que usa un fluido que hierve a menor temperatura que el agua.</p></div>
+
+  <h3 id="t9-central">3. Central geotérmica</h3>
+  <p>Recorrido: <b>pozo de producción</b> → <b>separador</b> (separa vapor de agua) → <b>turbina</b> → <b>alternador</b> → <b>condensador</b> → <b>pozo de reinyección</b> (devuelve el fluido al yacimiento para mantener la presión y no contaminar).</p>
+
+  <h3 id="t9-bomba">4. Bomba de calor geotérmica</h3>
+  <p><b>Cómo funciona:</b> con un poco de electricidad, mueve calor del terreno (a 10–15 °C) a la casa. No «crea» calor, lo traslada.</p>
+  <div class="f">COP = calor entregado / electricidad consumida<small>Un COP de 4 significa que por cada kWh eléctrico entrega 4 kWh de calor: 3 salen del terreno.</small></div>
+  <div class="f">P<sub>terreno</sub> = P · (COP − 1) / COP<small>Lo que hay que extraer del suelo. Esta fórmula hay que sabérsela.</small></div>
+  <div class="f">L = P<sub>terreno</sub> / q<sub>ext</sub><small>Metros de sondeo; q<sub>ext</sub> = extracción específica (≈ 60 W/m de referencia, VDI 4640). Separación entre sondeos 6–10 m.</small></div>
+  <p>El <b>SPF</b> (rendimiento estacional, de toda la temporada) suele ser un 10 % peor que el COP nominal.</p>
+  <div class="ojo"><p><b>El terreno es una batería, no una fuente infinita</b> <span class="tag c">Clase</span>. Si solo se extrae calor año tras año, el terreno se enfría y el sistema rinde cada vez menos. Hay que equilibrar el <b>balance anual</b>: recargar en verano (refrigerando) o hibridar.</p></div>
+  <p class="small">Contexto: 17.173 MW geotérmicos eléctricos en el mundo (≈ 0,4 %); unos 2,4 millones de bombas geotérmicas en Europa (Suecia y Alemania a la cabeza); en España ≈ 4.000 y potencial eléctrico en Canarias.</p>
+
+  <h3 id="t9-impactos">5. Impactos</h3>
+  <p>Sismicidad, gases (H₂S, CO₂), subsidencia del terreno, contaminación de acuíferos. La <b>reinyección</b> reduce varios de ellos.</p>
+  <div class="disc"><p>El material de UNIR presenta la sismicidad sobre todo como un riesgo natural de las zonas geotérmicas; en clase se insistió en la sismicidad <b>inducida</b> por la inyección: Basilea 2006 (magnitud 3,4) y Pohang 2017 (5,4).</p></div>
+
+  <h3 id="t9-caso">6. Caso tipo examen</h3>
+  <ol class="metodo">
+    <li>Identificar a qué se aplica cada rendimiento (térmico → eléctrico, bruto → neto, autoconsumos).</li>
+    <li>Potencia eléctrica = potencia térmica × rendimientos (se multiplican).</li>
+    <li>Energía = P × horas de operación (o × 8.760 × FC).</li>
+    <li>CO₂ evitado = E × factor de emisión.</li>
+    <li>Para bomba de calor: P<sub>terreno</sub>, metros de sondeo y número de sondeos (redondeando hacia arriba).</li>
+  </ol>
+  <div class="ej"><span class="tag e">Ejemplo de clase</span> 140 MW térmicos → 16,8 MW eléctricos → 100.800 MWh y 40.320 t CO₂. Otro: 32,5 MW → 28,6 / 27,46 MW netos → 11,86 M€.</div>
+  <div class="ej"><span class="tag s">Solución propuesta</span> Hoja de problemas: 212 MW térmicos → 23,32 MW → 181.896 MWh y 63.664 t CO₂. Otro: 43,55 MW → 39,20 / 37,24 MW → 18,88 M€.</div>
+  <div class="ojo"><p>Lo que más se equivoca en estos problemas: aplicar un rendimiento a la potencia equivocada (por ejemplo, el de autoconsumo a la térmica). Leé con calma qué es cada η.</p></div>
+
+  <h3 class="rep" id="t9-preg">¿Qué debería saber responder?</h3>
+  <ol class="qs">
+    <li>¿Cuál es el gradiente geotérmico medio?</li>
+    <li>¿A partir de qué profundidad la temperatura del terreno es estable?</li>
+    <li>¿Qué rango de temperatura es geotermia de media y qué tecnología usa?</li>
+    <li>¿Para qué sirve la reinyección?</li>
+    <li>¿Qué es el COP?</li>
+    <li>¿Cuánto calor se extrae del terreno con una bomba de 10 kW y COP 4?</li>
+    <li>¿Por qué el terreno «es una batería»?</li>
+    <li>¿Qué es un EGS?</li>
+  </ol>
+  <details><summary>Ver respuestas</summary><div class="in"><ol class="ans">
+    <li>≈ <b>3 °C cada 100 m</b>.</li>
+    <li>Desde <b>15–20 m</b>.</li>
+    <li><b>90–150 °C</b>; ciclo binario <b>ORC</b>.</li>
+    <li>Mantener la presión del yacimiento y no contaminar con el fluido extraído.</li>
+    <li>Calor entregado ÷ electricidad consumida.</li>
+    <li>10 × (4 − 1)/4 = <b>7,5 kW</b>.</li>
+    <li>Porque si solo se extrae calor se enfría; hay que equilibrar el balance anual.</li>
+    <li>Sistema geotérmico estimulado: se fractura roca caliente seca e inyecta agua.</li>
+  </ol></div></details>
+
+  <h3 class="rep" id="t9-check">✅ Si mañana rindiera, debería recordar…</h3>
+  <ul class="check">
+    <li>No depende del tiempo: gestionable.</li>
+    <li>3 °C/100 m; estable desde 15–20 m.</li>
+    <li>Alta &gt; 150 · media 90–150 (ORC) · baja 30–90 · muy baja &lt; 30 (bomba de calor).</li>
+    <li>Central: pozo, separador, turbina, alternador, condensador, reinyección.</li>
+    <li>COP; P<sub>terreno</sub> = P(COP−1)/COP.</li>
+    <li>L = P<sub>terreno</sub>/q<sub>ext</sub> (≈ 60 W/m); sondeos separados 6–10 m.</li>
+    <li>SPF ≈ 10 % peor que COP.</li>
+    <li>Balance anual del terreno.</li>
+    <li>Sismicidad inducida (Basilea, Pohang), gases, subsidencia.</li>
+  </ul>
+</section>
+
+<section class="tema" id="t10" data-tema="t10" data-name="T10 · Energía del mar">
+  <p class="eyebrow">Bloque 4 · Energías del mar</p>
+  <h2>Tema 10 · Energía del mar</h2>
+  <p class="srcline">Fuentes: Clase 17 · Problemas Tema 10 · Formulario. <em>Sin Ideas clave ni test disponibles.</em></p>
+  <label class="studied"><input type="checkbox" class="estudiado" data-tema="t10"> Marcar como estudiado</label>
+
+  <div class="objetivo"><strong>Objetivo del tema</strong>Conocer las cinco formas de aprovechar el mar, con una planta de referencia de cada una, y saber calcular la energía de una central mareomotriz con el método de seis pasos.</div>
+
+  <p class="mapa-label">Mapa rápido</p>
+  <div class="mapa"><b>MAR</b> (energía potencial, cinética, térmica) → <b>5 TECNOLOGÍAS</b> (mareas, olas, corrientes, gradiente térmico, eólica marina) → <b>MADUREZ</b> (TRL) → <b>CÁLCULO MAREOMOTRIZ</b> (E ∝ R²)</div>
+
+  <h3 id="t10-tecnologias">1. Las cinco tecnologías</h3>
+  <p>El mar guarda energía de tres formas: potencial (mareas), cinética (olas y corrientes) y térmica (diferencia de temperatura). El profesor dijo que la eólica marina se ve aparte y que <b>las otras cuatro entran en el test</b> <span class="tag c">Clase</span>.</p>
+  <div class="tblw"><table>
+    <tr><th>Tecnología</th><th>Qué aprovecha</th><th>Referencia</th></tr>
+    <tr><td><b>Mareomotriz</b></td><td>Diferencia de nivel entre pleamar y bajamar (energía potencial), con un dique</td><td>La Rance (Francia), 240 MW, 1966, mareas de ≈ 8 m</td></tr>
+    <tr><td><b>Undimotriz (olas)</b></td><td>Movimiento de las olas</td><td>Mutriku (País Vasco), 296 kW</td></tr>
+    <tr><td><b>Corrientes</b></td><td>Corrientes marinas con turbinas submarinas; potencia ∝ v³, y el agua es ≈ 830 veces más densa que el aire</td><td>MeyGen (Escocia), 6 MW</td></tr>
+    <tr><td><b>Maremotérmica</b></td><td>Diferencia de ≈ 20 °C entre la superficie y el fondo</td><td>Planta de 105 kW en Hawái</td></tr>
+    <tr><td><b>Eólica marina</b></td><td>Viento en el mar</td><td>Fija hasta 50–60 m de profundidad; flotante entre 60 y 300 m</td></tr>
+  </table></div>
+  <div class="ojo"><p>En España el 92 % de la plataforma marina útil tiene más de 50 m de profundidad: por eso aquí la eólica marina tiene que ser <b>flotante</b>.</p></div>
+  <p><b>TRL</b> (nivel de madurez tecnológica, del 1 al 9): indica cuánto le falta a una tecnología para ser comercial. Salvo la eólica marina fija y la mareomotriz con dique, las demás siguen en fase de demostración.</p>
+
+  <h3 id="t10-calculo">2. Caso tipo examen: central mareomotriz</h3>
+  <ol class="metodo">
+    <li><b>Carrera de marea</b> R (m): diferencia entre pleamar y bajamar.</li>
+    <li><b>Volumen</b> del embalse: V = A · R.</li>
+    <li><b>Volumen útil:</b> × 0,8 (o lo que diga el enunciado).</li>
+    <li><b>Masa:</b> m = ρ · V, con ρ del agua de mar = 1.025 kg/m³.</li>
+    <li><b>Energía por marea:</b> E = m · g · R / 2 (el centro de gravedad del agua cae la mitad de la carrera), × η.</li>
+    <li><b>Anual:</b> × 730 mareas al año (dos por día); ÷ 3,6·10⁶ para pasar de J a kWh; traducir a viviendas.</li>
+  </ol>
+  <div class="ojo"><p><b>Regla del cuadrado:</b> la energía va con R² (el volumen crece con R y la altura de caída también). Doble de marea, cuatro veces la energía. Por eso solo sirven lugares con mareas grandes.</p></div>
+  <p>Fijate si el enunciado da un <b>rendimiento global</b> o rendimientos por partes (turbina, generador…): en el segundo caso se multiplican.</p>
+  <div class="ej"><span class="tag e">Ejemplo de clase</span> Trasmiera (Cantabria): ≈ 4,45 GWh al año, unas 1.485 viviendas.</div>
+  <div class="ej"><span class="tag s">Solución propuesta</span> Hoja de problemas: 3.666.425 kWh/año en un apartado y 3.421.997 kWh/año en otro, con distinto rendimiento.</div>
+
+  <h3 class="rep" id="t10-preg">¿Qué debería saber responder?</h3>
+  <ol class="qs">
+    <li>¿Cuáles son las cinco tecnologías del mar?</li>
+    <li>¿Qué tipo de energía aprovecha la mareomotriz?</li>
+    <li>¿Cuál es la central mareomotriz de referencia y de qué año es?</li>
+    <li>¿Qué diferencia de temperatura necesita la maremotérmica?</li>
+    <li>¿Por qué las turbinas de corrientes son más pequeñas que las eólicas para la misma potencia?</li>
+    <li>¿Hasta qué profundidad se usa eólica marina fija?</li>
+    <li>¿Qué pasa con la energía si la carrera de marea se duplica?</li>
+    <li>¿Cuántas mareas al año se consideran?</li>
+  </ol>
+  <details><summary>Ver respuestas</summary><div class="in"><ol class="ans">
+    <li>Mareomotriz, undimotriz (olas), corrientes, maremotérmica y eólica marina.</li>
+    <li>Energía <b>potencial</b> (diferencia de nivel).</li>
+    <li><b>La Rance</b>, Francia, <b>1966</b>, 240 MW.</li>
+    <li>≈ <b>20 °C</b>.</li>
+    <li>Porque el agua es ≈ 830 veces más densa que el aire.</li>
+    <li>Hasta <b>50–60 m</b>; más profundo, flotante.</li>
+    <li>Se <b>cuadruplica</b> (E ∝ R²).</li>
+    <li><b>730</b> (dos al día).</li>
+  </ol></div></details>
+
+  <h3 class="rep" id="t10-check">✅ Si mañana rindiera, debería recordar…</h3>
+  <ul class="check">
+    <li>Cinco tecnologías y una planta de cada una: La Rance, Mutriku, MeyGen, Hawái, eólica fija/flotante.</li>
+    <li>Las cuatro no eólicas entran en el test.</li>
+    <li>Corrientes ∝ v³; agua 830 veces más densa.</li>
+    <li>Eólica marina fija 50–60 m; flotante 60–300 m; España 92 % &gt; 50 m.</li>
+    <li>Método: R → V = A·R → útil 0,8 → m = 1.025·V → E = mgR/2·η → ×730 → ÷3,6·10⁶.</li>
+    <li>E ∝ R².</li>
+    <li>TRL mide la madurez.</li>
+    <li>Rendimientos por partes se multiplican.</li>
+  </ul>
+</section>
+
+<section class="tema" id="t11" data-tema="t11" data-name="T11 · Análisis económico">
+  <p class="eyebrow">Bloque 5 · Proyectos</p>
+  <h2>Tema 11 · Análisis económico de proyectos</h2>
+  <p class="srcline">Fuentes: solo el Formulario. <em>No hay clases, Ideas clave ni problemas de este tema en el material cargado.</em></p>
+  <label class="studied"><input type="checkbox" class="estudiado" data-tema="t11"> Marcar como estudiado</label>
+
+  <div class="disc"><p>Este tema está construido <b>solo con el formulario</b>. Está lo mínimo para que no te agarre desprevenido; cuando tengas las Ideas clave o la clase, conviene completarlo.</p></div>
+
+  <div class="objetivo"><strong>Objetivo del tema</strong>Saber si un proyecto renovable es rentable: cuánto produce, cuánto ahorra, en cuánto tiempo recupera la inversión (PRI) y cuánto vale hoy (VAN), con la TIR como concepto.</div>
+
+  <p class="mapa-label">Mapa rápido</p>
+  <div class="mapa"><b>ENERGÍA</b> (P·h<sub>eq</sub>, degradación) → <b>AHORRO</b> → <b>FLUJO ANUAL</b> (ahorro − O&amp;M) → <b>PRI</b> → <b>VAN</b> → <b>TIR</b></div>
+
+  <h3 id="t11-formulas">1. Las fórmulas</h3>
+  <div class="f">E = P · h<sub>eq</sub><small>Energía del primer año.</small></div>
+  <div class="f">E<sub>n</sub> = E<sub>1</sub> · (1 − d)<sup>n−1</sup><small>Producción del año n con una degradación anual d (por ejemplo, módulos FV).</small></div>
+  <div class="f">F = ahorro − O&amp;M<small>Flujo de caja anual: lo que ahorrás (o vendés) menos operación y mantenimiento.</small></div>
+  <div class="f">PRI = I / F<small>Período de retorno simple: años para recuperar la inversión I. Hay que sabérsela.</small></div>
+  <div class="f">VAN = −I + Σ F<sub>n</sub> / (1 + d)<sup>n</sup><small>Valor actual neto: todos los flujos futuros traídos a hoy con la tasa de descuento d. El temario lo llama también VPN. Hay que sabérsela.</small></div>
+  <p><b>TIR</b> (tasa interna de retorno): la tasa que hace VAN = 0. En el formulario figura como «solo concepto»: no se calcula a mano.</p>
+  <div class="ojo"><p><b>El proyecto es rentable si VAN &gt; 0</b>, o, lo que es lo mismo, si <b>TIR &gt; tasa de descuento</b>. Según el formulario, en los ejercicios las <b>subvenciones no se consideran</b>.</p></div>
+
+  <h3 class="rep" id="t11-preg">¿Qué debería saber responder?</h3>
+  <ol class="qs">
+    <li>¿Qué mide el PRI y qué limitación tiene?</li>
+    <li>¿Cuándo un proyecto es rentable según el VAN?</li>
+    <li>¿Qué es la TIR?</li>
+    <li>¿Cómo se calcula la producción del año 10 con una degradación del 0,5 % anual?</li>
+    <li>¿Qué es el flujo de caja anual?</li>
+  </ol>
+  <details><summary>Ver respuestas</summary><div class="in"><ol class="ans">
+    <li>Los años para recuperar la inversión; no tiene en cuenta el valor del dinero en el tiempo ni lo que pasa después.</li>
+    <li>Cuando <b>VAN &gt; 0</b>.</li>
+    <li>La tasa que hace VAN = 0; rentable si TIR &gt; tasa de descuento.</li>
+    <li>E<sub>10</sub> = E<sub>1</sub> · (1 − 0,005)<sup>9</sup>.</li>
+    <li>Ahorro (o ingresos) menos costes de operación y mantenimiento.</li>
+  </ol></div></details>
+
+  <h3 class="rep" id="t11-check">✅ Si mañana rindiera, debería recordar…</h3>
+  <ul class="check">
+    <li>E = P·h<sub>eq</sub>; degradación (1−d)<sup>n−1</sup>.</li>
+    <li>F = ahorro − O&amp;M.</li>
+    <li>PRI = I/F.</li>
+    <li>VAN = −I + ΣF/(1+d)<sup>n</sup>; rentable si &gt; 0.</li>
+    <li>TIR: VAN = 0; solo concepto.</li>
+    <li>Sin subvenciones en los ejercicios.</li>
+  </ul>
+</section>
+
+<section class="part" id="tp">
+  <p class="eyebrow">Aplicación práctica</p>
+  <h2>Qué aprender de los trabajos prácticos</h2>
+  <p>Las tres actividades son, en el fondo, el mismo ejercicio que después aparece como caso práctico en el examen, pero con datos reales y más pasos. No hace falta recordar los números de cada una: hace falta recordar <b>el razonamiento</b> y <b>los errores que el profesor marcó</b>. Por eso cada actividad termina con una regla reutilizable.</p>
+  <div class="ojo"><p>En todas, el profesor valoró lo mismo: hipótesis declaradas, fuente del dato citada, unidades coherentes, redondeo correcto y una conclusión que traduzca el número a algo concreto.</p></div>
+</section>
+
+<section class="part" id="act1">
+  <p class="eyebrow">Actividad 1 · individual · 5 puntos · entregada</p>
+  <h2>Diseño de una instalación solar térmica para ACS</h2>
+  <p class="srcline">Fuentes: enunciado y rúbrica · resolución en Clase 8 · tu entrega</p>
+
+  <h3>¿Qué pedían realmente?</h3>
+  <p>Dimensionar la superficie de captación y el número de captadores para cubrir el agua caliente de una industria (EcoCelulosa, en Vegadeo, Asturias), con datos de radiación de <b>PVGIS para el año 2020</b> y un captador concreto (ficha técnica FT 226-2V). Detrás está todo el Tema 2 aplicado.</p>
+
+  <h3>Conceptos que entran</h3>
+  <p>Demanda mensual de ACS · radiación en el plano inclinado (factor k) · curva de rendimiento del captador · mes de diseño · superficie de captación · redondeo · comprobación de excesos · citación de la fuente.</p>
+
+  <h3>Cómo razonarlo</h3>
+  <ol class="metodo">
+    <li>Sacar de PVGIS la radiación de <b>2020</b> (el año que fija el enunciado) en horizontal y en el ángulo óptimo, y calcular k mes a mes.</li>
+    <li>Demanda diaria y mensual con la temperatura de red de cada mes (ΔT variable, no constante).</li>
+    <li>Rendimiento del mes de diseño con la curva del captador, no con η0.</li>
+    <li>Superficie → número de captadores, redondeando hacia arriba con el área de apertura.</li>
+    <li>Comprobar meses de exceso y dar la fracción solar.</li>
+  </ol>
+
+  <h3>Qué hizo la solución de clase <span class="tag s">Solución propuesta</span></h3>
+  <ul>
+    <li>PVGIS 2020, ángulo óptimo 36°, tabla de k mensual.</li>
+    <li>Demanda: Q<sub>día</sub> = 11,6 · ΔT (kWh); demanda anual 140.766 kWh. Febrero con <b>29 días</b> (2020 es bisiesto).</li>
+    <li>Mes de diseño mayo: G ≈ 580 W/m², Tm 28,5 °C, Ta 14,8 °C → η ≈ 0,695.</li>
+    <li>Superficie ≈ 100 m² → <b>42 captadores</b>. Dos rutas de cálculo (A y B) coherentes llegaban a lo mismo; mezclarlas daba 40.</li>
+  </ul>
+
+  <h3>Comentarios y errores que marcó el profesor <span class="tag c">Clase</span></h3>
+  <ul>
+    <li><b>Mezclar escalas:</b> multiplicar un dato mensual por 31 como si fuera diario rompe todo el cálculo.</li>
+    <li><b>Área equivocada o redondeo hacia abajo:</b> usar el área total en vez de la de apertura, o redondear 41,3 a 41.</li>
+    <li><b>ΔT constante</b> todo el año, cuando el agua de red cambia de temperatura cada mes.</li>
+    <li><b>Febrero con 28 días</b> en 2020.</li>
+    <li><b>Citación APA</b> de PVGIS mal hecha o ausente.</li>
+  </ul>
+  <div class="disc"><p><b>Sobre tu entrega:</b> usaste η = η0 = 0,79 y te dio 87,94 m² y 37 captadores. La solución de clase, con el rendimiento calculado para mayo (≈ 0,695), da unos 100 m² y 42. Es justo el error del que avisa el formulario («si usás η0, te faltarán captadores»). No tengo la corrección individual del profesor, así que no sé cuánto te descontó; tomalo como el aprendizaje principal para el examen.</p></div>
+
+  <div class="regla"><p>El rendimiento se calcula con la curva y las condiciones del mes de diseño, nunca se toma η0. El dato de radiación se usa del año y la fuente que pide el enunciado, y se cita.</p></div>
+</section>
+
+<section class="part" id="act2">
+  <p class="eyebrow">Actividad 2 · grupal · 4,2 puntos · entregada</p>
+  <h2>Evaluación del recurso hidráulico de una minicentral</h2>
+  <p class="srcline">Fuentes: enunciado y rúbrica · paso a paso de la Clase 14</p>
+
+  <h3>¿Qué pedían realmente?</h3>
+  <p>A partir de los caudales diarios reales de una estación de aforo (la 3260, Garganta de Minchones), construir la curva de caudales clasificados de un año medio y calcular la potencia y la energía de una minicentral con turbina Pelton. Es el Tema 6 completo.</p>
+
+  <h3>Hipótesis fijadas por el enunciado <span class="tag h">Hipótesis del TP</span></h3>
+  <ul>
+    <li>Turbina Pelton con <b>Qmt/Qe = 0,40</b> (más exigente que el 0,10 del manual: manda el enunciado).</li>
+    <li>Salto H = 100 m, rendimiento global η = 0,9.</li>
+    <li><b>Qe = caudal medio</b> del año medio.</li>
+  </ul>
+
+  <h3>Cómo razonarlo</h3>
+  <ol class="metodo">
+    <li>Construir el <b>año medio posición a posición</b>: ordenar cada año de mayor a menor y promediar el día 1 de todos, el día 2 de todos, etc. (no promediar por fecha de calendario).</li>
+    <li>Qe = caudal medio; Qmt = 0,40 · Qe.</li>
+    <li>Potencia P = 9,81 · Qe · H · η.</li>
+    <li>Energía por las tres regiones de la curva.</li>
+    <li>h<sub>eq</sub>, FU y reparto del agua (turbinada, vertida, por debajo de Qmt).</li>
+  </ol>
+
+  <h3>Qué hizo la solución <span class="tag s">Solución propuesta</span></h3>
+  <ul>
+    <li>Qe = 2,435 m³/s; Qmt = 0,974 m³/s; P ≈ 2,15 MW.</li>
+    <li>E ≈ 8.226 MWh/año; h<sub>eq</sub> ≈ 3.826 h; FU ≈ 43,7 %.</li>
+    <li>Del agua del río: 44 % turbinada, 51 % vertida y 6 % por debajo de Qmt.</li>
+    <li>El atajo «caudal medio × 8.760 h» daba unas 2,3 veces más: muestra por qué no se usa.</li>
+    <li>Sensibilidad: con el Qmt/Qe = 0,10 del manual saldrían ≈ 9.146 MWh; descontando caudal ecológico, ≈ 6.960 MWh.</li>
+  </ul>
+
+  <h3>Comentarios del profesor <span class="tag c">Clase</span></h3>
+  <ul>
+    <li>El apartado de la energía (C6) vale el doble en la rúbrica (2 puntos): es donde se gana o se pierde la actividad.</li>
+    <li>Si se cree que otro criterio (Qmt del manual, caudal ecológico) es más realista, se comenta como hipótesis, pero el cálculo principal se hace con lo que pide el enunciado.</li>
+  </ul>
+  <p class="small">No está en el material la entrega de tu grupo ni su corrección; si la subís, la integro acá.</p>
+
+  <div class="regla"><p>La energía hidráulica se calcula tramo a tramo sobre la curva clasificada, nunca con el caudal medio por 8.760 h. Y las hipótesis del enunciado se respetan aunque el manual diga otra cosa: las alternativas van como comentario.</p></div>
+</section>
+
+<section class="part" id="act3">
+  <p class="eyebrow">Actividad 3 · grupal · 4,2 puntos · entrega 04/12/2026, 23:59</p>
+  <h2>Co-combustión de biomasa en una central de carbón con SAM</h2>
+  <p class="srcline">Fuentes: enunciado y rúbrica · Clases 15 y 17. <em>La resolución (Clase 18) todavía no está en el material.</em></p>
+
+  <h3>¿Qué pedían realmente?</h3>
+  <p>Simular con el programa <b>SAM</b> una central de carbón que mezcla biomasa con su combustible y comparar escenarios. Caso base: 100.000 t de lignito + 400.000 t de carbón bituminoso. Escenario 1: sustituir el 20 % de la masa por paja. Escenario 2: ese 20 % con una mezcla 50/50 de paja y madera. Once apartados que van de los datos de entrada a la comparación de energía y CO₂.</p>
+
+  <h3>Conceptos que entran</h3>
+  <p>Co-combustión · PCI de cada combustible · humedad · CO₂ biogénico frente a fósil · rendimiento de una central térmica · lectura de resultados de un simulador.</p>
+
+  <h3>Cómo razonarlo</h3>
+  <ul>
+    <li><b>Un % en masa no es un % en energía.</b> Sustituir el 20 % de las toneladas por paja no sustituye el 20 % de la energía, porque la paja tiene menos PCI que el carbón. Hay que calcular la fracción energética.</li>
+    <li>Es <b>la misma planta</b> en todos los escenarios: cambia el combustible, no la central. Si la producción baja, es porque entra menos energía.</li>
+    <li>El CO₂ de la biomasa es <b>biogénico</b>: se reporta aparte y no cuenta como emisión fósil. Lo que se evita es el CO₂ del carbón sustituido.</li>
+    <li>Interpretar los resultados de SAM, no solo copiarlos: ¿tiene sentido la variación?</li>
+  </ul>
+  <p><b>Rúbrica:</b> C1 a C3, 2 puntos cada uno; C4, 2; C5, 1; C6 y C7, 0,5 cada uno.</p>
+  <div class="disc"><p>La resolución del profesor está prevista para la Clase 18. Cuando la tengas, se suma acá la solución propuesta y los errores que marque.</p></div>
+
+  <div class="regla"><p>Al mezclar combustibles, todo se compara en energía (masa × PCI), no en toneladas; y el CO₂ biogénico se separa del fósil.</p></div>
+</section>
+
+<section class="part" id="formulario">
+  <p class="eyebrow">Repaso</p>
+  <h2>Formulario mínimo</h2>
+  <p>Estas son las fórmulas que el formulario de la asignatura marca como <b>«hay que sabérsela»</b>. Las demás (curva del captador, PCI con humedad, constantes) las da el enunciado, pero tenés que saber usarlas.</p>
+  <div class="tblw"><table>
+    <tr><th>Tema</th><th>Fórmula</th><th>Para qué</th></tr>
+    <tr><td>Todos</td><td>E = P · 8.760 · FC = P · h<sub>eq</sub></td><td>Energía anual</td></tr>
+    <tr><td>Todos</td><td>CO₂ = E · FE</td><td>Emisiones evitadas</td></tr>
+    <tr><td>T2</td><td>Qmes = Qd · n · Cp · (TACS − Tred)</td><td>Demanda de ACS</td></tr>
+    <tr><td>T2</td><td>Sc = Qmes / (Hmes · η)</td><td>Superficie de captación</td></tr>
+    <tr><td>T2</td><td>k = H(β) / H(0)</td><td>Factor de inclinación</td></tr>
+    <tr><td>T3</td><td>P = I · A · η<sub>esp</sub> · η<sub>ciclo</sub></td><td>Heliostatos</td></tr>
+    <tr><td>T4</td><td>FF = Vm·Im / (Voc·Isc)</td><td>Calidad del módulo</td></tr>
+    <tr><td>T4</td><td>E = Y<sub>R</sub> · PR · P<sub>pico</sub></td><td>Producción FV</td></tr>
+    <tr><td>T5</td><td>P = ½ ρ A v³ · Cp</td><td>Potencia eólica</td></tr>
+    <tr><td>T5</td><td>v = v₀ (z/z₀)<sup>α</sup></td><td>Viento a la altura del buje</td></tr>
+    <tr><td>T6</td><td>P = 9,81 · Q · H · η (kW)</td><td>Potencia hidráulica</td></tr>
+    <tr><td>T7</td><td>m = (E<sub>útil</sub>/η) · 3.600 / PCI<sub>rec</sub></td><td>Toneladas de biomasa</td></tr>
+    <tr><td>T9</td><td>P<sub>terreno</sub> = P (COP − 1)/COP</td><td>Bomba de calor</td></tr>
+    <tr><td>T10</td><td>E = ρ · A · R · g · R/2 · η</td><td>Mareomotriz (por marea)</td></tr>
+    <tr><td>T11</td><td>PRI = I/F · VAN = −I + ΣF/(1+d)<sup>n</sup></td><td>Rentabilidad</td></tr>
+  </table></div>
+</section>
+
+<section class="part" id="cifras">
+  <p class="eyebrow">Repaso</p>
+  <h2>Cifras que sí hay que saber</h2>
+  <p>Solo las que aparecen varias veces o tienen pinta de pregunta. El resto de los números del apunte son contexto.</p>
+  <div class="tblw"><table>
+    <tr><th>Cifra</th><th>Qué es</th></tr>
+    <tr><td>1987 / 1972</td><td>Brundtland / Club de Roma</td></tr>
+    <tr><td>1,5 °C</td><td>Acuerdo de París (2015)</td></tr>
+    <tr><td>−55 % · 40 % · 45 %</td><td>Objetivo 55 (GEI y renovables) · REPowerEU</td></tr>
+    <tr><td>≈ 1 / 0,45 t CO₂/MWh</td><td>Carbón / ciclo combinado</td></tr>
+    <tr><td>1.000 W/m², 25 °C, AM 1,5</td><td>Condiciones estándar FV</td></tr>
+    <tr><td>0,3 %/°C</td><td>Pérdida FV por temperatura</td></tr>
+    <tr><td>0,75–0,85</td><td>Performance ratio</td></tr>
+    <tr><td>110 %</td><td>Exceso máximo mensual en solar térmica</td></tr>
+    <tr><td>400 °C</td><td>Límite de la solar térmica de alta temperatura</td></tr>
+    <tr><td>59,3 % (16/27)</td><td>Límite de Betz</td></tr>
+    <tr><td>3 · 12 · 25 m/s</td><td>Arranque, nominal y corte eólico</td></tr>
+    <tr><td>10 MW · 100 kW</td><td>Minicentral · microcentral</td></tr>
+    <tr><td>0,10 · 0,35 · 0,65</td><td>Qmt/Qe Pelton · Francis · Hélice</td></tr>
+    <tr><td>20–25 % · 85–90 %</td><td>Biomasa solo eléctrica · caldera</td></tr>
+    <tr><td>3 °C/100 m</td><td>Gradiente geotérmico</td></tr>
+    <tr><td>150 · 90 · 30 °C</td><td>Límites alta/media/baja/muy baja geotermia</td></tr>
+    <tr><td>50–60 m</td><td>Profundidad límite de eólica marina fija</td></tr>
+    <tr><td>3,6 · 3.600 · 8.760</td><td>MJ por kWh · MJ por MWh · horas del año</td></tr>
+  </table></div>
+</section>
+
+<section class="part" id="atajos">
+  <p class="eyebrow">Repaso</p>
+  <h2>Atajos mentales</h2>
+  <ul class="atajos">
+    <li><b>¿Multiplico o divido por η?</b> Si buscás lo que entra (combustible, radiación, superficie), dividís. Si buscás lo que sale, multiplicás.</li>
+    <li><b>Viento:</b> doble de velocidad, ocho veces la potencia. <b>Marea:</b> doble de carrera, cuatro veces la energía.</li>
+    <li><b>Turbinas:</b> Pelton para montaña (mucho salto), Kaplan para río ancho (mucho caudal), Francis para el medio.</li>
+    <li><b>Biomasa húmeda</b> → bacterias (biogás). <b>Biomasa seca</b> → fuego.</li>
+    <li><b>Serie suma voltios, paralelo suma amperios</b>; la potencia no cambia.</li>
+    <li><b>Termoeléctrica sin tanque</b> = fotovoltaica cara.</li>
+    <li><b>η0 es el techo</b>, no el rendimiento de diseño.</li>
+    <li><b>El terreno es una batería</b>: lo que sacás en invierno lo devolvés en verano.</li>
+    <li><b>Se elige la turbina que más energía da</b>, no la de más potencia.</li>
+    <li><b>Si te sale un FC del 100 %</b> en una renovable, hay un error.</li>
+  </ul>
+</section>
+
+<section class="part" id="errores">
+  <p class="eyebrow">Repaso</p>
+  <h2>Errores que más puntos cuestan</h2>
+  <p>Recopilados de lo que el profesor marcó en clase y en las correcciones de las actividades.</p>
+  <ol class="metodo">
+    <li><b>1 MWh = 3.600 MJ</b>, no 1.000. Y 1 kWh = 3,6 MJ.</li>
+    <li><b>Multiplicar por el rendimiento</b> cuando había que dividir (biomasa: 195 t en vez de 305 t).</li>
+    <li><b>Usar el PCI seco</b> con biomasa húmeda.</li>
+    <li><b>Dimensionar con η0</b> en solar térmica (te faltan captadores).</li>
+    <li><b>Redondear hacia abajo</b> captadores, heliostatos, módulos o sondeos.</li>
+    <li><b>Radiación horizontal</b> en un captador inclinado, o global en una central de concentración.</li>
+    <li><b>Caudal medio × 8.760 h</b> en hidráulica.</li>
+    <li><b>Cambiar una hipótesis del enunciado</b> porque el manual dice otra cosa.</li>
+    <li><b>Kelvin:</b> Stefan-Boltzmann con °C.</li>
+    <li><b>Humedad en %</b> en una fórmula que la pide en fracción.</li>
+    <li><b>Diámetro en vez de radio</b> en el área barrida.</li>
+    <li><b>Días del mes</b> mal contados (febrero de año bisiesto).</li>
+    <li><b>Dar el número sin interpretarlo:</b> siempre cerrar con viviendas, FC o comparación.</li>
+  </ol>
+</section>
+
+<section class="part" id="pendiente">
+  <p class="eyebrow">Para completar</p>
+  <h2>Material que falta</h2>
+  <p>Lo que no estaba en el material cargado. Cuando lo tengas, se integra en su tema sin rehacer el resto.</p>
+  <ul>
+    <li><b>Ideas clave (PDF) de los Temas 3 a 11.</b> Es lo que más cambiaría el apunte, porque es la fuente número uno.</li>
+    <li><b>Tests de los Temas 3 a 11.</b> Las preguntas de esos temas son mías, basadas en lo que el profesor dijo que entra.</li>
+    <li><b>Tema 11 completo</b> (clase, problemas): hoy solo está el formulario.</li>
+    <li><b>Clases 18 a 20</b>, en especial la 18 (resolución de la Actividad 3) y la 20 (recomendaciones para el examen).</li>
+    <li><b>Correcciones individuales</b> del profesor de tus actividades.</li>
+    <li><b>Entrega de tu grupo de la Actividad 2.</b></li>
+  </ul>
+  <p class="small">Las respuestas de los tests de los Temas 1 y 2 están deducidas del contenido, porque los PDF no traen la clave. En la pregunta 7 del Tema 1 (REPowerEU) la deducción es razonable pero conviene confirmarla.</p>
+</section>
+
+</div>
+</main>
+<div class="scrim" id="scrim"></div>
+
+<script>
+(function(){
+  var KEY='er-unir-estudiados';
+  var TOTAL=11;
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return {};}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+  var state=load();
+  var boxes=document.querySelectorAll('input.estudiado');
+  function render(){
+    var n=0;
+    boxes.forEach(function(b){var t=b.getAttribute('data-tema');b.checked=!!state[t];});
+    document.querySelectorAll('.dot[data-dot]').forEach(function(d){
+      var on=!!state[d.getAttribute('data-dot')];d.classList.toggle('done',on);if(on)n++;});
+    var bar=document.getElementById('progBar');if(bar)bar.style.width=(n/TOTAL*100)+'%';
+    var txt=document.getElementById('progTxt');if(txt)txt.textContent=n+' de '+TOTAL+' temas estudiados';
+  }
+  boxes.forEach(function(b){b.addEventListener('change',function(){
+    var t=b.getAttribute('data-tema');if(b.checked)state[t]=1;else delete state[t];save(state);render();});});
+  render();
+
+  // Menú móvil
+  var nav=document.getElementById('nav'),scrim=document.getElementById('scrim'),menuBtn=document.getElementById('menuBtn');
+  function openNav(){nav.classList.add('open');scrim.classList.add('on');menuBtn.setAttribute('aria-expanded','true');}
+  function closeNav(){nav.classList.remove('open');scrim.classList.remove('on');menuBtn.setAttribute('aria-expanded','false');}
+  menuBtn.addEventListener('click',function(){nav.classList.contains('open')?closeNav():openNav();});
+  scrim.addEventListener('click',closeNav);
+  document.getElementById('searchBtn').addEventListener('click',function(){openNav();setTimeout(function(){q.focus();},50);});
+  nav.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',closeNav);});
+
+  // Buscador
+  var q=document.getElementById('q'),res=document.getElementById('results');
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  var items=[];
+  document.querySelectorAll('#main h2, #main h3, #main h4, #main p, #main li, #main td, #main .f').forEach(function(el){
+    if(el.closest('.f')&&el!==el.closest('.f'))return;
+    if(el.tagName==='P'&&el.closest('li'))return;
+    var txt=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
+    if(txt.length<3)return;
+    var sec=el.closest('section');
+    var where=sec?(sec.getAttribute('data-name')||(sec.querySelector('h2')||{}).textContent||''):'';
+    var h3=null,node=el;
+    while(node&&node!==sec){var p=node.previousElementSibling;while(p){if(p.tagName==='H3'){h3=p;break;}p=p.previousElementSibling;}if(h3)break;node=node.parentElement;}
+    if(h3&&h3!==el)where+=' · '+h3.textContent.replace(/^\d+\.\s*/,'');
+    items.push({el:el,txt:txt,n:norm(txt),where:where});
+  });
+  function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function snippet(t,nq){
+    var i=norm(t).indexOf(nq);var a=Math.max(0,i-50),b=Math.min(t.length,i+nq.length+70);
+    var s=(a>0?'…':'')+esc(t.slice(a,i))+'<mark>'+esc(t.slice(i,i+nq.length))+'</mark>'+esc(t.slice(i+nq.length,b))+(b<t.length?'…':'');
+    return s;
+  }
+  var timer;
+  q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(run,120);});
+  function run(){
+    var v=norm(q.value.trim());res.innerHTML='';
+    if(v.length<2)return;
+    var hits=items.filter(function(it){return it.n.indexOf(v)>-1;});
+    // preferir títulos primero
+    hits.sort(function(a,b){var ta=/^H/.test(a.el.tagName)?0:1,tb=/^H/.test(b.el.tagName)?0:1;return ta-tb;});
+    if(!hits.length){res.innerHTML='<p class="r-none">Sin resultados.</p>';return;}
+    hits.slice(0,30).forEach(function(it){
+      var b=document.createElement('button');b.type='button';b.setAttribute('role','listitem');
+      b.innerHTML='<span class="r-where">'+esc(it.where)+'</span>'+snippet(it.txt,v);
+      b.addEventListener('click',function(){
+        var d=it.el.closest('details');if(d)d.open=true;
+        it.el.scrollIntoView({behavior:'smooth',block:'center'});
+        it.el.classList.remove('flash');void it.el.offsetWidth;it.el.classList.add('flash');
+        closeNav();
+      });
+      res.appendChild(b);
+    });
+    if(hits.length>30){var m=document.createElement('p');m.className='r-none';m.textContent='Hay '+hits.length+' coincidencias; se muestran 30. Probá con algo más preciso.';res.appendChild(m);}
+  }
+
+  // Enlace activo del índice
+  var links={};nav.querySelectorAll('ul a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){var a=links[e.target.id];if(a){Object.keys(links).forEach(function(k){links[k].classList.remove('active');});a.classList.add('active');}}
+    });},{rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('#main section[id]').forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
+
+</body>
+</html>
