@@ -575,6 +575,7 @@ mark{background:var(--yellow);color:inherit;border-radius:4px;padding:0 2px}
   <p>El profesor dedicó buena parte de la Clase 8 a esto, porque es donde más se pierde puntos en la Actividad 1 <span class="tag c">Clase</span>. Herramientas: <b>PVGIS</b> (de la Comisión Europea, la que se usa en la asignatura) y NSRDB (EE. UU.).</p>
   <p><b>Factor de inclinación k:</b> cuánto más recibe el plano inclinado que el horizontal.</p>
   <div class="f">k = H(β) / H(0)<small>Las dos irradiaciones tienen que salir de <b>la misma fuente y el mismo período</b>. Mezclar PVGIS con otra base rompe el factor.</small></div>
+  <div class="ojo"><p><b>Hay que interpretarlo, no solo calcularlo</b> <span class="tag c">Corrección TP1</span>: si <b>k &gt; 1</b>, ese mes el captador inclinado obtiene más irradiación de la que tendría en horizontal; esa ganancia (invierno) se paga <b>sacrificando la irradiación que se recolectaría en verano</b>, donde k &lt; 1. k es un diagnóstico: H(β) de PVGIS ya viene inclinada y no se multiplica otra vez por k.</p></div>
   <p>PVGIS no ve sombras cercanas: su horizonte tiene una resolución de unos 90 m, así que un edificio o un árbol al lado no aparecen. Esas sombras se analizan aparte.</p>
   <h4>Las «seis líneas» que tiene que tener un dato de radiación <span class="tag c">Clase</span></h4>
   <p>Un número de radiación sin contexto no sirve. Cuando lo uses o lo cites, aclarás: fuente y base de datos, ubicación, período (año concreto o media de años), plano (horizontal o inclinado con su β y orientación), unidad y paso temporal (diario, mensual).</p>
@@ -594,6 +595,7 @@ mark{background:var(--yellow);color:inherit;border-radius:4px;padding:0 2px}
   <p>Los fabricantes dan la <b>curva de rendimiento</b> con la temperatura media del fluido:</p>
   <div class="f">η = η0 − a1 · (Tm − Ta)/G − a2 · (Tm − Ta)²/G<small>η0, a1 y a2 vienen en la ficha técnica del captador. Esta fórmula <b>la da el enunciado</b>; lo que tenés que saber es usarla.</small></div>
   <div class="graf"><p>La curva η frente a (Tm − Ta)/G baja de izquierda a derecha: cuanto mayor la diferencia entre fluido y ambiente, y cuanto menor la radiación, peor rinde el captador. Por eso el mismo captador puede rendir 0,72 en verano y 0,36 en invierno <span class="tag e">Ejemplo de clase</span>.</p></div>
+  <div class="regla"><p><b>Punto de trabajo</b> <span class="tag c">Corrección TP1</span>: Tm = (T<sub>red</sub> + T<sub>ACS</sub>)/2; Ta = temperatura ambiente del mes; <b>ΔT = Tm − Ta</b> (el salto de temperatura); <b>G entre 600 y 800 W/m²</b> (se puede justificar con G = H<sub>día</sub> / horas de sol). Ejemplo Act. 1, mayo: ΔT = 28,5 − 14,8 = 13,7 °C; G ≈ 690 W/m² → η = 0,79 − 3,86·13,7/690 − 0,013·13,7²/690 ≈ 0,71.</p></div>
   <div class="ojo"><p><b>η0 es un techo, no el rendimiento de diseño</b> <span class="tag c">Clase</span>. Si dimensionás con η0 te quedás corto de captadores, porque en condiciones reales el rendimiento es bastante menor. Hay que calcular η con la curva y las condiciones del mes de diseño.</p></div>
   <p><b>Área de apertura vs. área bruta:</b> la apertura es la superficie que realmente capta (la que se usa con la curva del fabricante); la bruta incluye el marco. Hay alrededor de un 9 % de diferencia (definiciones de UNE-EN ISO 9488). Al convertir superficie en número de captadores, usá la misma área con la que se definió la curva.</p>
 
@@ -640,8 +642,8 @@ mark{background:var(--yellow);color:inherit;border-radius:4px;padding:0 2px}
   <h3 id="t2-caso">8. Caso tipo examen: superficie de captación</h3>
   <ol class="metodo">
     <li><b>Demanda del mes:</b> Qmes = Qd · n · Cp · ΔT. Cuidado con los días del mes (febrero 28 o 29 según el año del enunciado).</li>
-    <li><b>Radiación del mes en el plano:</b> Hmes = H(β) · n. Verificá que sea inclinada y que esté en kWh/m².</li>
-    <li><b>Rendimiento del mes:</b> con la curva del captador, Tm, Ta y G del mes. No uses η0.</li>
+    <li><b>Radiación del mes en el plano:</b> Hmes = H(β) · n. Verificá que sea inclinada y que esté en kWh/m². Calculá k y <b>explicá</b> qué significa (k &gt; 1: se gana en ese mes a costa del verano).</li>
+    <li><b>Rendimiento del mes:</b> η = η0 − a1·ΔT/G − a2·ΔT²/G con ΔT = Tm − Ta (Tm = media entre agua de red y ACS) y G entre 600 y 800 W/m². Declarar el punto de trabajo. No uses η0.</li>
     <li><b>Superficie:</b> Sc = Qmes / (Hmes · η).</li>
     <li><b>Captadores:</b> Sc / área de apertura, <b>redondeando hacia arriba</b>.</li>
     <li><b>Comprobación:</b> producción mensual con esa superficie; ningún mes &gt; 110 % ni tres seguidos &gt; 100 %; fracción solar anual.</li>
@@ -1217,6 +1219,7 @@ mark{background:var(--yellow);color:inherit;border-radius:4px;padding:0 2px}
     <li>Red de calor: pérdidas 8–12 %, necesita densidad de demanda.</li>
     <li>Masa = (E útil / η) · 3.600 / PCI recibido.</li>
     <li>1 MWh = 3.600 MJ.</li>
+    <li>Co-combustión (Act. 3): 20 % en masa de paja ≈ 14 % de la energía; FC con la potencia de la central real.</li>
   </ul>
 </section>
 
@@ -1508,114 +1511,275 @@ mark{background:var(--yellow);color:inherit;border-radius:4px;padding:0 2px}
   <h2>Qué aprender de los trabajos prácticos</h2>
   <p>Las tres actividades son, en el fondo, el mismo ejercicio que después aparece como caso práctico en el examen, pero con datos reales y más pasos. No hace falta recordar los números de cada una: hace falta recordar <b>el razonamiento</b> y <b>los errores que el profesor marcó</b>. Por eso cada actividad termina con una regla reutilizable.</p>
   <div class="ojo"><p>En todas, el profesor valoró lo mismo: hipótesis declaradas, fuente del dato citada, unidades coherentes, redondeo correcto y una conclusión que traduzca el número a algo concreto.</p></div>
+  <div class="tblw"><table>
+    <tr><th>Actividad</th><th>Tema</th><th>Qué se calcula</th><th>Fórmulas clave</th></tr>
+    <tr><td>1 · Solar térmica</td><td>T2</td><td>Captadores para una demanda de ACS</td><td>Q = ρ·V·Cp·ΔT · k = H(β)/H(0) · η de la curva · S = Q/(η·H)</td></tr>
+    <tr><td>2 · Hidráulica</td><td>T6</td><td>Energía de una minicentral</td><td>Curva clasificada · P = 9,81·Q·H·η · energía por tramos · FC</td></tr>
+    <tr><td>3 · Biomasa</td><td>T7</td><td>Co-combustión en una central de carbón</td><td>m·(1−w) · E = m·PC·η · FC = E/(P·8.760) · % energía · CO₂</td></tr>
+  </table></div>
+  <p><b>Correcciones que ya recibiste:</b> TP1 con descuentos en k sin explicar, rendimiento sin punto de trabajo y bibliografía sin fecha de consulta (están en la pestaña de la Act. 1); TP2 perfecto.</p>
 </section>
 
 <section class="part" id="act1">
-  <p class="eyebrow">Actividad 1 · individual · 5 puntos · entregada</p>
+  <p class="eyebrow">Actividad 1 · individual · 5 puntos · corregida</p>
   <h2>Diseño de una instalación solar térmica para ACS</h2>
-  <p class="srcline">Fuentes: enunciado y rúbrica · resolución en Clase 8 · tu entrega</p>
+  <p class="srcline">Fuentes: enunciado y rúbrica · resolución en Clase 8 · tu entrega · corrección de la profesora</p>
 
   <h3>¿Qué pedían realmente?</h3>
-  <p>Dimensionar la superficie de captación y el número de captadores para cubrir el agua caliente de una industria (EcoCelulosa, en Vegadeo, Asturias), con datos de radiación de <b>PVGIS para el año 2020</b> y un captador concreto (ficha técnica FT 226-2V). Detrás está todo el Tema 2 aplicado.</p>
+  <p>Calcular cuántos captadores solares hacen falta para darle agua caliente a una fábrica (EcoCelulosa, Vegadeo, Asturias), con datos de radiación de <b>PVGIS del año 2020</b> y un captador concreto (Junkers-Bosch FT 226-2V). Es todo el Tema 2 aplicado y es el modelo de caso práctico de solar térmica del examen.</p>
+  <div class="tblw"><table>
+    <tr><th>Dato del enunciado</th><th>Valor</th></tr>
+    <tr><td>Consumo y temperatura de uso</td><td>10 m³/día (10.000 l) a 45 °C</td></tr>
+    <tr><td>ρ · Cp del agua</td><td>1.000 kg/m³ · 1,16·10⁻³ kWh/kg·°C</td></tr>
+    <tr><td>T red (°C), ene → dic</td><td>9 · 9 · 10 · 10 · 12 · 14 · 15 · 16 · 15 · 13 · 10 · 9</td></tr>
+    <tr><td>Captador, curva de <b>apertura</b></td><td>η0 = 0,79 · a1 = 3,86 · a2 = 0,013 · área 2,43 m²</td></tr>
+    <tr><td>Captador, curva de área <b>total</b></td><td>η0 = 0,749 · a1 = 3,58 · a2 = 0,014 · área 2,55 m²</td></tr>
+  </table></div>
+  <p>Solo hay <b>tres ecuaciones</b>: demanda, rendimiento y superficie. Los pasos 1 a 4 son sacar datos (3,5 puntos de la rúbrica) y los 5 a 7 son cálculo (4,5 puntos). Los otros 2 puntos son forma: bibliografía APA, formato y redacción.</p>
 
-  <h3>Conceptos que entran</h3>
-  <p>Demanda mensual de ACS · radiación en el plano inclinado (factor k) · curva de rendimiento del captador · mes de diseño · superficie de captación · redondeo · comprobación de excesos · citación de la fuente.</p>
-
-  <h3>Cómo razonarlo</h3>
+  <h3>Paso 1 · Sacar los datos de PVGIS</h3>
   <ol class="metodo">
-    <li>Sacar de PVGIS la radiación de <b>2020</b> (el año que fija el enunciado) en horizontal y en el ángulo óptimo, y calcular k mes a mes.</li>
-    <li>Demanda diaria y mensual con la temperatura de red de cada mes (ΔT variable, no constante).</li>
-    <li>Rendimiento del mes de diseño con la curva del captador, no con η0.</li>
-    <li>Superficie → número de captadores, redondeando hacia arriba con el área de apertura.</li>
-    <li>Comprobar meses de exceso y dar la fracción solar.</li>
+    <li>Herramienta <b>Radiación mensual</b> (MRcalc) de PVGIS.</li>
+    <li>Ubicación: 43,45 / −7,01 (Vegadeo).</li>
+    <li>Año inicio <b>2020</b> y año fin <b>2020</b> (no el TMY ni la media de años).</li>
+    <li>Marcar: irradiación global horizontal, irradiación a ángulo óptimo y temperatura media.</li>
+    <li>Salida en <b>kWh/m²·mes</b>. Ángulo óptimo: <b>36°</b>.</li>
   </ol>
+  <div class="ojo"><p>Dos trampas: TMY ≠ año 2020, y media diaria (kWh/m²·día) ≠ total mensual (kWh/m²·mes). Versiones distintas de PVGIS dan números algo distintos: se evalúa el método, no el decimal.</p></div>
 
-  <h3>Qué hizo la solución de clase <span class="tag s">Solución propuesta</span></h3>
+  <h3>Pasos 2 y 3 · Irradiación horizontal y a ángulo óptimo</h3>
+  <div class="tblw"><table>
+    <tr><th>kWh/m²·mes</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dic</th></tr>
+    <tr><td>H horizontal</td><td>51,0</td><td>74,2</td><td>105,2</td><td>99,9</td><td>174,3</td><td>135,3</td><td>159,4</td><td>140,8</td><td>123,3</td><td>78,5</td><td>57,1</td><td>36,6</td></tr>
+    <tr><td>H 36°</td><td>85,6</td><td>109,6</td><td>128,6</td><td>102,9</td><td>170,8</td><td>127,5</td><td>154,4</td><td>145,8</td><td>146,0</td><td>101,8</td><td>96,3</td><td>58,5</td></tr>
+  </table></div>
+  <p>Inclinar gana mucho en invierno (diciembre +60 %) y casi nada o pierde en verano (mayo −2 %). En el año, +16 %.</p>
+
+  <h3>Paso 4 · Factor k (y cómo explicarlo)</h3>
+  <div class="f">k = H(β) / H(0)<small>H(β) = irradiación en el plano inclinado; H(0) = en horizontal. Mismo mes, misma fuente, mismo año.</small></div>
+  <div class="tblw"><table>
+    <tr><th>Mes</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dic</th></tr>
+    <tr><td>k</td><td>1,68</td><td>1,48</td><td>1,22</td><td>1,03</td><td>0,98</td><td>0,94</td><td>0,97</td><td>1,04</td><td>1,18</td><td>1,30</td><td>1,69</td><td>1,60</td></tr>
+  </table></div>
+  <div class="regla"><p><b>Lo que la profesora pidió que escribas (te descontó 0,25 en C3 por no hacerlo):</b> cuando <b>k &gt; 1</b>, el captador inclinado recibe <b>más irradiación</b> de la que recibiría en horizontal ese mes. Esa ganancia (en invierno) se obtiene <b>sacrificando la irradiación que se recolectaría en verano</b>, donde k &lt; 1: a 36° fijos el captador «mira» al sol bajo de invierno y en verano el sol va tan alto que el plano horizontal lo recoge algo mejor. k ≈ 1: da igual inclinar.</p></div>
+  <p>k es un <b>diagnóstico</b>, no un multiplicador: H(36°) ya viene inclinada de PVGIS y no se vuelve a multiplicar por k.</p>
+
+  <h3>Paso 5 · Demanda de energía</h3>
+  <div class="f">Q<sub>día</sub> = ρ · V · Cp · ΔT = 1.000 · 10 · 1,16·10⁻³ · ΔT = 11,6 · ΔT &nbsp;(kWh)<small>ΔT = 45 − T<sub>red</sub> de <b>cada mes</b>. Enero: ΔT = 36 → 417,6 kWh/día. Mayo: ΔT = 33 → 382,8 kWh/día.</small></div>
+  <div class="f">Q<sub>mes</sub> = Q<sub>día</sub> × días del mes<small>2020 es bisiesto: febrero = 417,6 × 29 = 12.110,4 kWh. Total anual: <b>140.766 kWh</b>.</small></div>
+
+  <h3>Paso 6 · Rendimiento en el punto de trabajo (lo que te faltó)</h3>
+  <p>El rendimiento <b>no es η0</b>. Se calcula con la curva del captador en las condiciones del mes de diseño (mayo). La profesora te descontó 0,5 en C5 por esto. Hay que declarar el «punto de trabajo»: G, Tm y Ta.</p>
+  <div class="f">η = η0 − a1 · ΔT/G − a2 · ΔT²/G &nbsp;&nbsp;con&nbsp; ΔT = Tm − Ta<small>Tm = temperatura media del agua en el captador = (T<sub>red</sub> + T<sub>ACS</sub>)/2 · Ta = temperatura ambiente del mes (PVGIS) · G = irradiancia en W/m².</small></div>
+  <ol class="metodo">
+    <li><b>H diaria de mayo:</b> 170,82 / 31 = 5,51 kWh/m²·día.</li>
+    <li><b>G entre 600 y 800 W/m²</b> (criterio de la profesora). Una forma de justificarla: G = H<sub>día</sub> / horas útiles de sol = 5.510 Wh / 8 h ≈ <b>690 W/m²</b>, dentro del rango.</li>
+    <li><b>Salto de temperatura:</b> Tm = (12 + 45)/2 = 28,5 °C; Ta mayo = 14,8 °C → ΔT = 28,5 − 14,8 = <b>13,7 °C</b>.</li>
+    <li><b>η</b> = 0,79 − 3,86 · 13,7/690 − 0,013 · 13,7²/690 = 0,79 − 0,077 − 0,004 ≈ <b>0,710</b>.</li>
+  </ol>
+  <div class="tblw"><table>
+    <tr><th>G (W/m²)</th><th>600</th><th>690</th><th>800</th><th>580 (Clase 8, con 9,5 h)</th></tr>
+    <tr><td>η mayo</td><td>0,698</td><td>0,710</td><td>0,721</td><td>0,695</td></tr>
+  </table></div>
+  <div class="ojo"><p>No confundir los dos ΔT: en la <b>demanda</b> es T<sub>ACS</sub> − T<sub>red</sub> (33 °C en mayo); en la <b>curva del captador</b> es Tm − Ta (13,7 °C). Y la curva de apertura va con el área de apertura (2,43 m²); la de área total, con 2,55 m². No se mezclan.</p></div>
+
+  <h3>Paso 6c · Superficie de captación</h3>
+  <div class="f">S = Q<sub>día</sub>(mayo) / (η · H<sub>día</sub>(mayo)) = 382,8 / (0,710 · 5,51) ≈ 98 m²<small>Igual en mensual: 11.866,8 / (0,710 · 170,82). Lo prohibido es mezclar demanda mensual con irradiación diaria (sale 31 veces más).</small></div>
+
+  <h3>Paso 7 · Número de captadores</h3>
+  <div class="f">N = S / área de apertura = 97,9 / 2,43 = 40,3 → 41 captadores<small>Siempre hacia arriba. Con el G = 580 de la Clase 8 salían 100 m² y 42 captadores: los dos resultados valen si el punto de trabajo está declarado.</small></div>
+  <p><b>Comprobación de mayo como mes de diseño:</b> ningún mes debe pasar del 110 % de la demanda ni haber tres meses seguidos por encima del 100 %. El invierno lo cubre la caldera auxiliar.</p>
+
+  <h3>Corrección de la profesora a tu entrega <span class="tag c">Corrección</span></h3>
+  <div class="tblw"><table>
+    <tr><th>Criterio</th><th>Descuento</th><th>Qué faltó</th><th>Cómo se hace bien</th></tr>
+    <tr><td>C3 · factor k</td><td>−0,25</td><td>Calcular k sin explicarlo</td><td>Interpretar: k &gt; 1 gana irradiación ese mes y se sacrifica la de verano (ver paso 4)</td></tr>
+    <tr><td>C5 · superficie</td><td>−0,5</td><td>Usaste η = η0 = 0,79</td><td>η con la curva, G 600–800 W/m² y ΔT = Tm − Ta (paso 6)</td></tr>
+    <tr><td>C7 · bibliografía</td><td>−0,75</td><td>Sin fecha de consulta y no era APA</td><td>Ver plantillas APA abajo</td></tr>
+  </table></div>
+  <div class="disc"><p><b>Plagio:</b> la herramienta de UNIR marcó un 71 % porque se pegó texto del enunciado. No te penalizó esta vez, pero en las próximas entregas el planteamiento del caso va <b>con tus palabras</b> y nunca copiando el enunciado.</p></div>
+
+  <h3>Bibliografía en APA 7 (con fecha de consulta)</h3>
+  <p>Toda fuente web o herramienta en línea lleva <b>«Recuperado el día de mes de año, de URL»</b>. Plantillas:</p>
   <ul>
-    <li>PVGIS 2020, ángulo óptimo 36°, tabla de k mensual.</li>
-    <li>Demanda: Q<sub>día</sub> = 11,6 · ΔT (kWh); demanda anual 140.766 kWh. Febrero con <b>29 días</b> (2020 es bisiesto).</li>
-    <li>Mes de diseño mayo: G ≈ 580 W/m², Tm 28,5 °C, Ta 14,8 °C → η ≈ 0,695.</li>
-    <li>Superficie ≈ 100 m² → <b>42 captadores</b>. Dos rutas de cálculo (A y B) coherentes llegaban a lo mismo; mezclarlas daba 40.</li>
+    <li><b>Herramienta web:</b> Comisión Europea, Centro Común de Investigación. (s. f.). <i>PVGIS: Photovoltaic Geographical Information System</i> (versión 5.3) [Aplicación web]. Recuperado el 5 de octubre de 2026, de https://re.jrc.ec.europa.eu/pvg_tools/es/</li>
+    <li><b>Software:</b> National Laboratory of the Rockies. (2026). <i>System Advisor Model (SAM)</i> (versión 2026.7.3) [Software]. Recuperado el 1 de diciembre de 2026, de https://sam.nlr.gov</li>
+    <li><b>Libro:</b> Apellido, I. (año). <i>Título en cursiva</i>. Editorial.</li>
+    <li><b>Material UNIR:</b> Universidad Internacional de La Rioja. (2026). <i>Tema 2. Energía solar térmica</i> [Material de la asignatura Energías Renovables]. UNIR.</li>
   </ul>
+  <p class="small">Orden alfabético por autor, sangría francesa, y cada fuente de la lista citada en el texto como (Autor, año).</p>
 
-  <h3>Comentarios y errores que marcó el profesor <span class="tag c">Clase</span></h3>
-  <ul>
-    <li><b>Mezclar escalas:</b> multiplicar un dato mensual por 31 como si fuera diario rompe todo el cálculo.</li>
-    <li><b>Área equivocada o redondeo hacia abajo:</b> usar el área total en vez de la de apertura, o redondear 41,3 a 41.</li>
-    <li><b>ΔT constante</b> todo el año, cuando el agua de red cambia de temperatura cada mes.</li>
-    <li><b>Febrero con 28 días</b> en 2020.</li>
-    <li><b>Citación APA</b> de PVGIS mal hecha o ausente.</li>
-  </ul>
-  <div class="disc"><p><b>Sobre tu entrega:</b> usaste η = η0 = 0,79 y te dio 87,94 m² y 37 captadores. La solución de clase, con el rendimiento calculado para mayo (≈ 0,695), da unos 100 m² y 42. Es justo el error del que avisa el formulario («si usás η0, te faltarán captadores»). No tengo la corrección individual del profesor, así que no sé cuánto te descontó; tomalo como el aprendizaje principal para el examen.</p></div>
-
-  <div class="regla"><p>El rendimiento se calcula con la curva y las condiciones del mes de diseño, nunca se toma η0. El dato de radiación se usa del año y la fuente que pide el enunciado, y se cita.</p></div>
+  <div class="regla"><p>Rendimiento con la curva en el punto de trabajo (G 600–800 W/m², ΔT = Tm − Ta), nunca η0. Explicar qué significa cada número (k) y no solo calcularlo. Fuentes en APA con fecha de consulta.</p></div>
 </section>
 
 <section class="part" id="act2">
-  <p class="eyebrow">Actividad 2 · grupal · 4,2 puntos · entregada</p>
+  <p class="eyebrow">Actividad 2 · grupal · 4,2 puntos · corregida: perfecta</p>
   <h2>Evaluación del recurso hidráulico de una minicentral</h2>
-  <p class="srcline">Fuentes: enunciado y rúbrica · paso a paso de la Clase 14</p>
+  <p class="srcline">Fuentes: enunciado y rúbrica · paso a paso de la Clase 14 · entrega de tu grupo (sin descuentos)</p>
 
   <h3>¿Qué pedían realmente?</h3>
-  <p>A partir de los caudales diarios reales de una estación de aforo (la 3260, Garganta de Minchones), construir la curva de caudales clasificados de un año medio y calcular la potencia y la energía de una minicentral con turbina Pelton. Es el Tema 6 completo.</p>
+  <p>Con los caudales diarios reales de un río (estación de aforo 3260, Garganta de Minchones), calcular cuánta energía al año daría una minicentral con turbina Pelton. Es el Tema 6 completo y el modelo de caso práctico de hidráulica.</p>
 
-  <h3>Hipótesis fijadas por el enunciado <span class="tag h">Hipótesis del TP</span></h3>
+  <h3>Datos fijados por el enunciado <span class="tag h">Hipótesis del TP</span></h3>
   <ul>
     <li>Turbina Pelton con <b>Qmt/Qe = 0,40</b> (más exigente que el 0,10 del manual: manda el enunciado).</li>
-    <li>Salto H = 100 m, rendimiento global η = 0,9.</li>
-    <li><b>Qe = caudal medio</b> del año medio.</li>
+    <li>Salto H = 100 m · rendimiento global η = 0,9 · ρ = 1.000 kg/m³ · g = 9,81 m/s².</li>
+    <li><b>Qe = caudal medio</b> del año medio. Sin caudal ecológico (no lo pide).</li>
   </ul>
 
-  <h3>Cómo razonarlo</h3>
+  <h3>Paso a paso</h3>
   <ol class="metodo">
-    <li>Construir el <b>año medio posición a posición</b>: ordenar cada año de mayor a menor y promediar el día 1 de todos, el día 2 de todos, etc. (no promediar por fecha de calendario).</li>
-    <li>Qe = caudal medio; Qmt = 0,40 · Qe.</li>
-    <li>Potencia P = 9,81 · Qe · H · η.</li>
-    <li>Energía por las tres regiones de la curva.</li>
-    <li>h<sub>eq</sub>, FU y reparto del agua (turbinada, vertida, por debajo de Qmt).</li>
+    <li><b>Datos:</b> serie diaria del CEDEX (m³/s), 9 años hidrológicos (1 de octubre a 30 de septiembre). Se quita el 29 de febrero para que todos los años tengan 365 días.</li>
+    <li><b>Curva clasificada de cada año:</b> ordenar los 365 caudales de mayor a menor (en Excel, K.ESIMO.MAYOR). El puesto n es el caudal que se iguala o supera n días. Siempre baja de izquierda a derecha.</li>
+    <li><b>Año medio, posición a posición:</b> el punto n es la media de los 9 caudales que ocupan el puesto n (no se promedia por fecha de calendario).</li>
+    <li><b>Caudales de diseño:</b> Qe = media del año medio = <b>2,435 m³/s</b>; Qmt = 0,40 · 2,435 = <b>0,974 m³/s</b>.</li>
+    <li><b>Potencia:</b> P = ρ · g · Qe · H · η = 1.000 · 9,81 · 2,4355 · 100 · 0,9 = 2.150.293 W ≈ <b>2,15 MW</b> (en W si todo va en SI; o P = 9,81 · Q · H · η en kW).</li>
+    <li><b>Caudal turbinado de cada día</b> (las tres regiones):
+      <div class="tblw"><table>
+        <tr><th>Si el río trae…</th><th>Qt</th><th>Situación</th></tr>
+        <tr><td>Q &lt; Qmt</td><td>0</td><td>Parada</td></tr>
+        <tr><td>Qmt ≤ Q ≤ Qe</td><td>Q</td><td>Carga parcial</td></tr>
+        <tr><td>Q &gt; Qe</td><td>Qe</td><td>Plena carga; el resto se vierte</td></tr>
+      </table></div></li>
+    <li><b>Energía de cada día:</b> E<sub>día</sub> = 9,81 · Qt · H · η · 24 (kWh). Ejemplo día 150: Q = 1,470 → 1.298 kW → 31,15 MWh.</li>
+    <li><b>Suma por tramos:</b> 93 días a plena carga (93 × 51,6 = 4.799,5 MWh) + 103 días a carga parcial (3.426,7 MWh) + 169 días parada (0) = <b>8.226 MWh/año</b>.</li>
+    <li><b>Indicadores:</b> h<sub>eq</sub> = E / P = 8.226.153 / 2.150,3 = <b>3.826 h</b>; FC = h<sub>eq</sub> / 8.760 = <b>43,7 %</b> (razonable en fluyente: 40–50 %).</li>
+    <li><b>Comprobación:</b> el atajo P × 8.760 h = 18.837 MWh da 2,3 veces más, porque ignora el vertido y los días parados. Reparto del agua: 44 % turbinada, 51 % vertida, 6 % con la central parada.</li>
   </ol>
 
-  <h3>Qué hizo la solución <span class="tag s">Solución propuesta</span></h3>
+  <h3>Qué cuidar <span class="tag c">Clase</span></h3>
   <ul>
-    <li>Qe = 2,435 m³/s; Qmt = 0,974 m³/s; P ≈ 2,15 MW.</li>
-    <li>E ≈ 8.226 MWh/año; h<sub>eq</sub> ≈ 3.826 h; FU ≈ 43,7 %.</li>
-    <li>Del agua del río: 44 % turbinada, 51 % vertida y 6 % por debajo de Qmt.</li>
-    <li>El atajo «caudal medio × 8.760 h» daba unas 2,3 veces más: muestra por qué no se usa.</li>
-    <li>Sensibilidad: con el Qmt/Qe = 0,10 del manual saldrían ≈ 9.146 MWh; descontando caudal ecológico, ≈ 6.960 MWh.</li>
+    <li>El apartado de la energía vale el doble en la rúbrica (2 puntos): es donde se gana o se pierde.</li>
+    <li>Si otro criterio (Qmt del manual, caudal ecológico) parece más realista, va como comentario; el cálculo principal se hace con lo que pide el enunciado. Con 0,10 saldrían ≈ 9.146 MWh; descontando caudal ecológico, ≈ 6.960 MWh.</li>
   </ul>
 
-  <h3>Comentarios del profesor <span class="tag c">Clase</span></h3>
-  <ul>
-    <li>El apartado de la energía (C6) vale el doble en la rúbrica (2 puntos): es donde se gana o se pierde la actividad.</li>
-    <li>Si se cree que otro criterio (Qmt del manual, caudal ecológico) es más realista, se comenta como hipótesis, pero el cálculo principal se hace con lo que pide el enunciado.</li>
-  </ul>
-  <p class="small">No está en el material la entrega de tu grupo ni su corrección; si la subís, la integro acá.</p>
-
-  <div class="regla"><p>La energía hidráulica se calcula tramo a tramo sobre la curva clasificada, nunca con el caudal medio por 8.760 h. Y las hipótesis del enunciado se respetan aunque el manual diga otra cosa: las alternativas van como comentario.</p></div>
+  <div class="regla"><p>La energía hidráulica se calcula día a día (o tramo a tramo) sobre la curva clasificada, nunca con el caudal medio por 8.760 h. Las hipótesis del enunciado se respetan aunque el manual diga otra cosa.</p></div>
 </section>
 
 <section class="part" id="act3">
-  <p class="eyebrow">Actividad 3 · grupal · 4,2 puntos · entrega 04/12/2026, 23:59</p>
+  <p class="eyebrow">Actividad 3 · grupal · 4,2 puntos · entregada 04/12/2026</p>
   <h2>Co-combustión de biomasa en una central de carbón con SAM</h2>
-  <p class="srcline">Fuentes: enunciado y rúbrica · Clases 15 y 17. <em>La resolución (Clase 18) todavía no está en el material.</em></p>
+  <p class="srcline">Fuentes: presentación de la actividad (Clase 13, diap. 19–23) · entrega de tu grupo (informe, Excel y archivo .sam). <em>La resolución del profesor (Clase 18) todavía no está en el material.</em></p>
 
   <h3>¿Qué pedían realmente?</h3>
-  <p>Simular con el programa <b>SAM</b> una central de carbón que mezcla biomasa con su combustible y comparar escenarios. Caso base: 100.000 t de lignito + 400.000 t de carbón bituminoso. Escenario 1: sustituir el 20 % de la masa por paja. Escenario 2: ese 20 % con una mezcla 50/50 de paja y madera. Once apartados que van de los datos de entrada a la comparación de energía y CO₂.</p>
+  <p>Una central térmica de carbón en Madrid quema cada año <b>400.000 t de carbón bituminoso + 100.000 t de lignito negro</b>. Se quiere saber qué pasa si se cambia parte o todo ese carbón por biomasa. Hay que simularlo con el programa <b>SAM</b> en tres escenarios y comparar energía, capacidad y emisiones.</p>
+  <div class="tblw"><table>
+    <tr><th>Escenario</th><th>Combustible (t/año, tal como llega)</th></tr>
+    <tr><td>Base</td><td>400.000 bituminoso + 100.000 lignito</td></tr>
+    <tr><td>1 · 20 % biomasa</td><td>320.000 bituminoso + 80.000 lignito + 100.000 paja de cebada</td></tr>
+    <tr><td>2 · 100 % biomasa</td><td>250.000 paja + 250.000 residuos de madera (50/50 en masa)</td></tr>
+  </table></div>
+  <p>Siempre son <b>500.000 t/año</b>: misma masa, distinta energía. Esa es la clave de todo el ejercicio.</p>
+  <div class="tblw"><table>
+    <tr><th>Apartados</th><th>Qué hay que dar</th></tr>
+    <tr><td>1–3 (base), 4–6 (esc. 1), 7–9 (esc. 2)</td><td>Energía anual (kWh) · porcentaje de capacidad anual (%) · gráfica de generación mensual (kWh) con comentario</td></tr>
+    <tr><td>10</td><td>Tabla comparativa de los tres y el porqué de cada diferencia</td></tr>
+    <tr><td>11</td><td>Emisiones: CO₂ fósil frente a biogénico, y partículas, NOx, SO₂ y cenizas</td></tr>
+  </table></div>
+  <p><b>Rúbrica:</b> C1, C2 y C3 (un escenario cada uno) 2 puntos cada uno · C4 comparación y emisiones 2 · C5 bibliografía APA 1 · C6 formato 0,5 · C7 redacción 0,5.</p>
 
-  <h3>Conceptos que entran</h3>
-  <p>Co-combustión · PCI de cada combustible · humedad · CO₂ biogénico frente a fósil · rendimiento de una central térmica · lectura de resultados de un simulador.</p>
-
-  <h3>Cómo razonarlo</h3>
+  <h3>Los conceptos que necesitás (y nada más)</h3>
   <ul>
-    <li><b>Un % en masa no es un % en energía.</b> Sustituir el 20 % de las toneladas por paja no sustituye el 20 % de la energía, porque la paja tiene menos PCI que el carbón. Hay que calcular la fracción energética.</li>
-    <li>Es <b>la misma planta</b> en todos los escenarios: cambia el combustible, no la central. Si la producción baja, es porque entra menos energía.</li>
-    <li>El CO₂ de la biomasa es <b>biogénico</b>: se reporta aparte y no cuenta como emisión fósil. Lo que se evita es el CO₂ del carbón sustituido.</li>
-    <li>Interpretar los resultados de SAM, no solo copiarlos: ¿tiene sentido la variación?</li>
+    <li><b>Co-combustión:</b> quemar biomasa junto con el carbón en la misma caldera de una central que ya existe. Se aprovecha la central; el límite es que la biomasa da menos energía por tonelada y la paja ensucia la caldera (su potasio y cloro forman escorias y corroen).</li>
+    <li><b>Poder calorífico:</b> energía que da cada kg al quemarse. PCS incluye el calor del vapor de agua que condensa; PCI no. SAM trabaja con <b>PCS</b> (en Btu/lb seca; × 0,002326 = MJ/kg). A mano, en clase y en el examen, se usa <b>PCI</b>.</li>
+    <li><b>Humedad (base húmeda, w):</b> agua ÷ masa total. Las toneladas del enunciado llegan húmedas; la masa seca es m · (1 − w).</li>
+    <li><b>Potencia nominal (MW) y energía (kWh):</b> la potencia es «el tamaño» de la central; la energía es lo que produce en el año.</li>
+    <li><b>Porcentaje (factor) de capacidad:</b> cuánto produce frente a lo que produciría a plena potencia todo el año. Una térmica que funciona en carga base tiene un FC alto.</li>
+    <li><b>Rendimiento de la planta:</b> energía eléctrica ÷ energía del combustible. El Tema 7 da 20–25 % para biomasa solo eléctrica; en SAM salió ≈ 26 %. Tres cuartas partes se van en calor.</li>
+    <li><b>CO₂ fósil frente a biogénico:</b> el CO₂ de la biomasa es el que la planta absorbió al crecer, por eso se descuenta (neutro). El del carbón es fósil y cuenta entero.</li>
+    <li><b>Emisiones de ciclo de vida:</b> además de la chimenea, se suman recolección, procesado, transporte y secado de la biomasa, y se restan las absorciones y el «uso evitado» (la madera que no va a vertedero y no genera metano).</li>
   </ul>
-  <p><b>Rúbrica:</b> C1 a C3, 2 puntos cada uno; C4, 2; C5, 1; C6 y C7, 0,5 cada uno.</p>
-  <div class="disc"><p>La resolución del profesor está prevista para la Clase 18. Cuando la tengas, se suma acá la solución propuesta y los errores que marque.</p></div>
 
-  <div class="regla"><p>Al mezclar combustibles, todo se compara en energía (masa × PCI), no en toneladas; y el CO₂ biogénico se separa del fósil.</p></div>
+  <h3>Fórmulas</h3>
+  <div class="f">m<sub>seca</sub> = m<sub>recibida</sub> · (1 − w)<small>w en fracción (0,16, no 16).</small></div>
+  <div class="f">t cortas secas (SAM) = t métricas húmedas · (1 − w) · 1,10231<small>SAM es estadounidense: pide «dry short tons/year». 1 t métrica = 1,10231 t cortas.</small></div>
+  <div class="f">E<sub>combustible</sub> = m<sub>seca</sub> · PC &nbsp;&nbsp;·&nbsp;&nbsp; E<sub>eléctrica</sub> = E<sub>combustible</sub> · η<small>Con m en kg y PC en MJ/kg salen MJ; ÷ 3.600 → MWh.</small></div>
+  <div class="f">FC = E<sub>neta anual</sub> (kWh) / [P<sub>nominal</sub> (kW) · 8.760 h]</div>
+  <div class="f">Fracción de biomasa en energía = Σ(m · PC)<sub>biomasa</sub> / Σ(m · PC)<sub>total</sub></div>
+  <div class="f">Emisiones anuales (t CO₂/año) = intensidad (g/kWh) · E (kWh) / 10⁶</div>
+
+  <h3>Cómo se hace en SAM, pantalla por pantalla</h3>
+  <ol class="metodo">
+    <li><b>Nuevo proyecto:</b> modelo <b>Biomass Combustion (Biopower)</b> y, como modelo financiero, el más simple (<b>LCOE Calculator</b>): no piden costes.</li>
+    <li><b>Location and Resource:</b> archivo de clima de Madrid (año meteorológico típico de NSRDB). En Biopower el clima solo influye por la temperatura ambiente, que mueve un poco el rendimiento del ciclo.</li>
+    <li><b>Convertir el combustible antes de cargarlo:</b> t métricas húmedas → t cortas secas con la fórmula de arriba y la humedad por defecto de SAM de cada combustible.</li>
+    <li><b>Feedstock:</b> poner las cantidades. Biomasa: <i>Barley straw</i> (paja) y <i>Urban wood residues</i> (madera), con disponibilidad (<i>obtainability</i>) al 100 % para que queme todo. Carbón: <i>Bituminous</i> y <i>Lignite</i>.</li>
+    <li><b>Plant Specs:</b> dejar los valores por defecto y <b>no tocarlos entre escenarios</b>; si cambiás la planta a la vez que el combustible, no podés comparar. SAM calcula la potencia («Total estimated plant capacity»).</li>
+    <li><b>Simulate</b> y leer en Results: <i>Annual energy</i> (kWh), <i>Capacity factor</i>, <i>Monthly energy</i> (gráfica), consumo anual de carbón y biomasa, <i>Annual fuel usage</i>, cenizas y emisiones por componente (g CO₂-eq/kWh).</li>
+    <li><b>Duplicar el caso</b> para cada escenario y cambiar solo las cantidades de combustible.</li>
+  </ol>
+  <div class="disc"><p>En un examen de 90 minutos no se corre SAM: lo esperable es que te den datos (o resultados) y pidan las cuentas y la interpretación. Esto es deducción mía a partir del formato que dio el profesor; la Clase 18 lo confirmará.</p></div>
+
+  <h3>Resolución con los números de tu grupo</h3>
+  <h4>1 · Conversión del combustible</h4>
+  <div class="tblw"><table>
+    <tr><th>Combustible</th><th>Humedad SAM</th><th>PCS seco (MJ/kg)</th><th>Base</th><th>Esc. 1</th><th>Esc. 2</th></tr>
+    <tr><td>Bituminoso</td><td>10 %</td><td>30,87</td><td>396.832</td><td>317.465</td><td>0</td></tr>
+    <tr><td>Lignito</td><td>39 %</td><td>18,32</td><td>67.241</td><td>53.793</td><td>0</td></tr>
+    <tr><td>Paja de cebada</td><td>16 %</td><td>19,23</td><td>0</td><td>92.594</td><td>231.485</td></tr>
+    <tr><td>Madera urbana</td><td>12 %</td><td>18,12</td><td>0</td><td>0</td><td>242.508</td></tr>
+  </table></div>
+  <p class="small">Cantidades en t cortas secas/año. Ejemplo: 400.000 · (1 − 0,10) · 1,10231 = 396.832.</p>
+
+  <h4>2 · Energía anual y comprobación a mano</h4>
+  <p>SAM da para el base <b>897,2 GWh</b>. Se puede comprobar: 464.073 t cortas = 421.000 t secas · 29,05 MJ/kg = 1,223·10¹⁰ MJ ÷ 3.600 = <b>3.397 GWh</b> de combustible; × 26,4 % = 897 GWh. Esa comprobación es lo que demuestra que entendés el número.</p>
+
+  <h4>3 · Porcentaje de capacidad (la trampa del ejercicio)</h4>
+  <p>Base: FC = 897.199.040 / (123.357 · 8.760) = <b>83,0 %</b>, típico de una térmica en carga base. Pero SAM <b>vuelve a dimensionar la planta</b> con cada combustible (114,5 MW en el esc. 1 y 77,9 MW en el esc. 2), así que su FC sale casi igual en los tres (≈ 83 %) y no muestra nada. Lo correcto es referirlo a la <b>central real</b> (123,36 MW): 77,2 % en el esc. 1 y <b>52,3 %</b> en el esc. 2. Con el mismo tonelaje de biomasa la central queda a medio gas: eso es lo que el profesor pedía comentar.</p>
+
+  <h4>4 · Generación mensual</h4>
+  <p>Las tres gráficas son casi planas (base: 69,7 a 77,2 GWh/mes): una central de combustible se maneja a voluntad y no depende del sol ni del viento. Febrero es el mínimo porque tiene menos días; julio y agosto bajan un poco porque con más calor el vapor condensa peor y baja el rendimiento. La biomasa cambia el <b>nivel</b>, no la <b>forma</b> de la curva.</p>
+
+  <h4>5 · Comparación</h4>
+  <div class="tblw"><table>
+    <tr><th>Indicador</th><th>Base</th><th>Esc. 1</th><th>Esc. 2</th></tr>
+    <tr><td>Energía neta (GWh/año)</td><td>897,2</td><td>833,7 (−7,1 %)</td><td>564,8 (−37,0 %)</td></tr>
+    <tr><td>FC con la central real de 123,36 MW</td><td>83,0 %</td><td>77,2 %</td><td>52,3 %</td></tr>
+    <tr><td>Rendimiento de planta (sobre PCS)</td><td>26,4 %</td><td>26,3 %</td><td>25,3 %</td></tr>
+    <tr><td>Biomasa en masa / en energía</td><td>0 / 0</td><td>20 % / <b>14,2 %</b></td><td>100 % / 100 %</td></tr>
+    <tr><td>Cenizas (t/año)</td><td>36.505</td><td>33.741</td><td>14.374</td></tr>
+  </table></div>
+  <p><b>Por qué cae la producción:</b> la paja (19 MJ/kg) y la madera (18) dan bastante menos energía por tonelada que el bituminoso (31). Por eso un 20 % en masa es solo un 14 % de la energía. El rendimiento casi no cambia: la pérdida es de combustible, no de la central. Para producir lo mismo que el base con el esc. 2 harían falta 500.000 · 897,2 / 564,8 ≈ <b>794.000 t/año</b> de biomasa.</p>
+
+  <h4>6 · Emisiones</h4>
+  <div class="tblw"><table>
+    <tr><th>g CO₂-eq/kWh</th><th>Base</th><th>Esc. 1</th><th>Esc. 2</th></tr>
+    <tr><td>Combustión</td><td>1.252,6</td><td>1.236,8</td><td>1.285,1</td></tr>
+    <tr><td>Absorción por la biomasa</td><td>0</td><td>−158,4</td><td>−1.285,1</td></tr>
+    <tr><td>Cadena de la biomasa (recolección, procesado, transporte, secado)</td><td>0</td><td>10,6</td><td>59,2</td></tr>
+    <tr><td>Uso evitado (madera fuera del vertedero)</td><td>0</td><td>0</td><td>−620,5</td></tr>
+    <tr><td><b>Neto</b></td><td><b>1.252,6</b></td><td><b>1.089,0</b></td><td><b>−561,3</b></td></tr>
+    <tr><td>Neto anual (t CO₂-eq)</td><td>1.123.823</td><td>907.879 (−19 %)</td><td>−317.040 (sin el crédito de vertedero: +33.446, −97 %)</td></tr>
+  </table></div>
+  <ul>
+    <li>El CO₂ de chimenea es parecido en los tres; lo que cambia es <b>de dónde viene</b>: fósil en el base, biogénico (se descuenta) en la biomasa.</li>
+    <li>El esc. 2 sale <b>negativo</b> solo por el crédito de vertedero, y ese crédito vale únicamente si esa madera iba a ir a vertedero. Hay que decirlo.</li>
+    <li>Otros contaminantes: baja el SO₂ (sin azufre del carbón) y bajan las cenizas un 61 % (el lignito tiene muchas), pero quedan partículas, NOx y CO que hay que depurar, y la paja da escorias y corrosión.</li>
+    <li>SAM no cuenta la minería ni el transporte del carbón: el base está algo subestimado.</li>
+  </ul>
+
+  <h3>Cómo podría venir en el examen (sin SAM) <span class="tag e">Ejemplo para practicar</span></h3>
+  <div class="ej"><p><b>Enunciado inventado:</b> una central quema 100.000 t/año de carbón con PCI 25 MJ/kg y rendimiento 35 %. Se sustituye el 20 % en masa por paja con PCI 15 MJ/kg. ¿Cuánto cambia la electricidad y qué % de la energía aporta la paja?</p>
+  <ol>
+    <li>Base: 100.000.000 kg · 25 = 2,5·10⁹ MJ ÷ 3.600 = 694.444 MWh térmicos · 0,35 = <b>243.056 MWh</b>.</li>
+    <li>Mezcla: 80.000 t · 25 + 20.000 t · 15 = 2,0·10⁹ + 0,3·10⁹ = 2,3·10⁹ MJ → 638.889 MWh · 0,35 = <b>223.611 MWh</b> (−8 %).</li>
+    <li>Fracción de la paja en energía: 0,3 / 2,3 = <b>13 %</b> (no 20 %).</li>
+    <li>CO₂ fósil: baja en proporción a la energía de carbón quitada: 2,0 / 2,5 → <b>−20 %</b>.</li>
+  </ol>
+  <p>Si te dan la humedad, primero PCI recibido = PCI seco · (1 − w) − 2,443 · w (Tema 7).</p></div>
+
+  <h3>Revisión de tu entrega</h3>
+  <p><b>Está bien resuelta.</b> Recalculé todas las cifras del informe y del Excel (conversiones, energías, FC, rendimientos, fracción energética, emisiones anuales y sumas mensuales) y cuadran. Cumple lo que pedía cada apartado: explica cómo se configuró SAM, define el FC, comenta que la planta no llega a su potencia en el esc. 2, separa CO₂ fósil y biogénico y trata partículas, NOx, SO₂ y cenizas. El escenario 2 como sustitución total es correcto (así lo plantea la diapositiva de la actividad).</p>
+  <p><b>Lo que puede costar puntos:</b></p>
+  <ol class="metodo">
+    <li><b>Bibliografía sin fecha de consulta (C5, 1 punto):</b> las fuentes web (SAM, el PDF del IGME, el manual de NREL) no llevan «Recuperado el … de …». Es exactamente lo que te descontaron en el TP1.</li>
+    <li><b>Erratas de formato:</b> «83, 03 %» con espacio; subapartados con letras repetidas (en el punto 2 aparece a, b, c, a, b; en el escenario 2 la gráfica es «a» en vez de «c»). Revisar en el PDF que se vean los números de tablas y figuras.</li>
+    <li><b>Dos datos sin fuente:</b> «FC de térmicas entre 70 % y 90 %» y «ciclo combinado ≈ 350–400 g/kWh». O se citan o se quitan.</li>
+    <li><b>PCS frente a PCI:</b> el rendimiento del 26 % está referido al PCS porque SAM usa PCS; con PCI saldría algo más alto. Una frase lo aclara, porque en clase siempre se trabaja con PCI.</li>
+    <li><b>Detalle de redacción:</b> «costos», «relleno sanitario» y «mediano plazo» conviven con «vertedero» en el resto; en España se dice costes, vertedero y medio plazo.</li>
+  </ol>
+
+  <div class="regla"><p>Al mezclar combustibles todo se compara en <b>energía</b> (masa × poder calorífico), no en toneladas. El FC se calcula con la potencia de la <b>central real</b>. El CO₂ biogénico se separa del fósil y cada crédito (vertedero) se justifica. Y cada número lleva una frase de dónde sale.</p></div>
 </section>
 
 <section class="part" id="formulario">
@@ -1628,6 +1792,7 @@ mark{background:var(--yellow);color:inherit;border-radius:4px;padding:0 2px}
     <tr><td>Todos</td><td>CO₂ = E · FE</td><td>Emisiones evitadas</td></tr>
     <tr><td>T2</td><td>Qmes = Qd · n · Cp · (TACS − Tred)</td><td>Demanda de ACS</td></tr>
     <tr><td>T2</td><td>Sc = Qmes / (Hmes · η)</td><td>Superficie de captación</td></tr>
+    <tr><td>T2</td><td>η = η0 − a1·ΔT/G − a2·ΔT²/G</td><td>Rendimiento en el punto de trabajo (ΔT = Tm − Ta, G 600–800)</td></tr>
     <tr><td>T2</td><td>k = H(β) / H(0)</td><td>Factor de inclinación</td></tr>
     <tr><td>T3</td><td>P = I · A · η<sub>esp</sub> · η<sub>ciclo</sub></td><td>Heliostatos</td></tr>
     <tr><td>T4</td><td>FF = Vm·Im / (Voc·Isc)</td><td>Calidad del módulo</td></tr>
@@ -1636,6 +1801,11 @@ mark{background:var(--yellow);color:inherit;border-radius:4px;padding:0 2px}
     <tr><td>T5</td><td>v = v₀ (z/z₀)<sup>α</sup></td><td>Viento a la altura del buje</td></tr>
     <tr><td>T6</td><td>P = 9,81 · Q · H · η (kW)</td><td>Potencia hidráulica</td></tr>
     <tr><td>T7</td><td>m = (E<sub>útil</sub>/η) · 3.600 / PCI<sub>rec</sub></td><td>Toneladas de biomasa</td></tr>
+    <tr><td>T7</td><td>PCI<sub>rec</sub> = PCI<sub>seco</sub>(1 − w) − 2,443·w</td><td>Poder calorífico con humedad</td></tr>
+    <tr><td>Act. 3</td><td>E<sub>elec</sub> = m · PC · η / 3.600 (MWh)</td><td>Electricidad de una central térmica</td></tr>
+    <tr><td>Act. 3</td><td>FC = E / (P<sub>nominal</sub> · 8.760)</td><td>Porcentaje de capacidad</td></tr>
+    <tr><td>Act. 3</td><td>% energía = Σ(m·PC)<sub>bio</sub> / Σ(m·PC)<sub>total</sub></td><td>Co-combustión: masa ≠ energía</td></tr>
+    <tr><td>Act. 3</td><td>t CO₂ = g/kWh · kWh / 10⁶</td><td>Emisiones anuales</td></tr>
     <tr><td>T9</td><td>P<sub>terreno</sub> = P (COP − 1)/COP</td><td>Bomba de calor</td></tr>
     <tr><td>T10</td><td>E = ρ · A · R · g · R/2 · η</td><td>Mareomotriz (por marea)</td></tr>
     <tr><td>T11</td><td>PRI = I/F · VAN = −I + ΣF/(1+d)<sup>n</sup></td><td>Rentabilidad</td></tr>
@@ -1704,6 +1874,14 @@ mark{background:var(--yellow);color:inherit;border-radius:4px;padding:0 2px}
     <li><b>Diámetro en vez de radio</b> en el área barrida.</li>
     <li><b>Días del mes</b> mal contados (febrero de año bisiesto).</li>
     <li><b>Dar el número sin interpretarlo:</b> siempre cerrar con viviendas, FC o comparación.</li>
+    <li><b>Calcular k sin explicarlo</b> (TP1, −0,25): k &gt; 1 = más irradiación ese mes a costa del verano.</li>
+    <li><b>Rendimiento sin punto de trabajo</b> (TP1, −0,5): η con la curva, ΔT = Tm − Ta y G 600–800 W/m².</li>
+    <li><b>Confundir los dos ΔT</b> de solar térmica: demanda T<sub>ACS</sub> − T<sub>red</sub>; curva Tm − Ta.</li>
+    <li><b>Bibliografía sin fecha de consulta o fuera de APA</b> (TP1, −0,75): «Recuperado el día de mes de año, de URL».</li>
+    <li><b>Copiar el enunciado</b> en la entrega: dispara el detector de plagio (71 % en el TP1). Reformular siempre.</li>
+    <li><b>Comparar combustibles en toneladas:</b> 20 % en masa de paja ≈ 14 % de la energía. Se compara en masa × poder calorífico.</li>
+    <li><b>Factor de capacidad con la potencia que recalcula el programa</b> en vez de la de la central real (Act. 3).</li>
+    <li><b>Sumar el CO₂ biogénico como fósil</b>, o dar un crédito (vertedero) sin justificarlo.</li>
   </ol>
 </section>
 
@@ -1716,8 +1894,7 @@ mark{background:var(--yellow);color:inherit;border-radius:4px;padding:0 2px}
     <li><b>Tests de los Temas 3 a 11.</b> Las preguntas de esos temas son mías, basadas en lo que el profesor dijo que entra.</li>
     <li><b>Tema 11 completo</b> (clase, problemas): hoy solo está el formulario.</li>
     <li><b>Clases 18 a 20</b>, en especial la 18 (resolución de la Actividad 3) y la 20 (recomendaciones para el examen).</li>
-    <li><b>Correcciones individuales</b> del profesor de tus actividades.</li>
-    <li><b>Entrega de tu grupo de la Actividad 2.</b></li>
+    <li><b>Corrección de la Actividad 3</b> (cuando la publiquen).</li>
   </ul>
   <p class="small">Las respuestas de los tests de los Temas 1 y 2 están deducidas del contenido, porque los PDF no traen la clave. En la pregunta 7 del Tema 1 (REPowerEU) la deducción es razonable pero conviene confirmarla.</p>
 </section>
