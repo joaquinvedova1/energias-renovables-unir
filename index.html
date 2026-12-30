@@ -1906,6 +1906,20 @@ table.simtab td{padding:8px 10px;font-size:14px}table.simtab td:first-child{colo
     <tr><td>365</td><td>100 %</td><td>0,01</td><td>Mínimo de un año típico</td></tr>
   </table></div>
   <div class="ojo"><p><b>No promedies por fecha de calendario</b> (la media de los nueve 15 de noviembre, de los nueve 16…). Mezcla la crecida de un año con el día seco de otro y sale un año sin crecidas ni estiajes: con los datos de esta estación, el día más alto de ese «promedio por fecha» da 9,6 m³/s, cuando el máximo típico es 40,9. Primero se ordena cada año; después se promedia.</p></div>
+  <div class="ojo"><p><b>Cómo se lee cada fila: «durante n días del año, el río lleva este caudal o más».</b> Sale directo de ordenar: el caudal que queda en el puesto 36 es 5,497 m³/s, y los 35 de arriba son mayores, así que ese caudal «se iguala o supera» 36 días.</p>
+    <ul>
+      <li><b>36 días (10 %) → 5,497 m³/s:</b> solo 36 días al año el río trae 5,5 m³/s o más; los otros 329 trae menos.</li>
+      <li><b>182 días (50 %) → 1,116 m³/s:</b> la mitad del año hay al menos 1,1 m³/s.</li>
+      <li><b>328 días (90 %) → 0,049 m³/s:</b> casi todo el año hay como mínimo 0,05 m³/s, que es casi nada.</li>
+    </ul>
+    <p>Para qué sirve: si diseñás la turbina para 5,5 m³/s, trabaja a pleno solo 36 días; si la diseñás para 1,1, trabaja a pleno medio año. Por eso se elige un caudal de diseño intermedio.</p></div>
+  <div class="ojo"><p><b>El camino al revés: de un caudal conocido a sus días.</b> Qe y Qmt no salen de la escala 10–25–50 %: partís del caudal y buscás en la curva cuántos días se alcanza.</p>
+    <ul>
+      <li><b>Qe = 2,436 m³/s</b> (caudal medio, lo fija el enunciado): se iguala o supera <b>93 días</b> → 93 / 365 = <b>25,5 %</b>.</li>
+      <li><b>Qmt = 0,40 × 2,436 = 0,974 m³/s</b>: se supera <b>196 días</b> → 196 / 365 = <b>53,7 %</b>.</li>
+    </ul>
+    <p>En la práctica: a pleno el 25,5 % del año, a carga parcial hasta el 53,7 %, y parada el resto (el río trae menos que Qmt). En Excel: <code>=CONTAR.SI(rango_año_medio;"&gt;="&amp;Qe)</code>.</p></div>
+  <div class="disc"><p><b>De dónde sale el 0,40 (Clases 10 y 11, Tema 6):</b> la fórmula es <b>Qmt = factor × Qe</b>, y el factor <b>depende del tipo de turbina</b> (Tabla 1 del manual, Sanz Osorio 2017): Pelton 0,10 · Ossberger 0,15 · Kaplan 0,22 · Francis 0,35 · Hélice 0,65. El 0,40 <b>no es un valor fijo</b>: es el dato que fija el enunciado de la Actividad 2 (más exigente que el 0,10 del manual para Pelton). En el examen: si el enunciado da el factor, usás ese; si no, lo sacás de la tabla según la turbina.</p></div>
   <h4>Para qué sirve la curva promediada</h4>
   <ul>
     <li><b>Caudal de diseño (Qe):</b> el enunciado pide Qe = caudal medio = media de los 365 puntos de la curva = <b>2,435 m³/s</b>. En la curva se ve que solo se iguala o supera <b>93 días</b> al año (25 %).</li>
@@ -2094,6 +2108,8 @@ table.simtab td{padding:8px 10px;font-size:14px}table.simtab td:first-child{colo
     <tr><td>T5</td><td>v = v₀ (z/z₀)<sup>α</sup></td><td>Viento a la altura del buje</td></tr>
     <tr><td>T6</td><td>H<sub>n</sub> = H<sub>bruto</sub> − pérdidas</td><td>Salto neto (siempre el neto en la potencia)</td></tr>
     <tr><td>T6</td><td>P = ρ · g · Q · H<sub>n</sub> · η<sub>turbina</sub> · η<sub>generador</sub> (W) = 9,81 · Q · H<sub>n</sub> · η (kW)</td><td>Potencia hidráulica final (los rendimientos se multiplican)</td></tr>
+    <tr><td>T6</td><td>Q<sub>mt</sub> = factor · Q<sub>e</sub> (factor de la Tabla 1 según la turbina: Pelton 0,10 · Kaplan 0,22 · Francis 0,35 · Hélice 0,65; si el enunciado da otro, manda el enunciado: Act. 2 = 0,40)</td><td>Caudal mínimo técnico: por debajo, la turbina para</td></tr>
+    <tr><td>T6</td><td>% del tiempo = días en que Q se iguala o supera / 365 · 100</td><td>Leer la curva clasificada (Act. 2: Qe 93 d = 25,5 %; Qmt 196 d = 53,7 %)</td></tr>
     <tr><td>T6</td><td>E = 9,81 · H<sub>n</sub> · η · 24 · Σ(Q<sub>t</sub> · días) (kWh)</td><td>Energía por tramos (Qt = 0, Q o Qe)</td></tr>
     <tr><td>T6</td><td>h<sub>eq</sub> = E / P · FU = h<sub>eq</sub> / 8.760</td><td>Horas equivalentes y factor de utilización</td></tr>
     <tr><td>T7</td><td>m = (E<sub>útil</sub>/η) · 3.600 / PCI<sub>rec</sub></td><td>Toneladas de biomasa</td></tr>
