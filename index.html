@@ -1080,6 +1080,17 @@ table.simtab td{padding:8px 10px;font-size:14px}table.simtab td:first-child{colo
   <p class="def"><b>Qué es:</b> aprovechar la energía potencial del agua que baja de una altura. Lo que importa son dos números: el <b>salto (H)</b>, cuánto cae el agua, y el <b>caudal (Q)</b>, cuánta agua pasa por segundo.</p>
   <p>Recorrido del agua: <b>azud o presa</b> (desvía o retiene el río) → <b>canal de derivación</b> → <b>cámara de carga</b> → <b>tubería forzada</b> (baja el agua a presión) → <b>turbina + generador</b> → <b>canal de descarga</b> (devuelve el agua al río).</p>
 
+  <h4 id="t6-salto">Por qué importa el salto H (y qué es el salto neto)</h4>
+  <p>La energía del agua es <b>energía potencial</b>: un kilo de agua en alto tiene energía guardada por estar arriba, como una maceta en una estantería (analogía de la Clase 10). Al bajar por la tubería hasta la turbina, esa energía se convierte en giro y el generador la pasa a electricidad. El agua no se gasta: solo se le quita la altura.</p>
+  <p>Por eso la potencia depende de <b>cuánta agua</b> (Q) y <b>desde qué altura cae</b> (H). Mucha altura y poca agua (montaña) o poca altura y mucha agua (río ancho) pueden dar la misma potencia, y eso decide la turbina: Pelton en saltos altos, Kaplan en saltos bajos con mucho caudal.</p>
+  <p><b>Central de pasada, de arriba abajo</b> (esquema de la Clase 14): <b>azud</b> (muro bajo que desvía el agua) → <b>canal de derivación</b> (casi horizontal, no pierde altura) → <b>cámara de carga</b> → <b>tubería forzada</b> (baja el agua de golpe: aquí se gana el salto) → <b>turbina + generador</b> → <b>canal de descarga</b> al río. La diferencia de cota entre la cámara de carga y la turbina es el <b>salto bruto</b>.</p>
+  <div class="f">H<sub>n</sub> = H<sub>bruto</sub> − pérdidas de carga<small>Al rozar con la tubería, el agua «gasta» parte de su altura antes de llegar a la turbina. Si las pérdidas vienen en %, se aplican al salto bruto (5 % de 160 m = 8 m → H<sub>n</sub> = 152 m); si vienen en metros, se restan tal cual. En la fórmula de potencia va <b>siempre el neto</b>.</small></div>
+  <p>Y los dos rendimientos se <b>multiplican</b> (son dos etapas en cadena): η = η<sub>turbina</sub> · η<sub>generador</sub> = 0,90 · 0,95 = 0,855. Salto neto + dos rendimientos es justo lo que pregunta el test del Tema 6. En la Act. 2 el enunciado ya da H = 100 m neto y η = 0,9 global.</p>
+  <h4 id="t6-unidades">ρ·g·Q·H·η da potencia, no energía</h4>
+  <div class="f">P = ρ · g · Q · H<sub>n</sub> · η<small>(kg/m³) · (m/s²) · (m³/s) · m = kg·m²/s³ = J/s = <b>W</b>. Con todo en SI sale en vatios; con 9,81 · Q · H · η (sin el 1.000 de ρ) sale en kW.</small></div>
+  <p>Es <b>potencia</b>: cuántos julios por segundo entrega el agua al caer. La <b>energía</b> sale de multiplicar por el tiempo que funciona: kW × h = kWh. Por eso en los casos prácticos se calcula P de cada día (o tramo), se multiplica por 24 h y se suma el año.</p>
+  <div class="ojo"><p>Los dos fallos que más cuestan (Clases 10 y 14): usar el salto <b>bruto</b> en vez del neto, y confundir <b>vatios con kilovatios</b> (o potencia con energía).</p></div>
+
   <h3 id="t6-tipos">2. Tipos de central</h3>
   <p>El profesor avisó que esto <b>entra en el test</b> <span class="tag c">Clase</span>.</p>
   <ul>
@@ -1814,6 +1825,7 @@ table.simtab td{padding:8px 10px;font-size:14px}table.simtab td:first-child{colo
     <li><b>Energía:</b> para cada día, P = 9,81 · Q<sub>t</sub> · H · η (kW, con Q en m³/s y H en m) × 24 h, y se suma el año (pasos 6 y 7).</li>
   </ol>
   <p class="small">En una frase: cuanta más agua y más salto, más electricidad; la curva te dice con cuánta agua podés contar a lo largo del año.</p>
+  <p class="small">¿Por qué el salto, qué es el salto neto y por qué ρ·g·Q·H·η da potencia y no energía? Está explicado en el Tema 6: <a href="#t6-salto">salto H y salto neto</a> · <a href="#t6-unidades">unidades de la fórmula</a> · <a href="#t6-tipos">tipos de central</a>.</p>
 
   <h3>Datos fijados por el enunciado <span class="tag h">Hipótesis del TP</span></h3>
   <div class="tblw"><table>
