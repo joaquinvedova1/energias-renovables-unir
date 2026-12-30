@@ -140,7 +140,7 @@ main{padding:34px 40px 80px;max-width:1240px;margin:0 auto;width:100%;min-width:
 .srcline{font-size:13px;color:var(--muted);font-weight:700}
 .small{font-size:14px;color:var(--muted)}
 .lead{font-size:18px;color:var(--muted)}
-.def,.objetivo,.mapa,.ojo,.disc,.graf,.regla,.ej,.res{padding:18px 22px;border-radius:19px;border:1px solid var(--line);margin:16px 0}
+.def,.objetivo,.mapa,.ojo,.disc,.graf,.regla,.ej,.res,.sinsam{padding:18px 22px;border-radius:19px;border:1px solid var(--line);margin:16px 0}
 .def{background:var(--soft);border-left:6px solid var(--teal)}
 .objetivo{background:var(--soft);border-left:6px solid var(--teal);font-size:17px}
 .objetivo strong:first-child{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
@@ -161,6 +161,9 @@ main{padding:34px 40px 80px;max-width:1240px;margin:0 auto;width:100%;min-width:
 .res{background:var(--soft);border-left:6px solid var(--teal)}
 .res::before{content:"✅ Lo que tenés al terminar este paso";display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:900;margin-bottom:4px;color:var(--teal)}
 .res p{margin:6px 0}
+.sinsam{background:var(--cream);border-left:6px solid var(--teal2)}
+.sinsam::before{content:"🧮 Lo que tenés que saber sin el SAM";display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:900;margin-bottom:4px;color:var(--teal)}
+.sinsam p{margin:6px 0}
 figure.shot{margin:16px 0;text-align:center}
 figure.shot img{max-width:min(100%,680px);height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.06)}
 figure.shot figcaption{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:6px}
@@ -366,6 +369,7 @@ table.simtab td{padding:8px 10px;font-size:14px}table.simtab td:first-child{colo
   <p>La evaluación continua suma hasta 15 puntos posibles, pero cuenta como máximo 10.</p>
   <div class="ojo">
     <p><b>Formato del examen según el profesor <span class="tag c">Clase</span>:</b> 90 minutos y <b>8 de los 10 puntos son casos prácticos</b>. Lo repitió en las clases de hidráulica, biomasa, biocombustibles y mar. Ejemplo que dio: el caso práctico de biomasa vale 2 puntos, 1 por una pregunta de concepto y 1 por el cálculo.</p>
+    <p><b>Exámenes anteriores de esta asignatura</b> (enero 2025 Modelo D y enero 2026 Modelo E): test de 10 preguntas con 3 opciones (2 pts, 0,2 c/u, las malas no restan) y tres casos: <b>solar térmica ACS 4 pts</b>, <b>recurso hidráulico 2 pts</b> y <b>biomasa 2 pts</b>, este último con tablas de resultados de SAM para interpretar (resuelto en la <a href="#/tps/3">Act. 3</a>). Se permite calculadora no programable o Excel.</p>
     <p>Las constantes y las fórmulas «de ficha» (curva del captador, PCI con humedad) las da el enunciado. <b>Las conversiones y las fórmulas del método las tenés que saber vos.</b></p>
   </div>
   <p>Conclusión práctica: el multiple choice importa para los tests de cada tema, pero el examen se gana sabiendo resolver casos. Por eso cada tema tiene un bloque <b>«Caso tipo examen»</b> con el método paso a paso. La Clase 20 será de recomendaciones para el examen; cuando la tengas, conviene sumarla.</p>
@@ -1274,6 +1278,8 @@ table.simtab td{padding:8px 10px;font-size:14px}table.simtab td:first-child{colo
   <div class="ej"><span class="tag e">Ejemplo de clase</span> Cali: 510 MWh útiles, caldera al 80 % → 637,5 MWh = 2.295.000 MJ; PCI recibido 7,53 MJ/kg → <b>305 t</b>. Errores típicos que mostró: multiplicar por el rendimiento en vez de dividir (195 t) o usar el PCI seco (131 t). Otro caso, Jaén: 124 t.</div>
   <div class="ej"><span class="tag e">Ejemplo de clase</span> Soria (red de calor real, seis pasos): demanda 80 GWh; enero, el mes punta, es el 19,5 %; potencia ≈ 88.889 MWh / 4.000 h = 22,2 MW (la real tiene 21); PCI 12,01 MJ/kg = 3,34 MWh/t → ≈ 30.300 t/año; silo de 3.400 m³ y unos 8 camiones al día; sustituye 9,3 millones de litros de gasóleo y evita ≈ 25.100 t de CO₂.</div>
 
+  <div class="ojo"><p>En los exámenes anteriores el caso de biomasa vino como <b>tablas de resultados de SAM</b> de tres escenarios (cuál es solo carbón, cuál tiene más biomasa, cuál es mejor para el ambiente). Cómo leerlas y las cuentas a mano de la co-combustión están en la <a href="#/tps/3">Act. 3</a>.</p></div>
+
   <h3 class="rep" id="t7-preg">¿Qué debería saber responder?</h3>
   <ol class="qs">
     <li>¿Por qué se considera que la biomasa es neutra en CO₂? ¿Qué matiz tiene?</li>
@@ -2014,7 +2020,7 @@ table.simtab td{padding:8px 10px;font-size:14px}table.simtab td:first-child{colo
 <section class="part" id="act3">
   <p class="eyebrow">Actividad 3 · grupal · 4,2 puntos · entregada 04/12/2026</p>
   <h2>Co-combustión de biomasa en una central de carbón con SAM</h2>
-  <p class="srcline">Fuentes: presentación de la actividad (Clase 13, diap. 19–23) · entrega de tu grupo (informe, Excel y archivo .sam). <em>La resolución del profesor (Clase 18) todavía no está en el material.</em></p>
+  <p class="srcline">Fuentes: presentación de la actividad (Clase 13, diap. 19–23) · entrega de tu grupo (informe, Excel y archivo .sam) · Clases 12 y 13 (Tema 7) · exámenes de convocatorias anteriores de esta asignatura (enero 2025, Modelo D, y enero 2026, Modelo E). <em>La resolución del profesor (Clase 18) todavía no está en el material.</em></p>
 
   <h3>¿Qué pedían realmente?</h3>
   <p>Una central térmica de carbón en Madrid quema cada año <b>400.000 t de carbón bituminoso + 100.000 t de lignito negro</b>. Se quiere saber qué pasa si se cambia parte o todo ese carbón por biomasa. Hay que simularlo con el programa <b>SAM</b> en tres escenarios y comparar energía, capacidad y emisiones.</p>
@@ -2064,7 +2070,7 @@ table.simtab td{padding:8px 10px;font-size:14px}table.simtab td:first-child{colo
     <li><b>Simulate</b> y leer en Results: <i>Annual energy</i> (kWh), <i>Capacity factor</i>, <i>Monthly energy</i> (gráfica), consumo anual de carbón y biomasa, <i>Annual fuel usage</i>, cenizas y emisiones por componente (g CO₂-eq/kWh).</li>
     <li><b>Duplicar el caso</b> para cada escenario y cambiar solo las cantidades de combustible.</li>
   </ol>
-  <div class="disc"><p>En un examen de 90 minutos no se corre SAM: lo esperable es que te den datos (o resultados) y pidan las cuentas y la interpretación. Esto es deducción mía a partir del formato que dio el profesor; la Clase 18 lo confirmará.</p></div>
+  <div class="ojo"><p>En el examen no se corre SAM. Lo que entra está más abajo: <a href="#act3-examen">cómo cae el caso práctico 3</a> y <a href="#act3-sinsam">las cuentas a mano</a>.</p></div>
 
   <h3>Resolución con los números de tu grupo</h3>
   <h4>1 · Conversión del combustible</h4>
@@ -2113,6 +2119,110 @@ table.simtab td{padding:8px 10px;font-size:14px}table.simtab td:first-child{colo
     <li>Otros contaminantes: baja el SO₂ (sin azufre del carbón) y bajan las cenizas un 61 % (el lignito tiene muchas), pero quedan partículas, NOx y CO que hay que depurar, y la paja da escorias y corrosión.</li>
     <li>SAM no cuenta la minería ni el transporte del carbón: el base está algo subestimado.</li>
   </ul>
+
+  <h3 id="act3-examen">Cómo cae en el examen: caso práctico 3 (2 puntos)</h3>
+  <p>Hay dos formas posibles, y las dos están respaldadas por el material:</p>
+  <ol class="metodo">
+    <li><b>Tablas de resultados de SAM para interpretar.</b> Es lo que salió en los dos exámenes anteriores que tenés (enero 2025, Modelo D, y enero 2026, Modelo E: el caso 3 es idéntico en los dos). No hay que simular nada: te dan los resultados de tres escenarios y preguntan cuál es cuál y cuál conviene.</li>
+    <li><b>Cálculo a mano tipo Clase 12 y 13</b> (el profesor lo presentó como «caso práctico 3 del examen»): a) 1 punto de concepto, por ejemplo por qué importa la humedad; b) 1 punto de cálculo: energía del combustible → PCI recibido → toneladas al año, y si sigue, combustible fósil y CO₂ evitados. El método está en el <a href="#t7-caso">Tema 7, caso tipo examen</a>.</li>
+  </ol>
+
+  <h4>El caso real de los exámenes anteriores</h4>
+  <p><b>Enunciado:</b> una central térmica de carbón en Tucson estudia sustituir combustible por biomasa. Con SAM se obtuvieron estos resultados:</p>
+  <div class="tblw"><table>
+    <tr><th>Fila de SAM</th><th>Esc. 1</th><th>Esc. 2</th><th>Esc. 3</th></tr>
+    <tr><td>Annual Fuel Usage (kWht)</td><td>2,16·10⁹</td><td>2,83·10⁹</td><td>1,80·10⁸</td></tr>
+    <tr><td>Annual Water Usage (m³)</td><td>645.290</td><td>843.798</td><td>52.097</td></tr>
+    <tr><td>Ash produced (t/año)</td><td>27.800</td><td>36.400</td><td>2.000</td></tr>
+    <tr><td>Biomass Avoided Use</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>Biomass CO₂ Uptake</td><td>−25,95</td><td>0</td><td>−1.285,72</td></tr>
+    <tr><td>Biomass Life Cycle CO₂</td><td>1.069,43</td><td>1.088,75</td><td>82,96</td></tr>
+    <tr><td>Life Cycle g CO₂eq / lb dry biomass</td><td>30.383,8</td><td>inf</td><td>47,57</td></tr>
+  </table></div>
+  <p>Preguntas: a) ¿cuál es el escenario más favorable desde el punto de vista ambiental? b) ¿cuál es el de solo carbón? c) ¿cuál usa más biomasa? Todas con justificación.</p>
+
+  <div class="sinsam"><p><b>Qué es cada fila</b> (lo mismo que leíste en el TP3):</p>
+  <ul>
+    <li><b>Annual Fuel Usage (kWht):</b> energía del combustible que entra en el año, en kWh <i>térmicos</i>. Es el m · PC de la fórmula. Electricidad ÷ esto = rendimiento.</li>
+    <li><b>Water Usage y Ash:</b> agua de refrigeración y cenizas en valor absoluto del año: dependen del tamaño de la planta.</li>
+    <li><b>Biomass CO₂ Uptake:</b> el CO₂ que la biomasa absorbió al crecer, que se descuenta (por eso es negativo). Es el CO₂ biogénico. Si es 0, no hay biomasa.</li>
+    <li><b>Biomass Avoided Use:</b> crédito por la biomasa que, si no se quemara, se pudriría (madera a vertedero). En tu TP salió −620,5 en el esc. 2 por la madera urbana; en Tucson es 0 en los tres.</li>
+    <li><b>Biomass Life Cycle CO₂:</b> el neto de ciclo de vida en <b>g CO₂-eq por kWh</b> eléctrico (en tu TP: 1.252,6 en el base, 1.089,0 en el esc. 1). Como va por kWh, sirve para comparar plantas de distinto tamaño.</li>
+    <li><b>g CO₂eq / lb dry biomass:</b> las emisiones divididas por las libras de biomasa seca quemada. Con poca biomasa sale enorme; sin biomasa, infinito.</li>
+  </ul></div>
+
+  <div class="ej"><p><b>Resolución razonada</b></p>
+  <ol>
+    <li><b>b) Solo carbón = escenario 2.</b> La absorción de CO₂ por biomasa es 0 (no hay nada que haya capturado CO₂ al crecer) y la última fila da «inf» porque divide entre cero libras de biomasa. Encaja con el resto: el mayor CO₂ de ciclo de vida (1.088,75 g/kWh, del orden del 1.252,6 de tu base de carbón), las mayores cenizas (36.400 t, el carbón deja mucha ceniza) y el mayor consumo de combustible.</li>
+    <li><b>c) Más biomasa = escenario 3.</b> Su absorción (−1.285,7 g/kWh) es del tamaño de todo el CO₂ que sale por la chimenea de una planta de biomasa: en tu TP, con 100 % biomasa, la combustión dio 1.285,1 y la absorción −1.285,1. Se anulan, o sea que prácticamente todo su CO₂ es biogénico: es casi o totalmente biomasa. Lo que queda (83 g/kWh) es la cadena de suministro (recolección, transporte, secado; en tu TP, 59,2). El esc. 1, en cambio, tiene una absorción mínima (−26): es co-combustión con muy poca biomasa, y por eso su g/lb de biomasa sale enorme (todo el CO₂ de la planta repartido entre pocas libras de biomasa).</li>
+    <li><b>a) Más favorable = escenario 3.</b> 83 g CO₂-eq/kWh frente a 1.069 y 1.089: unos <b>92 % menos</b> por cada kWh que el de solo carbón. Además, menos cenizas (2.000 t) y menos agua. Matiz que suma: el esc. 3 quema unas 16 veces menos energía de combustible (1,8·10⁸ frente a 2,8·10⁹ kWht), así que el agua y las cenizas bajan también porque produce menos. La justificación sólida es la de g/kWh, que ya está referida a cada kWh. Y lo que SAM no muestra: la biomasa sigue emitiendo partículas y NOx (filtros), y la neutralidad vale si la biomasa se repone.</li>
+  </ol></div>
+  <div class="ojo"><p>No justifiques con «menos agua = menos carbón»: el agua es de refrigeración y depende del tamaño de la planta, no del combustible. Las pistas que deciden son tres: <b>absorción de CO₂</b> (0 = sin biomasa; del tamaño de la combustión = todo biomasa), <b>«inf»</b> en la fila por libra de biomasa y <b>g CO₂/kWh</b> para comparar.</p></div>
+
+  <h3 id="act3-sinsam">Sin el SAM: las cuentas a mano con los números de tu grupo</h3>
+  <p>SAM hace por dentro cinco cuentas que podés hacer con calculadora. Si las entendés, cualquier tabla de resultados se lee sola. Datos de SAM que usó tu grupo: bituminoso 10 % de humedad y 30,87 MJ/kg seco; lignito 39 % y 18,32; paja 16 % y 19,23; madera 12 % y 18,12.</p>
+
+  <h4>1 · Cuánta energía trae cada tonelada tal como llega</h4>
+  <div class="f">PC<sub>recibido</sub> = PC<sub>seco</sub> · (1 − w)<small>Es la parte que arde. Así trabaja SAM con su PCS. En clase, con PCI, se resta además lo que cuesta evaporar el agua: PCI<sub>recibido</sub> = PCI<sub>seco</sub> · (1 − w) − 2,443 · w (Clase 12).</small></div>
+  <div class="tblw"><table>
+    <tr><th>Combustible</th><th>Cuenta</th><th>MJ/kg recibido</th></tr>
+    <tr><td>Bituminoso</td><td>30,87 · 0,90</td><td><b>27,78</b></td></tr>
+    <tr><td>Lignito</td><td>18,32 · 0,61</td><td>11,18</td></tr>
+    <tr><td>Paja</td><td>19,23 · 0,84</td><td>16,15</td></tr>
+    <tr><td>Madera</td><td>18,12 · 0,88</td><td>15,95</td></tr>
+  </table></div>
+  <div class="sinsam"><p>Una tonelada de paja trae un <b>42 % menos</b> de energía que una de bituminoso (16,15 frente a 27,78). Ese es el motivo de casi todo lo que pasa en los escenarios. La humedad (w) siempre en tanto por uno, y la masa del enunciado es húmeda: primero se le quita el agua.</p></div>
+
+  <h4>2 · Energía del combustible de cada escenario</h4>
+  <div class="f">E<sub>combustible</sub> = Σ m · PC<sub>recibido</sub> &nbsp;→&nbsp; ÷ 3.600 = MWh<small>t × 1.000 = kg; kg × MJ/kg = MJ; MJ ÷ 3.600 = MWh (÷ 3,6·10⁶ = GWh).</small></div>
+  <div class="tblw"><table>
+    <tr><th>Escenario</th><th>Cuenta (MJ)</th><th>GWh térmicos</th></tr>
+    <tr><td>Base</td><td>400·10⁶ kg · 27,78 + 100·10⁶ · 11,18 = 1,223·10¹⁰</td><td><b>3.397</b></td></tr>
+    <tr><td>Esc. 1</td><td>320·10⁶ · 27,78 + 80·10⁶ · 11,18 + 100·10⁶ · 16,15 = 1,140·10¹⁰</td><td><b>3.167</b></td></tr>
+    <tr><td>Esc. 2</td><td>250·10⁶ · 16,15 + 250·10⁶ · 15,95 = 0,802·10¹⁰</td><td><b>2.229</b></td></tr>
+  </table></div>
+  <div class="sinsam"><p>Mismas 500.000 t en los tres, distinta energía. Es lo que SAM llama <i>Annual Fuel Usage</i>. Si el examen te da toneladas y poder calorífico, este es el primer número que tenés que sacar.</p></div>
+
+  <h4>3 · Rendimiento: de energía del combustible a electricidad</h4>
+  <div class="f">η = E<sub>eléctrica</sub> / E<sub>combustible</sub> &nbsp;&nbsp;·&nbsp;&nbsp; E<sub>eléctrica</sub> = E<sub>combustible</sub> · η</div>
+  <p>Base: 897,2 / 3.397 = <b>26,4 %</b> · Esc. 1: 833,7 / 3.167 = <b>26,3 %</b> · Esc. 2: 564,8 / 2.229 = <b>25,3 %</b>.</p>
+  <div class="sinsam"><p>El rendimiento casi no cambia: la caída de electricidad viene del combustible, no de la central. Valores de clase (Clase 13): solo electricidad <b>20–25 %</b> (¾ se va en calor); caldera solo calor <b>85–90 %</b>; cogeneración ≈ 30 % eléctrico + 55 % térmico, más del 80 % en total. En cogeneración: η eléctrico = P eléctrica / P biomasa, η térmico = calor útil / P biomasa, η global = la suma. Si te dan la electricidad y te piden el combustible, <b>se divide</b> por η (la energía que entra siempre es mayor que la que sale).</p></div>
+
+  <h4>4 · Porcentaje en masa frente a porcentaje en energía</h4>
+  <div class="f">% biomasa en energía = E<sub>biomasa</sub> / E<sub>total</sub> = 448,7 / 3.167 = 14,2 %</div>
+  <div class="sinsam"><p>El enunciado dice «20 % de biomasa» en masa, pero en energía la paja es solo el <b>14,2 %</b>. La Clase 13 lo marcó como «ojo con esto»: un 20 % en masa aporta bastante menos del 20 % de la energía porque la paja tiene menos poder calorífico que el carbón. Es pregunta de concepto segura.</p></div>
+
+  <h4>5 · Combustible sustituido</h4>
+  <p>En el esc. 1 salen 80.000 t de bituminoso y 20.000 t de lignito, o sea 3.397 − (2.470 + 248) = <b>679 GWh</b> de carbón. Entran 100.000 t de paja que traen <b>449 GWh</b>. Falta energía, y por eso baja la electricidad.</p>
+  <div class="f">m<sub>biomasa</sub> = E a sustituir / PC<sub>recibido</sub> = 679 GWh · 3,6·10⁶ / 16,15 ≈ 151.000 t de paja</div>
+  <div class="sinsam"><p>Para sustituir la energía de 100.000 t de carbón hacen falta unas <b>151.000 t de paja</b>, no 100.000. Con el esc. 2 pasa lo mismo a lo grande: para producir lo del base harían falta ≈ 794.000 t de biomasa. Es la misma lógica de la Clase 13 con el gasóleo: E<sub>sustituida</sub> = E<sub>útil</sub> / η<sub>vieja</sub> y luego ÷ PCI del combustible para tener litros o toneladas.</p></div>
+
+  <h4>6 · Emisiones evitadas</h4>
+  <div class="f">t CO₂/año = intensidad (g/kWh) · E (kWh) / 10⁶ &nbsp;&nbsp;·&nbsp;&nbsp; CO₂ = E<sub>fósil</sub> · FE<small>La segunda es la de la Clase 13 (Soria): energía del fósil que se deja de quemar × factor de emisión (gasóleo 0,267 kg/kWh, IPCC; gas natural 0,202 t/MWh en los problemas del Tema 7-8).</small></div>
+  <ul>
+    <li><b>Base:</b> 1.252,6 g/kWh · 897,2·10⁶ kWh / 10⁶ = <b>1.123.823 t</b> de CO₂ fósil.</li>
+    <li><b>Esc. 1, solo la parte fósil:</b> (1.236,8 − 158,4) · 833,7·10⁶ / 10⁶ ≈ 899.000 t → <b>−20 %</b>, justo lo que baja la energía del carbón (de 3.397 a 2.718 GWh). El CO₂ fósil baja en proporción al carbón que se quita.</li>
+    <li><b>Esc. 1, neto de ciclo de vida:</b> 907.879 t → −215.944 t (−19 %).</li>
+    <li><b>Esc. 2:</b> CO₂ fósil de chimenea 0; queda la cadena de la biomasa, 59,2 · 564,8·10⁶ / 10⁶ ≈ 33.400 t (−97 %). Con el crédito de vertedero sale negativo, pero solo si esa madera iba a vertedero.</li>
+  </ul>
+  <div class="sinsam"><p>Factor de emisión del carbón de tu planta, sacado de los números del grupo: 1.123.823 t / 3.397 GWh térmicos ≈ <b>0,33 kg CO₂ por kWh térmico</b> (cálculo mío con los resultados de SAM, no es un dato del material). Con él podés estimar el CO₂ evitado de cualquier mezcla: energía de carbón quitada × 0,33. Esc. 1: 679 GWh × 0,33 ≈ 225.000 t, del orden de lo que dio SAM.</p>
+  <p><b>CO₂ biogénico:</b> el de la biomasa no se suma igual que el del carbón porque lo vuelve a capturar la planta al crecer. Lo que sí cuenta: transporte, procesado y secado. El CO₂ por kWh que sale de la chimenea es parecido en los tres escenarios; lo que cambia es <b>de dónde viene</b>.</p></div>
+
+  <h4>7 · Factor de capacidad</h4>
+  <div class="f">FC = E<sub>anual</sub> (kWh) / [P<sub>nominal</sub> (kW) · 8.760 h]</div>
+  <div class="sinsam"><p>Con la central real de 123,36 MW: base 897.199.040 / (123.357 · 8.760) = <b>83 %</b>; esc. 2: 564,8 GWh / (123,36 MW · 8.760 h) = <b>52 %</b>. Con el mismo tonelaje de biomasa la central queda a media carga. Siempre con la potencia de la planta que existe, no con la que recalcula SAM.</p></div>
+
+  <h4>Preguntas de concepto que pueden caer (el punto teórico)</h4>
+  <div class="tblw"><table>
+    <tr><th>Pregunta</th><th>Respuesta corta</th></tr>
+    <tr><td>¿Por qué importa la humedad?</td><td>El agua no arde y además gasta energía al evaporarse: baja el PCI recibido y hace falta más masa. Con mucha humedad (purines, 92 %) el PCI sale negativo y se va a digestión, no a combustión.</td></tr>
+    <tr><td>¿PCS o PCI?</td><td>A mano, PCI: las calderas normales no condensan el vapor de los humos. El PCS solo en calderas de condensación (problemas del Tema 7-8). SAM trabaja con PCS.</td></tr>
+    <tr><td>¿Qué es la co-combustión?</td><td>Quemar biomasa junto al carbón en una central que ya existe. Aprovecha la instalación; el límite es que la biomasa da menos energía por tonelada y la paja da escorias y corrosión.</td></tr>
+    <tr><td>¿Por qué baja la producción con biomasa?</td><td>Por el menor poder calorífico, no por la central: el rendimiento se mantiene en torno al 25–26 %.</td></tr>
+    <tr><td>¿Por qué la biomasa se considera neutra?</td><td>Su CO₂ es el que absorbió al crecer. Matices: emisiones de la cadena y deuda de carbono si se tala para quemar; la residual es la que ahorra CO₂ claramente (Clase 13).</td></tr>
+    <tr><td>Otras emisiones</td><td>Baja el SO₂ (sin azufre del carbón) y bajan las cenizas, pero quedan partículas y NOx: «renovable» no es automáticamente «limpia» (Clase 13).</td></tr>
+  </table></div>
+  <div class="regla"><p>Orden fijo a mano: masa húmeda → masa seca (o PC recibido) → energía del combustible → × η = electricidad → % en energía → combustible sustituido → CO₂ evitado (fósil sí, biogénico no). Para leer tablas de SAM: absorción de CO₂ y «inf» dicen cuánta biomasa hay; g CO₂/kWh dice cuál es mejor.</p></div>
 
   <h3>Cómo podría venir en el examen (sin SAM) <span class="tag e">Ejemplo para practicar</span></h3>
   <div class="ej"><p><b>Enunciado inventado:</b> una central quema 100.000 t/año de carbón con PCI 25 MJ/kg y rendimiento 35 %. Se sustituye el 20 % en masa por paja con PCI 15 MJ/kg. ¿Cuánto cambia la electricidad y qué % de la energía aporta la paja?</p>
